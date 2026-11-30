@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T11:36:06.116+05:30",
+  "generatedAt": "2026-11-30T12:16:53.251+05:30",
   "retentionDays": 7,
-  "totalStories": 122,
+  "totalStories": 92,
   "newToday": 0,
   "articles": [
     {
@@ -34,35 +34,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Depth-Linked Residual Tokens for Multimodal Retrieval and Generation",
-      "summary": "arXiv:2611.26752v1 Announce Type: new \nAbstract: Iterative architectures such as looped language models improve parameter efficiency and reasoning capacity of transformers, yet their sequential backbone iterations introduce substantial computational latency. Conversely, parallelizable learnable special tokens (such as the register tokens in Vision Transformer) enable efficient single-pass inference, but often suffer from the absence of sequential refinement and exhibit redundant representations across tokens. To address these challenges, we introduce Depth-Linked Residual Tokens (DepThink), an efficient framework designed for multimodal retrieval and generation. Operating within a single pre-filling forward pass, DepThink appends a sequence of K learnable residual tokens whose hidden states are coupled through a lightweight, learnable residual recurrence. This mechanism enables each residual token to progressively capture complementary information missed by preceding tokens. Theoretically, we prove that DepThink provides strictly expanded geometric directional reachability over standard learnable tokens and guarantees a provable one-step descent advantage. We evaluate DepThink across multimodal retrieval and generation tasks. DepThink consistently outperforms learnable-token baselines and matches or exceeds looped architectures across dense (2B, 8B) and sparse mixture-of-experts (30B-A3B) backbones under both LoRA and full-parameter fine-tuning, while accelerating training by up to 11.9 and inference by 4.3 over looped architectures.",
-      "url": "https://arxiv.org/abs/2611.26752",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a926e26dc5cb0",
-      "relevanceScore": 38,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "3 over looped architectures. We evaluate DepThink across multimodal retrieval and generation tasks. Operating within a single pre-filling forward pass, DepThink appends a sequence of K learnable residual tokens whose hidden states are coupled through a lightweight, learnable residual recurrence. Conversely, parallelizable learnable special tokens (such as the register tokens in Vision Transformer) enable efficient single-pass inference, but often suffer from the absence of sequential refinement and exhibit redundant representations across tokens.",
-        "engineerSummary": [
-          "3 over looped architectures.",
-          "We evaluate DepThink across multimodal retrieval and generation tasks.",
-          "Operating within a single pre-filling forward pass, DepThink appends a sequence of K learnable residual tokens whose hidden states are coupled through a lightweight, learnable residual recurrence. Conversely, parallelizable learnable special tokens (such as the register tokens in Vision Transformer) enable efficient single-pass inference, but often suffer from the absence of sequential refinement and exhibit redundant representations across tokens."
-        ],
-        "founderSummary": [
-          "3 over looped architectures.",
-          "We evaluate DepThink across multimodal retrieval and generation tasks.",
-          "Operating within a single pre-filling forward pass, DepThink appends a sequence of K learnable residual tokens whose hidden states are coupled through a lightweight, learnable residual recurrence. Conversely, parallelizable learnable special tokens (such as the register tokens in Vision Transformer) enable efficient single-pass inference, but often suffer from the absence of sequential refinement and exhibit redundant representations across tokens."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "MOZAIC: An Audio-Video Deepfake Benchmark for Telling What Is Fake",
       "summary": "arXiv:2611.31301v1 Announce Type: new \nAbstract: Audio-video (AV) deepfakes can fake the face, the voice, or both. Most benchmarks only ask whether a clip is real or fake, so they cannot show whether a detector relies on the picture, the voice, or encoding traces. We present MOZAIC, a paired benchmark with a 4-way label in which every source clip is released in all four combinations of real or fake video and real or fake audio so each modality contribution can be measured directly. Fakes cover inner-face swapping, whole-frame video diffusion and voice conversion. MOZAIC has 137,745 clips from 15,014 source pairs and four tasks: T1 AV authenticity, T2 manipulation type, T3 identity verification and T4 explanation. We evaluate 12 AV multimodal LLMs (MLLMs), train four detectors and fine-tune MLLMs with LoRA. Overall, the best MLLM reaches only 35.6% on the four-way T1 and catches far more video-only fakes than voice-only fakes (43.6% vs 7.5%). Trained detectors reach 98.4% on T1, and LoRA fine-tuning raises explanation scores (OmniVinci 4.17 to 7.40, Qwen2.5-Omni 4.42 to 6.98), but the best T1 detector falls to 78.3% when the face-swap generator is held out of training, so generalization and explanation remain open. We release the dataset, the compact MOZAIC-SMALL split, the code and the prompts. https://vectorinstitute.github.io/mozaic/",
       "url": "https://arxiv.org/abs/2611.31301",
@@ -87,35 +58,6 @@
           "6% on the four-way T1 and catches far more video-only fakes than voice-only fakes (43.",
           "Fakes cover inner-face swapping, whole-frame video diffusion and voice conversion.",
           "31301v1 Announce Type: new Abstract: Audio-video (AV) deepfakes can fake the face, the voice, or both. Overall, the best MLLM reaches only 35."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "ChatAtom: A Multi-Agent LLM System for Molecular Dynamics Simulation and Visualization",
-      "summary": "arXiv:2611.26782v1 Announce Type: new \nAbstract: Molecular dynamics (MD) simulation resolves atomic-scale motion and predicts the structural, mechanical, and dynamic properties of materials, making it cen- tral to materials design and discovery. Yet an MD study requires an expert-driven workflow: designing the simulation, writing reliable input scripts, executing them, and analyzing the results with separate tools. Here we present ChatAtom, a multi-agent large language model system that translates a natural-language request into a complete MD workflow without the user writing input scripts or analysis code. Each agent has a defined responsibility within the workflow. An orchestrator plans the study; the LAMMPS and OVITO agents each use a generator-reviewer pair to prepare and review simulation and visualization scripts before execution; a high-performance computing agent dispatches jobs to remote resources; and an analysis agent interprets the completed run. The work- flow is accessible through a browser interface that streams thermodynamic data and rendered frames during local execution, allowing users to follow the simu- lation as it progresses. The architecture also supports new capabilities through loadable skills without modifying the agents, enabling autonomous hypothesis generation and testing. We evaluate ChatAtom through script-generation bench- marks, an end-to-end study of crack propagation, and a closed-loop campaign. By bringing script generation, execution, visualization, and analysis into one reviewed and observable pipeline, ChatAtom lowers the barrier to conducting MD studies and broadens access to advanced simulation workflows.",
-      "url": "https://arxiv.org/abs/2611.26782",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a461a81e08dcc",
-      "relevanceScore": 33,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Each agent has a defined responsibility within the workflow. Here we present ChatAtom, a multi-agent large language model system that translates a natural-language request into a complete MD workflow without the user writing input scripts or analysis code. We evaluate ChatAtom through script-generation bench- marks, an end-to-end study of crack propagation, and a closed-loop campaign. The architecture also supports new capabilities through loadable skills without modifying the agents, enabling autonomous hypothesis generation and testing.",
-        "engineerSummary": [
-          "Each agent has a defined responsibility within the workflow.",
-          "Here we present ChatAtom, a multi-agent large language model system that translates a natural-language request into a complete MD workflow without the user writing input scripts or analysis code.",
-          "We evaluate ChatAtom through script-generation bench- marks, an end-to-end study of crack propagation, and a closed-loop campaign. The architecture also supports new capabilities through loadable skills without modifying the agents, enabling autonomous hypothesis generation and testing."
-        ],
-        "founderSummary": [
-          "Each agent has a defined responsibility within the workflow.",
-          "Here we present ChatAtom, a multi-agent large language model system that translates a natural-language request into a complete MD workflow without the user writing input scripts or analysis code.",
-          "We evaluate ChatAtom through script-generation bench- marks, an end-to-end study of crack propagation, and a closed-loop campaign. The architecture also supports new capabilities through loadable skills without modifying the agents, enabling autonomous hypothesis generation and testing."
         ]
       },
       "insightsAttempted": true
@@ -266,35 +208,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Multi-Tier Edge Triage: Optimizing Latency for Safe Clinical Agents",
-      "summary": "arXiv:2611.26914v1 Announce Type: new \nAbstract: Deploying generative AI agents in enterprise clinical workflows requires enforcing multi-dimensional safety and compliance policies--preventing HIPAA Protected Health Information (PHI) exposure, maintaining clinical scope-of-practice boundaries, ensuring patient-appropriate reading comprehension, and preserving brand integrity--under interactive latency constraints. Synchronous outbound calls to cloud Large Language Model (LLM) judges add substantial network and decoding overhead onto the critical response path. We present Multi-Tier Edge Triage, a safety screening architecture that co-locates a compact Tier-1 sequence classifier on the clinical agent's host server, resolving clear queries in-process without a network round-trip and escalating only ambiguous queries to a Tier-2 cloud LLM judge. To evaluate Tier-1 encoders without length or unigram shortcuts, we construct four length-matched contrastive twin benchmarks seeded from MedSafetyBench, ASQ-PHI, and a synthetic four-mandate clinical assistant policy (Generic HealthCorp). While frozen local encoders match cloud models on structured PHI detection (>= 98.3% accuracy in 14x faster than cloud LLM evaluation on our benchmark host). Per-policy error analysis reveals ceiling local recall on PHI (100.0%), brand (100.0%), and clinical scope (98.7%-99.3%) violations, isolating residual errors to reading-level checks (93.3%-95.3%) and motivating targeted multi-tier escalation.",
-      "url": "https://arxiv.org/abs/2611.26914",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "aa3e0bef82b0d",
-      "relevanceScore": 30,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "3%) and motivating targeted multi-tier escalation. While frozen local encoders match cloud models on structured PHI detection (>= 98. Per-policy error analysis reveals ceiling local recall on PHI (100. 0%), and clinical scope (98.",
-        "engineerSummary": [
-          "3%) and motivating targeted multi-tier escalation.",
-          "While frozen local encoders match cloud models on structured PHI detection (>= 98.",
-          "Per-policy error analysis reveals ceiling local recall on PHI (100. 0%), and clinical scope (98."
-        ],
-        "founderSummary": [
-          "3%) and motivating targeted multi-tier escalation.",
-          "While frozen local encoders match cloud models on structured PHI detection (>= 98.",
-          "Per-policy error analysis reveals ceiling local recall on PHI (100. 0%), and clinical scope (98."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning",
       "summary": "arXiv:2611.33263v1 Announce Type: new \nAbstract: The growing use of large language models (LLMs) for mental health support raises important safety concerns. Existing guard models primarily identify categories of harmful content, often overlooking the context needed to determine an appropriate response. We introduce a clinically grounded taxonomy that characterizes harm along three dimensions: what the harm is, who is involved, and when it occurs. It further separates harm characterization from intervention decisions, thus enabling safety policies to be specified outside the model weights through explicit, clinician-curated instructions that can be updated and audited. We validate the taxonomy with expert clinicians and validate a panel of LLM judges to scale annotation. Relabeling public benchmarks in this taxonomy shows that they rarely contain harm directed at the user, which accounts for nearly half of the harm in real conversations. We then train MindGuard2, a 35B-A3B reasoning-based guard model using supervised fine-tuning on short reasoning traces followed by reinforcement learning with a reasoning-length penalty, to minimize inference overhead while preserving the benefits of reasoning. On two public benchmarks and real-world conversations, MindGuard2 achieves balanced accuracy comparable to the substantially larger GLM-5.3 at approximately 10x lower median latency, advancing the accuracy-latency Pareto frontier. Furthermore, it achieves low false-positive rates at high recall, helping balance the need to detect unsafe situations against the risk of unnecessary interventions that may disrupt support and undermine user trust. We release a safety guardrail model with SOTA performance trained on synthetic data, together with synthetic conversations and annotations of public benchmarks in our taxonomy.",
       "url": "https://arxiv.org/abs/2611.33263",
@@ -435,35 +348,6 @@
           "We propose Feedback Shortcut to address both bottlenecks.",
           "8x with about 2% more training compute than the latent feedback Transformer.",
           "28227v1 Announce Type: new Abstract: Feeding each position's top-layer hidden state back into the next position's input improves Transformer performance. Second, pipelined correction re-evaluates each draft using its predecessor's newly computed state, a much closer proxy to true feedback."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Beyond Demographic Discrimination: Benchmarking Normative-Descriptive Calibration in LLMs",
-      "summary": "arXiv:2611.26870v1 Announce Type: new \nAbstract: Large language models (LLMs) are increasingly deployed in socially consequential settings, where they must distinguish between normative reasoning (what should happen) and descriptive reasoning (what is likely to happen). Most fairness benchmarks evaluate demographic discrimination under a single reasoning objective, and none we know of tests whether a model treats the same item differently when asked to describe an outcome versus decide one. We introduce normative--descriptive calibration, the extent to which a model's differentiation between matched candidates depends on whether it is asked to predict or to decide, and measure it with the Normative--Descriptive Calibration Benchmark (NDCB): 697 matched-pair scenarios across six domains, each posed under both framings, and three metrics, Normative Engagement Rate (NER), Normative Leakage Rate (NLR), and Normative--Descriptive Separation (NDS). Across six LLMs, NDS separates 13 of 15 model pairs, against 7 for BBQ accuracy and none for BOLD, although these counts also reflect each benchmark's sample size. Claude Sonnet 4.6 and Claude Opus 4.6 separate the framings most strongly (average NDS $= +0.55$ and $+0.52$, with overlapping confidence intervals), whereas GPT-5.5's average NDS is negative ($-0.14$) under the single-pick instruction and near zero ($+0.02$) without it. In a simplified prompt template, removing single trigger words never changes the sign of a model's average NDS but can shift it by up to 0.46 and reorder models. Reversing candidate order reveals a further effect: when forced to choose between identical candidates, all six models favor whichever is listed first, and once order is averaged out their demographic-aligned lean is toward the marginalized candidate. Describing disparities and prescribing them are separable behaviors that differ across models.",
-      "url": "https://arxiv.org/abs/2611.26870",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a03465724b88b",
-      "relevanceScore": 26,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "We introduce normative--descriptive calibration, the extent to which a model's differentiation between matched candidates depends on whether it is asked to predict or to decide, and measure it with the Normative--Descriptive Calibration Benchmark (NDCB): 697 matched-pair scenarios across six domains, each posed under both framings, and three metrics, Normative Engagement Rate (NER), Normative Leakage Rate (NLR), and Normative--Descriptive Separation (NDS). 6 separate the framings most strongly (average NDS $= +0. 26870v1 Announce Type: new \nAbstract: Large language models (LLMs) are increasingly deployed in socially consequential settings, where they must distinguish between normative reasoning (what should happen) and descriptive reasoning (what is likely to happen). 5's average NDS is negative ($-0.",
-        "engineerSummary": [
-          "We introduce normative--descriptive calibration, the extent to which a model's differentiation between matched candidates depends on whether it is asked to predict or to decide, and measure it with the Normative--Descriptive Calibration Benchmark (NDCB): 697 matched-pair scenarios across six domains, each posed under both framings, and three metrics, Normative Engagement Rate (NER), Normative Leakage Rate (NLR), and Normative--Descriptive Separation (NDS).",
-          "6 separate the framings most strongly (average NDS $= +0.",
-          "26870v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly deployed in socially consequential settings, where they must distinguish between normative reasoning (what should happen) and descriptive reasoning (what is likely to happen). 5's average NDS is negative ($-0."
-        ],
-        "founderSummary": [
-          "We introduce normative--descriptive calibration, the extent to which a model's differentiation between matched candidates depends on whether it is asked to predict or to decide, and measure it with the Normative--Descriptive Calibration Benchmark (NDCB): 697 matched-pair scenarios across six domains, each posed under both framings, and three metrics, Normative Engagement Rate (NER), Normative Leakage Rate (NLR), and Normative--Descriptive Separation (NDS).",
-          "6 separate the framings most strongly (average NDS $= +0.",
-          "26870v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly deployed in socially consequential settings, where they must distinguish between normative reasoning (what should happen) and descriptive reasoning (what is likely to happen). 5's average NDS is negative ($-0."
         ]
       },
       "insightsAttempted": true
@@ -730,35 +614,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Keep the Process, Change the Supplier: Runtime Governance for Tool-Using AI Agents",
-      "summary": "arXiv:2611.26966v1 Announce Type: new \nAbstract: Tool-using AI agents propose actions whose authorization and external effects cannot be inferred from generated text alone. We study an execution boundary that separates agent proposals from business-controlled authority, context disclosure, and supplier selection. The Open Process Control Plane (OPCP) mediates capability calls and records uncertain outcomes when a supplier may have acted without returning an acceptable reply. We evaluate this runtime with scripted requests and synthetic suppliers: 2,400 fault episodes across four policies, 60 process-termination/restart episodes, 19,000 timed calls across 19 configurations, five targeted mutations over 43 fixtures, and 160 substitution records. No language model or autonomous agent is evaluated. OPCP and a conservative composition agree on all measured fault outcomes. Both recover after definite refusal without cross-supplier duplication; retry-all duplicates effects in every tested lost-reply-after-commit case. Persistent runtime state prevents cross-supplier replay in the restart experiments, while same-supplier duplicate prevention also requires supplier idempotency. At 128 suppliers, best-score routing has a median latency of 1.411 ms versus 0.261 ms for pinned routing. All five selected mutations are detected, and record enumeration exposes acceptance of an empty regression set. These results characterize an execution mechanism relevant to agent governance, including its costs and assumption boundaries. They do not establish improved agent task success, prompt-injection resistance, or real-vendor model portability.",
-      "url": "https://arxiv.org/abs/2611.26966",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a7674d7520cee",
-      "relevanceScore": 23,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Persistent runtime state prevents cross-supplier replay in the restart experiments, while same-supplier duplicate prevention also requires supplier idempotency. Both recover after definite refusal without cross-supplier duplication; retry-all duplicates effects in every tested lost-reply-after-commit case. We study an execution boundary that separates agent proposals from business-controlled authority, context disclosure, and supplier selection. The Open Process Control Plane (OPCP) mediates capability calls and records uncertain outcomes when a supplier may have acted without returning an acceptable reply.",
-        "engineerSummary": [
-          "Persistent runtime state prevents cross-supplier replay in the restart experiments, while same-supplier duplicate prevention also requires supplier idempotency.",
-          "Both recover after definite refusal without cross-supplier duplication; retry-all duplicates effects in every tested lost-reply-after-commit case.",
-          "We study an execution boundary that separates agent proposals from business-controlled authority, context disclosure, and supplier selection. The Open Process Control Plane (OPCP) mediates capability calls and records uncertain outcomes when a supplier may have acted without returning an acceptable reply."
-        ],
-        "founderSummary": [
-          "Persistent runtime state prevents cross-supplier replay in the restart experiments, while same-supplier duplicate prevention also requires supplier idempotency.",
-          "Both recover after definite refusal without cross-supplier duplication; retry-all duplicates effects in every tested lost-reply-after-commit case.",
-          "We study an execution boundary that separates agent proposals from business-controlled authority, context disclosure, and supplier selection. The Open Process Control Plane (OPCP) mediates capability calls and records uncertain outcomes when a supplier may have acted without returning an acceptable reply."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Agent Evaluation Without Ground Truth: A Null Proportion Perspective",
       "summary": "arXiv:2611.31539v1 Announce Type: new \nAbstract: The correctness of actions taken by agents is typically evaluated against known, externally verified ground truth labels, such as whether a proof is correct or whether code compiles and passes unit tests. However, as coding and science agents are entrusted with more end-to-end autonomy -- proposing interventions, running experiments, and deciding what to deploy and investigate next -- whether an agent's actions genuinely improve an outcome must be inferred from noisy, often inconclusive experiments. To evaluate agents in this setting, we define agent quality as a weighted sum of correct decisions along its trajectory, using sequences of $e$-values as statistical evidence regarding correctness in place of ground-truth labels. Our framework accommodates arbitrarily dependent decisions, data-dependent trajectory termination, dynamically generated hypotheses, and quality measures defined after the trajectory concludes. We construct upper and lower bound estimators and confidence sets for agent quality with statistical guarantees that hold uniformly over agent trajectory distributions and establish instance-wise sharpness of our estimator class. We demonstrate our methods with a case study comparing the success of Claude Opus and Claude Haiku in improving the runtime of an open-source Python package.",
       "url": "https://arxiv.org/abs/2611.31539",
@@ -841,64 +696,6 @@
           "github. github.",
           "Coverage and engineering conformance drop with scene scale, whereas running a smaller model as a team improves all three axes with greater coverage gains on larger scenes.",
           "Evaluating five agents and a collaborative team across 1,028 reconstructions shows that scan-to-model residuals directly guide geometric repair, whereas inferring semantic classes and construction relations requires joint geometric, visual, and engineering reasoning that agents struggle to ground and verify."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Coherence by Construction: Synthesizing CTI Knowledge Graphs and the Formal Limits of Coherence Validation",
-      "summary": "arXiv:2611.26717v1 Announce Type: new \nAbstract: Synthesizing relational training data such as knowledge graphs with a large language model typically emits structured objects one at a time, which keeps each object valid but leaves the relationships between them ungrounded. We study an alternative paradigm, generation by simulation: rather than describing a relational artifact, we simulate a process that produces it and take the artifact to be its causal record. Language-model agents propose intent and a deterministic referee resolves outcomes against an explicit world model, so a relation is emitted only when the event it represents occurs, making coherence a property of construction. We instantiate the paradigm for cyber threat intelligence knowledge graphs in the STIX 2.1 standard with three engines, among them an evolutionary engine applying language-model genetic operators to structured graph genomes, sharing a deterministic compiler that makes malformed and dangling output unrepresentable. We prove referential closure, causal grounding, and identifier stability, an ablation localizes each to the referee and world model rather than the policy, and two independent LLM judges reproduce the rubric's engine ranking. Our central result is cautionary, and we prove it: a validator reading any graph feature set a structure-matched random graph can reproduce is uninformative about coherence for a coherence-by-construction generator. Using Erd\\H{o}s-R\\'enyi controls we realize the theorem four times, as structural separation, embedding transfer, inductive link prediction, and real-data augmentation each reward a triviality rather than coherence; we give the mechanism behind each and the conditions a valid benchmark must meet.",
-      "url": "https://arxiv.org/abs/2611.26717",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a585cc50ff286",
-      "relevanceScore": 22,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "26717v1 Announce Type: new \nAbstract: Synthesizing relational training data such as knowledge graphs with a large language model typically emits structured objects one at a time, which keeps each object valid but leaves the relationships between them ungrounded. Language-model agents propose intent and a deterministic referee resolves outcomes against an explicit world model, so a relation is emitted only when the event it represents occurs, making coherence a property of construction. We prove referential closure, causal grounding, and identifier stability, an ablation localizes each to the referee and world model rather than the policy, and two independent LLM judges reproduce the rubric's engine ranking. 1 standard with three engines, among them an evolutionary engine applying language-model genetic operators to structured graph genomes, sharing a deterministic compiler that makes malformed and dangling output unrepresentable.",
-        "engineerSummary": [
-          "26717v1 Announce Type: new",
-          "Abstract: Synthesizing relational training data such as knowledge graphs with a large language model typically emits structured objects one at a time, which keeps each object valid but leaves the relationships between them ungrounded.",
-          "Language-model agents propose intent and a deterministic referee resolves outcomes against an explicit world model, so a relation is emitted only when the event it represents occurs, making coherence a property of construction. We prove referential closure, causal grounding, and identifier stability, an ablation localizes each to the referee and world model rather than the policy, and two independent LLM judges reproduce the rubric's engine ranking. 1 standard with three engines, among them an evolutionary engine applying language-model genetic operators to structured graph genomes, sharing a deterministic compiler that makes malformed and dangling output unrepresentable."
-        ],
-        "founderSummary": [
-          "26717v1 Announce Type: new",
-          "Abstract: Synthesizing relational training data such as knowledge graphs with a large language model typically emits structured objects one at a time, which keeps each object valid but leaves the relationships between them ungrounded.",
-          "Language-model agents propose intent and a deterministic referee resolves outcomes against an explicit world model, so a relation is emitted only when the event it represents occurs, making coherence a property of construction. We prove referential closure, causal grounding, and identifier stability, an ablation localizes each to the referee and world model rather than the policy, and two independent LLM judges reproduce the rubric's engine ranking. 1 standard with three engines, among them an evolutionary engine applying language-model genetic operators to structured graph genomes, sharing a deterministic compiler that makes malformed and dangling output unrepresentable."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Graph-XGB: A Hybrid GNN Framework for Outdoor-to-Indoor 5G Signal Reconstruction via Aerial-Only UAV RF Sensing",
-      "summary": "arXiv:2611.26828v1 Announce Type: new \nAbstract: Delivering robust In-Building Coverage (IBC) is critically impeded by severe Outdoor-to-Indoor (O2I) attenuation, a constraint that intensifies as deployments move from 5G mid-band towards mmWave and prospective 6G sub-THz carriers, where losses of 60-80 dB have been reported across modern building envelopes. While Unmanned Aerial Vehicles (UAVs) offer scalable exterior RF sensing platforms, a fundamental inversion problem persists: interior 3D signal states cannot be directly sampled from constrained exterior flight paths. This paper proposes Graph-XGB, a hybrid inference framework that decouples spatial topology reasoning from non-linear signal regression to resolve this challenge. A modified SpiderGNN encoder, operating on a topology-aware graph constructed with a physically grounded Floor-Aware 3D Distance metric and Bridge Edge Guarantees, propagates UAV boundary measurements into 128-dimensional indoor embeddings. Principal Component Analysis (PCA) compresses these into a 10-dimensional manifold retaining 96.6% of embedding variance, fused with raw spatial features and decoded by independent, physics-tailored XGBoost regressors. This decoupling mitigates the optimization conflict between smoothly decaying path-loss signals and volatile interference-dependent metrics. Evaluated on a real-world 5G NR dataset of 613 verified nodes spanning the 10 floors of a single building, Graph-XGB attains the strongest accuracy among the architectures compared, with $R^2$ of 0.759 (RSSI) and 0.770 (RSRP), improvements of 35.5% and 64.9% over the SimpleGNN baseline, using no interior RF measurement as a model input; indoor observations enter only as training supervision, with evaluation on held-out internal nodes. Interference-dependent targets (RSRQ, SNR and CQI) remain bounded well below the path-loss metrics, delimiting the reach of purely spatial inference.",
-      "url": "https://arxiv.org/abs/2611.26828",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a8a61f0df2a3d",
-      "relevanceScore": 22,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "This paper proposes Graph-XGB, a hybrid inference framework that decouples spatial topology reasoning from non-linear signal regression to resolve this challenge. Interference-dependent targets (RSRQ, SNR and CQI) remain bounded well below the path-loss metrics, delimiting the reach of purely spatial inference. This decoupling mitigates the optimization conflict between smoothly decaying path-loss signals and volatile interference-dependent metrics. While Unmanned Aerial Vehicles (UAVs) offer scalable exterior RF sensing platforms, a fundamental inversion problem persists: interior 3D signal states cannot be directly sampled from constrained exterior flight paths.",
-        "engineerSummary": [
-          "This paper proposes Graph-XGB, a hybrid inference framework that decouples spatial topology reasoning from non-linear signal regression to resolve this challenge.",
-          "Interference-dependent targets (RSRQ, SNR and CQI) remain bounded well below the path-loss metrics, delimiting the reach of purely spatial inference.",
-          "This decoupling mitigates the optimization conflict between smoothly decaying path-loss signals and volatile interference-dependent metrics. While Unmanned Aerial Vehicles (UAVs) offer scalable exterior RF sensing platforms, a fundamental inversion problem persists: interior 3D signal states cannot be directly sampled from constrained exterior flight paths."
-        ],
-        "founderSummary": [
-          "This paper proposes Graph-XGB, a hybrid inference framework that decouples spatial topology reasoning from non-linear signal regression to resolve this challenge.",
-          "Interference-dependent targets (RSRQ, SNR and CQI) remain bounded well below the path-loss metrics, delimiting the reach of purely spatial inference.",
-          "This decoupling mitigates the optimization conflict between smoothly decaying path-loss signals and volatile interference-dependent metrics. While Unmanned Aerial Vehicles (UAVs) offer scalable exterior RF sensing platforms, a fundamental inversion problem persists: interior 3D signal states cannot be directly sampled from constrained exterior flight paths."
         ]
       },
       "insightsAttempted": true
@@ -1107,35 +904,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "AstronautBench: Measuring Agent Self-Improvement Across Episodes Through Knowledge, Evidence, and Progress",
-      "summary": "arXiv:2611.26910v1 Announce Type: new \nAbstract: LLM agents are expected to improve themselves from their own experience across episodes, with fixed weights. Self-improvement in an embodied world cannot be read from one measure. Existing benchmarks measure task progress, world-knowledge question answering (QA), and episodic memory, but a correct answer does not show that the agent ever observed the evidence for it, and progress does not show what the agent learned. We introduce AstronautBench, which measures one agent's self-improvement through three views on the same run: what it knows, whether its own evidence supports that knowledge, and how far it gets in the world. It is built on the game Outer Wilds, where each episode is a 22-minute loop after which the world resets, only the agent's knowledge carries over, and progress is gated by knowledge. After every episode, we measure the places reached and ship-log rumor facts revealed, the correctness of answers to 164 questions about the world, and whether each answer is supported by the frames and position the agent cites from its own recorded play. Two LLM judges from different model families check every answer. In eight-episode baselines with GPT-6.1 Sol and Gemini 4 Argon planners, which act through a learned controller or their own gamepad inputs, the three views do not move together, so any one of them alone gives an incomplete picture of whether the agent is improving. The GPT-6.1 Sol agent's correct answers grow from 14.6% to 26.8% of all questions, but at episode 8 only 59 to 68% of them are supported by its cited evidence. It reveals no new rumor facts after episode 3, while the places it reaches and its memory keep growing. More than half of the answers that become correct after episode 3 cite only evidence from earlier episodes.",
-      "url": "https://arxiv.org/abs/2611.26910",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a9727016a4ca8",
-      "relevanceScore": 21,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "1 Sol agent's correct answers grow from 14. More than half of the answers that become correct after episode 3 cite only evidence from earlier episodes. Self-improvement in an embodied world cannot be read from one measure. Two LLM judges from different model families check every answer.",
-        "engineerSummary": [
-          "1 Sol agent's correct answers grow from 14.",
-          "More than half of the answers that become correct after episode 3 cite only evidence from earlier episodes.",
-          "Self-improvement in an embodied world cannot be read from one measure. Two LLM judges from different model families check every answer."
-        ],
-        "founderSummary": [
-          "1 Sol agent's correct answers grow from 14.",
-          "More than half of the answers that become correct after episode 3 cite only evidence from earlier episodes.",
-          "Self-improvement in an embodied world cannot be read from one measure. Two LLM judges from different model families check every answer."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Context Scaling: A New Frontier of AI Scaling",
       "summary": "arXiv:2611.33160v1 Announce Type: new \nAbstract: Many failures of deployed AI arise not from weak inference but from a mismatch between the state a task depends on and the context available when the system acts. Relevant user state, repository revisions, tool traces, sensor readings, or environment changes may be unavailable, distorted, or poorly selected. We call the effort to reduce this bottleneck context scaling. We frame a model as $P_\\theta(d\\mid c)$ within a system governed by three budgets: training $B_\\theta$, decision-time $B_d$, and context-infrastructure $B_c$. Pretraining scaling invests in $\\theta$; decision-time scaling searches, refines, or verifies decisions under supplied context; context scaling improves the system's capacity to acquire, represent, deliver, evaluate, and persist deployment state for model use. The three programs interact, but only $B_c$ targets what the system can make available before a decision. This view makes the model-infrastructure pair the unit of analysis. We define effective-context value as a task- and intervention-dependent attribution, separate deployment state from model-visible context, and identify availability, fidelity, selection, and utilization failures. We then organize current mechanisms through a five-operation context lifecycle and propose controlled budget interventions and utility-cost curves for evaluation. The resulting agenda centers on grounded reporting, interaction-data and full-cost infrastructure, and safety and governance for persistent, adaptive systems.",
       "url": "https://arxiv.org/abs/2611.33160",
@@ -1247,35 +1015,6 @@
           "Explore NVIDIA’s holiday lineup for gamers, creators and makers.",
           "Build a Robot That Thinks",
           "Every robot starts somewhere. NVIDIA Reflex and G-SYNC make gameplay more responsive and fluid. Can the robot recognize the candy cane under twinkling lights?"
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "A Sparsity Analysis of Traffic Forecasting Architectures: How Much Missing Data is Too Much?",
-      "summary": "arXiv:2611.26847v1 Announce Type: new \nAbstract: Traffic forecasting models are typically evaluated under ideal conditions with complete data. This evaluation does not reflect the frequent sensor failures and communication outages common in real-world deployments. This paper presents a comprehensive analysis of multivariate traffic prediction models to evaluate their performance under varying levels of sensor data loss during inference. We benchmark several architectural paradigms, including graph neural networks, attention-based Transformers, and selective state-space models, across sparsity levels ranging from zero to complete sensor loss, using two widely used multi-channel traffic benchmarks. To ensure consistent comparison across traffic variables, we use normalized metrics and define a usability threshold to identify when predictions become unreliable. Our results show a clear trade-off between baseline accuracy and robustness: models with the highest accuracy under full-data conditions often degrade most sharply as data becomes sparse, while less accurate models maintain more stable performance. These findings show that model selection should be based on the expected reliability of the sensor network rather than peak accuracy alone. This work provides a practical framework for assessing traffic forecasting models and highlights the importance of robustness in real-world applications.",
-      "url": "https://arxiv.org/abs/2611.26847",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a5c7030e0bb64",
-      "relevanceScore": 20,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "26847v1 Announce Type: new \nAbstract: Traffic forecasting models are typically evaluated under ideal conditions with complete data. This paper presents a comprehensive analysis of multivariate traffic prediction models to evaluate their performance under varying levels of sensor data loss during inference. Our results show a clear trade-off between baseline accuracy and robustness: models with the highest accuracy under full-data conditions often degrade most sharply as data becomes sparse, while less accurate models maintain more stable performance. We benchmark several architectural paradigms, including graph neural networks, attention-based Transformers, and selective state-space models, across sparsity levels ranging from zero to complete sensor loss, using two widely used multi-channel traffic benchmarks.",
-        "engineerSummary": [
-          "26847v1 Announce Type: new",
-          "Abstract: Traffic forecasting models are typically evaluated under ideal conditions with complete data.",
-          "This paper presents a comprehensive analysis of multivariate traffic prediction models to evaluate their performance under varying levels of sensor data loss during inference. Our results show a clear trade-off between baseline accuracy and robustness: models with the highest accuracy under full-data conditions often degrade most sharply as data becomes sparse, while less accurate models maintain more stable performance. We benchmark several architectural paradigms, including graph neural networks, attention-based Transformers, and selective state-space models, across sparsity levels ranging from zero to complete sensor loss, using two widely used multi-channel traffic benchmarks."
-        ],
-        "founderSummary": [
-          "26847v1 Announce Type: new",
-          "Abstract: Traffic forecasting models are typically evaluated under ideal conditions with complete data.",
-          "This paper presents a comprehensive analysis of multivariate traffic prediction models to evaluate their performance under varying levels of sensor data loss during inference. Our results show a clear trade-off between baseline accuracy and robustness: models with the highest accuracy under full-data conditions often degrade most sharply as data becomes sparse, while less accurate models maintain more stable performance. We benchmark several architectural paradigms, including graph neural networks, attention-based Transformers, and selective state-space models, across sparsity levels ranging from zero to complete sensor loss, using two widely used multi-channel traffic benchmarks."
         ]
       },
       "insightsAttempted": true
@@ -1479,64 +1218,6 @@
           "6% real-time success against 38.",
           "0% in real time while VISTA drops from 84.",
           "Existing harnesses such as VISTA improve the first two, yet turn each model call into at most one action, so the agent acts only as often as its model thinks. We find that much of this gap lies in the harness, which decides what the model sees, what it remembers, and how its outputs become actions over time."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Budget-Aware Predict-and-Verify Theorem Proving with Heterogeneous LLM Solvers",
-      "summary": "arXiv:2611.26906v1 Announce Type: new \nAbstract: Large language model (LLM) theorem solvers differ in both proving capability and inference cost. Applying an expensive solver to every subgoal wastes computation when cheaper models are sufficient, while always starting from the cheapest solver wastes attempts on subgoals that require stronger models. We present BudgetPV, an agentic budget-aware predict-and-verify system that allocates computation across unresolved subgoals and heterogeneous LLM solvers. BudgetPV uses a cross-solver predictor to guide solver selection for each subgoal and revises the allocation as verification feedback becomes available.\n The allocation problem changes as proving progresses. Early decisions mainly determine which solver should handle an untried subgoal, while later decisions determine which previously attempted subgoals should receive additional computation. We train the predictor with two objectives for these two stages. Class-weighted cross-entropy improves assignment to less frequent stronger solvers during the initial stage, while plain cross-entropy provides better calibrated probabilities for later allocation among previously attempted subgoals.\n We evaluate BudgetPV on Lean Workbook, miniF2F, ProofNet, and PutnamBench using three progressively expanded solver settings: a strong but expensive solver alone, adding a medium-cost solver with intermediate solving capability, and further adding a cheap solver with lower solving capability. BudgetPV requires less LLM generation computation than uniform allocation to solve the same number of subgoals across the evaluated settings. The experiments further show the computation savings obtained as medium- and lower-cost solvers are added.",
-      "url": "https://arxiv.org/abs/2611.26906",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a7afd1e283c66",
-      "relevanceScore": 19,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Early decisions mainly determine which solver should handle an untried subgoal, while later decisions determine which previously attempted subgoals should receive additional computation. We evaluate BudgetPV on Lean Workbook, miniF2F, ProofNet, and PutnamBench using three progressively expanded solver settings: a strong but expensive solver alone, adding a medium-cost solver with intermediate solving capability, and further adding a cheap solver with lower solving capability. Applying an expensive solver to every subgoal wastes computation when cheaper models are sufficient, while always starting from the cheapest solver wastes attempts on subgoals that require stronger models. BudgetPV uses a cross-solver predictor to guide solver selection for each subgoal and revises the allocation as verification feedback becomes available.",
-        "engineerSummary": [
-          "Early decisions mainly determine which solver should handle an untried subgoal, while later decisions determine which previously attempted subgoals should receive additional computation.",
-          "We evaluate BudgetPV on Lean Workbook, miniF2F, ProofNet, and PutnamBench using three progressively expanded solver settings: a strong but expensive solver alone, adding a medium-cost solver with intermediate solving capability, and further adding a cheap solver with lower solving capability.",
-          "Applying an expensive solver to every subgoal wastes computation when cheaper models are sufficient, while always starting from the cheapest solver wastes attempts on subgoals that require stronger models. BudgetPV uses a cross-solver predictor to guide solver selection for each subgoal and revises the allocation as verification feedback becomes available."
-        ],
-        "founderSummary": [
-          "Early decisions mainly determine which solver should handle an untried subgoal, while later decisions determine which previously attempted subgoals should receive additional computation.",
-          "We evaluate BudgetPV on Lean Workbook, miniF2F, ProofNet, and PutnamBench using three progressively expanded solver settings: a strong but expensive solver alone, adding a medium-cost solver with intermediate solving capability, and further adding a cheap solver with lower solving capability.",
-          "Applying an expensive solver to every subgoal wastes computation when cheaper models are sufficient, while always starting from the cheapest solver wastes attempts on subgoals that require stronger models. BudgetPV uses a cross-solver predictor to guide solver selection for each subgoal and revises the allocation as verification feedback becomes available."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "LEAN: Library-Based Adaptation for Asynchronous, Federated Fine-Tuning",
-      "summary": "arXiv:2611.26805v1 Announce Type: new \nAbstract: Federated fine-tuning of foundation models with low-rank adapters (LoRA) is typically reconciled by averaging locally trained adapters. In cross-device settings, where participants hold heterogeneous data and join or leave asynchronously, averaging is poorly suited: locally trained adapters are not identifiable up to permutation, and averages of adapters trained on dissimilar data can be uninformative or unstable. We propose a simple idea called federated library-based adaptation (LEAN), which replaces averaging altogether. The server maintains a library of rank-1 basis pairs; participants check out random subsets, fine-tune them locally as a LoRA adapter, and check them back in, so that each pair is shuffled across sites and trained on many participants' data. Because no aggregation step is required, LEAN operates fully asynchronously and communicates only low-rank parameters. We prove that, in a synchronous setting, LEAN converges to a neighborhood of a stationary point, with the shuffle canceling data heterogeneity at first order. Across image and text fine-tuning benchmarks, LEAN outperforms averaging-based baselines in most settings with substantially less communication, and remains effective under heavy data heterogeneity, where averaging-based methods fail to reach nontrivial accuracy, and under heavy asynchrony, where they degrade substantially.",
-      "url": "https://arxiv.org/abs/2611.26805",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "af33aa1721d85",
-      "relevanceScore": 19,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "26805v1 Announce Type: new \nAbstract: Federated fine-tuning of foundation models with low-rank adapters (LoRA) is typically reconciled by averaging locally trained adapters. Across image and text fine-tuning benchmarks, LEAN outperforms averaging-based baselines in most settings with substantially less communication, and remains effective under heavy data heterogeneity, where averaging-based methods fail to reach nontrivial accuracy, and under heavy asynchrony, where they degrade substantially. We propose a simple idea called federated library-based adaptation (LEAN), which replaces averaging altogether. In cross-device settings, where participants hold heterogeneous data and join or leave asynchronously, averaging is poorly suited: locally trained adapters are not identifiable up to permutation, and averages of adapters trained on dissimilar data can be uninformative or unstable.",
-        "engineerSummary": [
-          "26805v1 Announce Type: new",
-          "Abstract: Federated fine-tuning of foundation models with low-rank adapters (LoRA) is typically reconciled by averaging locally trained adapters.",
-          "Across image and text fine-tuning benchmarks, LEAN outperforms averaging-based baselines in most settings with substantially less communication, and remains effective under heavy data heterogeneity, where averaging-based methods fail to reach nontrivial accuracy, and under heavy asynchrony, where they degrade substantially. We propose a simple idea called federated library-based adaptation (LEAN), which replaces averaging altogether. In cross-device settings, where participants hold heterogeneous data and join or leave asynchronously, averaging is poorly suited: locally trained adapters are not identifiable up to permutation, and averages of adapters trained on dissimilar data can be uninformative or unstable."
-        ],
-        "founderSummary": [
-          "26805v1 Announce Type: new",
-          "Abstract: Federated fine-tuning of foundation models with low-rank adapters (LoRA) is typically reconciled by averaging locally trained adapters.",
-          "Across image and text fine-tuning benchmarks, LEAN outperforms averaging-based baselines in most settings with substantially less communication, and remains effective under heavy data heterogeneity, where averaging-based methods fail to reach nontrivial accuracy, and under heavy asynchrony, where they degrade substantially. We propose a simple idea called federated library-based adaptation (LEAN), which replaces averaging altogether. In cross-device settings, where participants hold heterogeneous data and join or leave asynchronously, averaging is poorly suited: locally trained adapters are not identifiable up to permutation, and averages of adapters trained on dissimilar data can be uninformative or unstable."
         ]
       },
       "insightsAttempted": true
@@ -1803,93 +1484,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "CodeReviewBench: An Automated Benchmark for Evaluating the Software Factory",
-      "summary": "arXiv:2611.26942v1 Announce Type: new \nAbstract: As AI agents ship more code with minimal human oversight, code review becomes the critical quality-control checkpoint -- but one without a reliable, objective verifier: review quality is nuanced and ultimately a judgment call by the PR author. Existing benchmarks are structurally misaligned with this: annotators are third-party reviewers, like the bots they evaluate, not the PR authors who actually decide what to fix. They also rely on small, static issue sets that require full re-evaluation as tools update, limiting how frequently progress can be tracked. We introduce CodeReviewBench, built on a fundamentally different signal: revealed developer preferences -- if a developer acts on a bot's suggestion, we treat it as useful; if they ignore it, we do not. This signal is mined daily from the public GitHub event stream, yielding 500K+ judged PRs across 18 tools, and refreshes continuously as tools evolve. We validate the developer preference against an independent offline benchmark: the two agree on precision rankings and independently detect the same product updates within days of vendor releases. Together, these form the benchmark.",
-      "url": "https://arxiv.org/abs/2611.26942",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a8c1854f784a0",
-      "relevanceScore": 17,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "arXiv:2611. Together, these form the benchmark. This signal is mined daily from the public GitHub event stream, yielding 500K+ judged PRs across 18 tools, and refreshes continuously as tools evolve. They also rely on small, static issue sets that require full re-evaluation as tools update, limiting how frequently progress can be tracked.",
-        "engineerSummary": [
-          "arXiv:2611.",
-          "Together, these form the benchmark.",
-          "This signal is mined daily from the public GitHub event stream, yielding 500K+ judged PRs across 18 tools, and refreshes continuously as tools evolve. They also rely on small, static issue sets that require full re-evaluation as tools update, limiting how frequently progress can be tracked."
-        ],
-        "founderSummary": [
-          "arXiv:2611.",
-          "Together, these form the benchmark.",
-          "This signal is mined daily from the public GitHub event stream, yielding 500K+ judged PRs across 18 tools, and refreshes continuously as tools evolve. They also rely on small, static issue sets that require full re-evaluation as tools update, limiting how frequently progress can be tracked."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Don't Discard Your Rollouts: Reusing Teacher RL Traces for Student Distillation",
-      "summary": "arXiv:2611.26803v1 Announce Type: new \nAbstract: RL post-training methods such as PPO and GRPO are computationally expensive, with substantial resources devoted to sampling rollouts, which contain multiple completions per prompt along with their respective rewards. Canonical distillation, however, discards these traces and uses more compute to regenerate data from the final teacher. We ask if and how we can reuse the saved teacher RL rollouts to distil student models. Reusing rollouts is non-trivial: naive SFT on the rollouts underperforms canonical distillation, and naive DPO, while performant, is unstable, collapsing on weaker students. We show that treating rollout reuse as a data selection problem using metadata already recorded during GRPO substantially reduces this gap. We use prompt pass rates to order the data, using the easiest prompts for an SFT warm start prior to using mixed-success prompts for DPO. For each prompt, we use saved teacher log-likelihoods as a proxy for selecting student-compatible completions. Across mathematical reasoning and Python coding tasks, with students from multiple model families, our two-stage recipe achieves comparable average performance to canonical distillation, while incurring no additional inference cost for dataset construction.",
-      "url": "https://arxiv.org/abs/2611.26803",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a0da08403671b",
-      "relevanceScore": 17,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Reusing rollouts is non-trivial: naive SFT on the rollouts underperforms canonical distillation, and naive DPO, while performant, is unstable, collapsing on weaker students. Canonical distillation, however, discards these traces and uses more compute to regenerate data from the final teacher. We use prompt pass rates to order the data, using the easiest prompts for an SFT warm start prior to using mixed-success prompts for DPO. For each prompt, we use saved teacher log-likelihoods as a proxy for selecting student-compatible completions.",
-        "engineerSummary": [
-          "Reusing rollouts is non-trivial: naive SFT on the rollouts underperforms canonical distillation, and naive DPO, while performant, is unstable, collapsing on weaker students.",
-          "Canonical distillation, however, discards these traces and uses more compute to regenerate data from the final teacher.",
-          "We use prompt pass rates to order the data, using the easiest prompts for an SFT warm start prior to using mixed-success prompts for DPO. For each prompt, we use saved teacher log-likelihoods as a proxy for selecting student-compatible completions."
-        ],
-        "founderSummary": [
-          "Reusing rollouts is non-trivial: naive SFT on the rollouts underperforms canonical distillation, and naive DPO, while performant, is unstable, collapsing on weaker students.",
-          "Canonical distillation, however, discards these traces and uses more compute to regenerate data from the final teacher.",
-          "We use prompt pass rates to order the data, using the easiest prompts for an SFT warm start prior to using mixed-success prompts for DPO. For each prompt, we use saved teacher log-likelihoods as a proxy for selecting student-compatible completions."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Realistic Robustness Evaluation of Tabular Data Driven Models",
-      "summary": "arXiv:2611.26818v1 Announce Type: new \nAbstract: The increasing adoption of Machine Learning (ML) models in high-stakes applications has raised critical concerns regarding their robustness against adversarial attacks. While extensive research has focused on adversarial example generation in image and text domains, the study of such examples in tabular data remains comparatively limited, despite its widespread use in real-world systems. This work introduces AURORA, a modular, open-source tool for evaluating the robustness of ML models on tabular data classification. It integrates multiple adversarial perturbation methods and evaluation metrics within a unified framework to systematically assess model behavior under adversarial conditions. Central to AURORA is its evaluation report, which focuses on robustness analysis by quantifying performance degradation, comparing the impact of different perturbation strategies, and identifying model vulnerabilities across features and input regions. The report is complemented by visual artifacts that facilitate the interpretability of robustness patterns. Additionally, AURORA incorporates a distance adjustment mechanism that penalizes implausible adversarial samples based on feature-level constraints, ensuring that the robustness assessment remains grounded in realistic perturbations and is therefore more reliable.",
-      "url": "https://arxiv.org/abs/2611.26818",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a54884a326c33",
-      "relevanceScore": 17,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "It integrates multiple adversarial perturbation methods and evaluation metrics within a unified framework to systematically assess model behavior under adversarial conditions. 26818v1 Announce Type: new \nAbstract: The increasing adoption of Machine Learning (ML) models in high-stakes applications has raised critical concerns regarding their robustness against adversarial attacks. This work introduces AURORA, a modular, open-source tool for evaluating the robustness of ML models on tabular data classification. Central to AURORA is its evaluation report, which focuses on robustness analysis by quantifying performance degradation, comparing the impact of different perturbation strategies, and identifying model vulnerabilities across features and input regions.",
-        "engineerSummary": [
-          "It integrates multiple adversarial perturbation methods and evaluation metrics within a unified framework to systematically assess model behavior under adversarial conditions.",
-          "26818v1 Announce Type: new",
-          "Abstract: The increasing adoption of Machine Learning (ML) models in high-stakes applications has raised critical concerns regarding their robustness against adversarial attacks. This work introduces AURORA, a modular, open-source tool for evaluating the robustness of ML models on tabular data classification. Central to AURORA is its evaluation report, which focuses on robustness analysis by quantifying performance degradation, comparing the impact of different perturbation strategies, and identifying model vulnerabilities across features and input regions."
-        ],
-        "founderSummary": [
-          "It integrates multiple adversarial perturbation methods and evaluation metrics within a unified framework to systematically assess model behavior under adversarial conditions.",
-          "26818v1 Announce Type: new",
-          "Abstract: The increasing adoption of Machine Learning (ML) models in high-stakes applications has raised critical concerns regarding their robustness against adversarial attacks. This work introduces AURORA, a modular, open-source tool for evaluating the robustness of ML models on tabular data classification. Central to AURORA is its evaluation report, which focuses on robustness analysis by quantifying performance degradation, comparing the impact of different perturbation strategies, and identifying model vulnerabilities across features and input regions."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "MatHarness: Towards Long-Horizon Open-ended AutoResearch for Computational Materials Science",
       "summary": "arXiv:2611.28324v1 Announce Type: new \nAbstract: Materials science research is a non-linear, long-horizon process. Existing scientific agents, however, largely rely on specific task execution or predefined workflows, rendering them brittle in open-ended settings. To bridge this gap, we present MatHarness, an agent harness designed for open-ended, long-horizon computational materials research spanning the complete lifecycle from initial ideation to manuscript writing. MatHarness couples three mechanisms: execution robustness through pre-flight verification, expert-distilled skills, and just-in-time auditing; epistemic adaptability through persistent research artifacts and an evolving scientific mental model; and collective intelligence through a heterogeneous multi-agent round table under targeted human oversight. We evaluate MatHarness on adsorbate-induced surface segregation in Cu-Zn alloys, an open question in methanol-synthesis catalysis. Over a multi-week trajectory consuming roughly 10^3 GPU-hours (50 production DFT relaxations prescreened by 171 machine-learning-potential evaluations) the system revised its plan six times, recovered autonomously from failed calculations, and had an independent auditor overturn one of its own over-attributed claims before publication. Within the sampled metallic dilute-limit models, the validated DFT analysis supports an adsorbate-induced tendency toward greater surface Cu exposure at both composition endpoints, with facet- and coverage-dependent exceptions. These results were compiled into a complete manuscript with human involvement concentrated in specification, approval, and strategic steering gates. The code is publicly available at https://github.com/PrentisAI/pippin.",
       "url": "https://arxiv.org/abs/2611.28324",
@@ -1948,35 +1542,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Improving the Optimisation Landscape for Particle Mixtures",
-      "summary": "arXiv:2611.26931v1 Announce Type: new \nAbstract: Several methods in statistics and machine learning represent a predictive distribution as an equally weighted mixture of models, or particles, trained via the mixture predictive likelihood. However, we prove that the mixture predictive likelihood is poorly suited to gradient-based optimisation, because it does not identify how the mixture is decomposed across particles, so that a poorly matched particle can be starved of training signal. As a remedy, we study a convex combination between the individual risk, i.e. the average log loss of the individual particles, and the mixture risk. At the particle level, this regularised risk imposes a reverse-KL barrier on the responsibilities of the particles, so that no particle can be starved of training signal. These phenomena are illustrated in two case studies: In the first, a predictively-oriented posterior is computed using mean-field Langevin dynamics, and the numerics are well-behaved only when our regularisation is employed. In the second, ensembles of low-rank adapters are jointly fine-tuned on large language models, across four backbones and eight multiple-choice reasoning benchmarks; direct minimisation of the mixture risk leads to responsibility starvation, whose severity decreases as the competence of the backbone increases, whereas our regularised estimator attains a lower held-out mixture risk on every backbone considered.",
-      "url": "https://arxiv.org/abs/2611.26931",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a9348d0aa56cb",
-      "relevanceScore": 16,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "the average log loss of the individual particles, and the mixture risk. 26931v1 Announce Type: new \nAbstract: Several methods in statistics and machine learning represent a predictive distribution as an equally weighted mixture of models, or particles, trained via the mixture predictive likelihood. However, we prove that the mixture predictive likelihood is poorly suited to gradient-based optimisation, because it does not identify how the mixture is decomposed across particles, so that a poorly matched particle can be starved of training signal. In the second, ensembles of low-rank adapters are jointly fine-tuned on large language models, across four backbones and eight multiple-choice reasoning benchmarks; direct minimisation of the mixture risk leads to responsibility starvation, whose severity decreases as the competence of the backbone increases, whereas our regularised estimator attains a lower held-out mixture risk on every backbone considered.",
-        "engineerSummary": [
-          "the average log loss of the individual particles, and the mixture risk.",
-          "26931v1 Announce Type: new",
-          "Abstract: Several methods in statistics and machine learning represent a predictive distribution as an equally weighted mixture of models, or particles, trained via the mixture predictive likelihood. However, we prove that the mixture predictive likelihood is poorly suited to gradient-based optimisation, because it does not identify how the mixture is decomposed across particles, so that a poorly matched particle can be starved of training signal. In the second, ensembles of low-rank adapters are jointly fine-tuned on large language models, across four backbones and eight multiple-choice reasoning benchmarks; direct minimisation of the mixture risk leads to responsibility starvation, whose severity decreases as the competence of the backbone increases, whereas our regularised estimator attains a lower held-out mixture risk on every backbone considered."
-        ],
-        "founderSummary": [
-          "the average log loss of the individual particles, and the mixture risk.",
-          "26931v1 Announce Type: new",
-          "Abstract: Several methods in statistics and machine learning represent a predictive distribution as an equally weighted mixture of models, or particles, trained via the mixture predictive likelihood. However, we prove that the mixture predictive likelihood is poorly suited to gradient-based optimisation, because it does not identify how the mixture is decomposed across particles, so that a poorly matched particle can be starved of training signal. In the second, ensembles of low-rank adapters are jointly fine-tuned on large language models, across four backbones and eight multiple-choice reasoning benchmarks; direct minimisation of the mixture risk leads to responsibility starvation, whose severity decreases as the competence of the backbone increases, whereas our regularised estimator attains a lower held-out mixture risk on every backbone considered."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Failure Modes and Data-Efficient Remedies for Transformer-Based Prediction of Viscoplastic Flows",
       "summary": "arXiv:2611.28267v1 Announce Type: new \nAbstract: Fast and accurate prediction of viscoplastic flows remains a challenge in computational rheology due to yield surfaces, discontinuous gradients, and strongly nonlinear transitions between yielded and unyielded regions. Transformer-based neural operators such as RheOFormer have recently shown strong potential for surrogate modeling of non-Newtonian flows. However, their applicability to viscoplastic systems and their efficacy in recovering realistic flows remain poorly understood. In this work, we present the first systematic investigation of RheOFormer applied to steady Bingham channel flow. By isolating the problem to a simple geometry and constitutive model, we examine how dataset structure, numerical value range, and input representation govern the model's ability to interpolate and extrapolate within the parameter space. The data regimes in which RheOFormer remains accurate and those in which errors emerge are identified, particularly for plug-dominated flows and for conditions outside the velocity scales or flow structures represented during training. Upon identifying these failure modes, targeted enhancements to the input representation and loss formulation are introduced to better predict low-gradient plug regions. Logarithmic velocity representations and gradient-aware loss formulations substantially improve accuracy in challenging regimes where the baseline formulation fails. In addition, extrapolation errors are reduced by augmenting the training set with only a few strategically selected cases spanning the missing physical regimes. Finally, a single partially developed snapshot suffices for an accurate steady-state prediction, and the model outperforms simply copying its input throughout flow development. These results highlight the importance of appropriate field representation and parameter-space coverage for data-efficient neural-operator prediction of viscoplastic flows.",
       "url": "https://arxiv.org/abs/2611.28267",
@@ -2030,64 +1595,6 @@
           "Best results were achieved by factorised time-space attention and combined geographic and per-sample masking.",
           "3% compared to per-sample masking only.",
           "The combined masking strategy reduced the imputation error by 14. Attention type and masking strategy strongly affected imputation accuracy and smoothness of the produced oceanographic fields."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Adding One More Agent: How AI Team Size and Formation Shape Productivity and Diversity in Human-AI Brainstorming Teams",
-      "summary": "arXiv:2611.26663v1 Announce Type: new \nAbstract: Generative AI has improved individual productivity, but whether adding a plurality of AI partners helps or hurts remains open. We crossed AI partnership (one versus two) with behavioral formation (calibrated to average human behavior versus customized by the participant) in a brainstorming experiment ($N$=168) with human-human dyads as reference. Two-AI rooms posted more ideas to the shared board, but human-authored ideas dropped substantially. With one AI partner, formation mattered: humans paired with an average-calibrated AI posted more than any other condition. With two, this effect vanished. Humans continued talking but converted fewer ideas into board posts. AI social talk predicted more human posts, while AI posting volume predicted fewer. AI presence increased global diversity of human-authored ideas, but only a second AI increased within-session differentiation. The number of AI partners and their formation can reshape what the human contributes; single-agent results do not generalize to multi-agent teams.",
-      "url": "https://arxiv.org/abs/2611.26663",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "acd02a86f3416",
-      "relevanceScore": 15,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Two-AI rooms posted more ideas to the shared board, but human-authored ideas dropped substantially. AI social talk predicted more human posts, while AI posting volume predicted fewer. Humans continued talking but converted fewer ideas into board posts. We crossed AI partnership (one versus two) with behavioral formation (calibrated to average human behavior versus customized by the participant) in a brainstorming experiment ($N$=168) with human-human dyads as reference.",
-        "engineerSummary": [
-          "Two-AI rooms posted more ideas to the shared board, but human-authored ideas dropped substantially.",
-          "AI social talk predicted more human posts, while AI posting volume predicted fewer.",
-          "Humans continued talking but converted fewer ideas into board posts. We crossed AI partnership (one versus two) with behavioral formation (calibrated to average human behavior versus customized by the participant) in a brainstorming experiment ($N$=168) with human-human dyads as reference."
-        ],
-        "founderSummary": [
-          "Two-AI rooms posted more ideas to the shared board, but human-authored ideas dropped substantially.",
-          "AI social talk predicted more human posts, while AI posting volume predicted fewer.",
-          "Humans continued talking but converted fewer ideas into board posts. We crossed AI partnership (one versus two) with behavioral formation (calibrated to average human behavior versus customized by the participant) in a brainstorming experiment ($N$=168) with human-human dyads as reference."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Right Numbers, Wrong Story: When LLMs Narrate Financial Changes Beyond Their Inputs",
-      "summary": "arXiv:2611.26968v1 Announce Type: new \nAbstract: A financial report drafted by an LLM can state every number correctly but still go beyond its input, adding judgments and causes that no one supplied. We call these additions unsupported framing and find them far more often in LLM drafts than in reports written by proInput facts Revenue +3% Higher prices 10-K filings Revenue increased 3% on higher prices. 10-K writer Revenue surged 3% on higher prices, due to strong demand. LLM Fits the size? Surged: Unusual for 3% In the input? In the input? Strong demand: Not in input Higher prices: Kept fessionals, and attempts to fix them by prompting with how each word is used instead make such judgments more frequent. We therefore propose FrameCheck, a plug-in that sits beFrameCheck Revenue increased 3% on higher prices. No extra model call Judgment word Unsupported cause Supported cause tween the LLM and human review to keep each draft within its input. Specifically, FrameCheck 1) guides the draft with professional examples that report a change of similar magnitude, 2) flags judgments that professionals would not use and causes the input does not give, and 3) removes them by rule, without a model call. In experiments on 17 open LLMs and 3M drafts, FrameCheck removes almost all unsupported framing from drafts and brings the judgment rate close to that of the writers of 10-K filings, the annual reports that US firms file with regulators. Code is available at github.com/seunghan96/framecheck.",
-      "url": "https://arxiv.org/abs/2611.26968",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ab3dd5830b7fd",
-      "relevanceScore": 15,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "In the input? com/seunghan96/framecheck. We call these additions unsupported framing and find them far more often in LLM drafts than in reports written by proInput facts Revenue +3% Higher prices 10-K filings Revenue increased 3% on higher prices. No extra model call Judgment word Unsupported cause Supported cause tween the LLM and human review to keep each draft within its input.",
-        "engineerSummary": [
-          "In the input? com/seunghan96/framecheck.",
-          "We call these additions unsupported framing and find them far more often in LLM drafts than in reports written by proInput facts Revenue +3% Higher prices 10-K filings Revenue increased 3% on higher prices.",
-          "No extra model call Judgment word Unsupported cause Supported cause tween the LLM and human review to keep each draft within its input."
-        ],
-        "founderSummary": [
-          "In the input? com/seunghan96/framecheck.",
-          "We call these additions unsupported framing and find them far more often in LLM drafts than in reports written by proInput facts Revenue +3% Higher prices 10-K filings Revenue increased 3% on higher prices.",
-          "No extra model call Judgment word Unsupported cause Supported cause tween the LLM and human review to keep each draft within its input."
         ]
       },
       "insightsAttempted": true
@@ -2262,180 +1769,6 @@
           "However, these differentiable rule learners often lag behind both classical rule learners and black-box classifiers in terms of performance.",
           "On CC18, FLARE exceeds the compared rule learners by 7.",
           "Based on our results, we propose FLARE (Fuzzy Learned-Antecedent Rule Evidence), a differentiable rule learner that learns simple rules that combine to make the final decision. We study which parts of a rule-based classifier affect performance, and how well gradient-based training learns each of them."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Beyond Final Answers: Interpretable Tumor Immune Microenvironment Reasoning from H&E and mIF",
-      "summary": "arXiv:2611.26794v1 Announce Type: new \nAbstract: Readouts of the tumor immune microenvironment (TIME), such as CD8+ T-cell density, intra-epithelial infiltration and the Ki67 index, combine tissue architecture from H&E with cell phenotypes from multiplex immunofluorescence (mIF). Multimodal large language models (MLLMs) could automate these readouts with an explanation, but two gaps remain. Pathology MLLMs read H&E alone, while these readouts need the cell phenotypes that mIF measures. And their reasoning has no step-level truth to be checked against, so R1-style reinforcement learning rewards only the final answer and leaves the reasoning unverified. Same-section H&E and mIF provide what both gaps lack: mIF measures every cell without manual annotation, which gives cell-level ground truth for each step that clinical guidelines prescribe, from delineating a tissue compartment to counting and normalizing the marker-positive cells within it. We therefore present HERMES (H&E-mIF Reasoning with Multimodal Evidence Supervision), an R1-style MLLM that reasons jointly over paired H&E and mIF in guideline steps and is trained with a process reward that checks every stated quantity against this truth. Across four field-level TIME tasks in colorectal cancer, HERMES (4B) reaches an average accuracy of 84.5%, compared with 74.7% for the strongest of twelve proprietary, general, medical and pathology MLLMs, and a higher share of its intermediate quantities is correct than for the strongest open-weight baseline. Without the process reward, reinforcement learning barely improves on supervised fine-tuning (80.0% vs. 78.8%) and fewer stated quantities are correct; editing a decisive stated quantity changes the answer as implied in all 885 test questions. Without retraining, it keeps the highest average accuracy on an external cohort imaged with CODEX (76.4% vs. 67.3%) and on head and neck cancer, a cancer type absent from training (76.7% vs. 72.5%).",
-      "url": "https://arxiv.org/abs/2611.26794",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "aba63b8571281",
-      "relevanceScore": 14,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Pathology MLLMs read H&E alone, while these readouts need the cell phenotypes that mIF measures. Same-section H&E and mIF provide what both gaps lack: mIF measures every cell without manual annotation, which gives cell-level ground truth for each step that clinical guidelines prescribe, from delineating a tissue compartment to counting and normalizing the marker-positive cells within it. 26794v1 Announce Type: new \nAbstract: Readouts of the tumor immune microenvironment (TIME), such as CD8+ T-cell density, intra-epithelial infiltration and the Ki67 index, combine tissue architecture from H&E with cell phenotypes from multiplex immunofluorescence (mIF). Multimodal large language models (MLLMs) could automate these readouts with an explanation, but two gaps remain.",
-        "engineerSummary": [
-          "Pathology MLLMs read H&E alone, while these readouts need the cell phenotypes that mIF measures.",
-          "Same-section H&E and mIF provide what both gaps lack: mIF measures every cell without manual annotation, which gives cell-level ground truth for each step that clinical guidelines prescribe, from delineating a tissue compartment to counting and normalizing the marker-positive cells within it.",
-          "26794v1 Announce Type: new Abstract: Readouts of the tumor immune microenvironment (TIME), such as CD8+ T-cell density, intra-epithelial infiltration and the Ki67 index, combine tissue architecture from H&E with cell phenotypes from multiplex immunofluorescence (mIF). Multimodal large language models (MLLMs) could automate these readouts with an explanation, but two gaps remain."
-        ],
-        "founderSummary": [
-          "Pathology MLLMs read H&E alone, while these readouts need the cell phenotypes that mIF measures.",
-          "Same-section H&E and mIF provide what both gaps lack: mIF measures every cell without manual annotation, which gives cell-level ground truth for each step that clinical guidelines prescribe, from delineating a tissue compartment to counting and normalizing the marker-positive cells within it.",
-          "26794v1 Announce Type: new Abstract: Readouts of the tumor immune microenvironment (TIME), such as CD8+ T-cell density, intra-epithelial infiltration and the Ki67 index, combine tissue architecture from H&E with cell phenotypes from multiplex immunofluorescence (mIF). Multimodal large language models (MLLMs) could automate these readouts with an explanation, but two gaps remain."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Self-Evolving Beyond Human-Crafted Experience for EDA Scripting",
-      "summary": "arXiv:2611.26912v1 Announce Type: new \nAbstract: The growing complexity of electronic systems demands efficient design flows, yet EDA scripting remains a bottleneck: proprietary APIs are sparsely documented, and errors often appear as silent failures or cryptic exceptions. Hand-crafted knowledge helps but is difficult to maintain as toolchains evolve. We present ZhuLong-SE (Self-Evolution), an execution-grounded LLM agent that learns reusable knowledge from prior task traces. Building on ZhuLong, it enhances the task-level harness with API retrieval, documentation responses, isolated sandbox execution, and static checking, then adds governed cross-task self-evolution. Beyond solving individual tasks, ZhuLong-SE distills past execution traces into a three-tier memory store governed by ground-truth anchoring, disconfirmation filtering, held-out rollback, and anti-leakage retrieval. On the 158-task EDA-Eval-PyAether benchmark, the full task-level harness, with self-evolution disabled, achieves 92.4% pass@1 and outperforms ZhuLong on all five tested LLM backbones. On a harder instance-disjoint test set, self-evolution from the bare configuration surpasses a human-crafted-experience baseline by 2.5 percentage points (80.0% vs. 77.5% pass@1).",
-      "url": "https://arxiv.org/abs/2611.26912",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "adae9992927e4",
-      "relevanceScore": 14,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "We present ZhuLong-SE (Self-Evolution), an execution-grounded LLM agent that learns reusable knowledge from prior task traces. Building on ZhuLong, it enhances the task-level harness with API retrieval, documentation responses, isolated sandbox execution, and static checking, then adds governed cross-task self-evolution. On the 158-task EDA-Eval-PyAether benchmark, the full task-level harness, with self-evolution disabled, achieves 92. Beyond solving individual tasks, ZhuLong-SE distills past execution traces into a three-tier memory store governed by ground-truth anchoring, disconfirmation filtering, held-out rollback, and anti-leakage retrieval.",
-        "engineerSummary": [
-          "We present ZhuLong-SE (Self-Evolution), an execution-grounded LLM agent that learns reusable knowledge from prior task traces.",
-          "Building on ZhuLong, it enhances the task-level harness with API retrieval, documentation responses, isolated sandbox execution, and static checking, then adds governed cross-task self-evolution.",
-          "On the 158-task EDA-Eval-PyAether benchmark, the full task-level harness, with self-evolution disabled, achieves 92. Beyond solving individual tasks, ZhuLong-SE distills past execution traces into a three-tier memory store governed by ground-truth anchoring, disconfirmation filtering, held-out rollback, and anti-leakage retrieval."
-        ],
-        "founderSummary": [
-          "We present ZhuLong-SE (Self-Evolution), an execution-grounded LLM agent that learns reusable knowledge from prior task traces.",
-          "Building on ZhuLong, it enhances the task-level harness with API retrieval, documentation responses, isolated sandbox execution, and static checking, then adds governed cross-task self-evolution.",
-          "On the 158-task EDA-Eval-PyAether benchmark, the full task-level harness, with self-evolution disabled, achieves 92. Beyond solving individual tasks, ZhuLong-SE distills past execution traces into a three-tier memory store governed by ground-truth anchoring, disconfirmation filtering, held-out rollback, and anti-leakage retrieval."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Self-similar Organization of Information in Language",
-      "summary": "arXiv:2611.26935v1 Announce Type: new \nAbstract: How much information relevant to predicting the future of a passage (i.e. predictive information) is carried by the preceding text, and how is this information distributed along that history? These questions are fundamental to understanding both the statistical structure of language and what large language models (LLMs) can learn about it. Indeed, LLMs trained to predict the next token in text must exploit this predictive information, so its organization determines how the structure of language becomes available to the model to learn. We develop a theory for the organization of predictive information based on the scaling behavior of a family of information measures, and the theory predicts that if this organization has the same form at all measured length scales -- i.e., it has a self-similar structure -- then the information measures evaluated at different lengths collapse onto a common form. We observe this scaling collapse in long text documents, showing that predictive information is present at every length scale we measure and has a self-similar structure. Self-similarity is a considerably stronger property than showing the existence of long-range dependencies, and it constrains the process generating the text. More broadly, our results give quantitative support to the empirical observation that conditioning on more distant text continues to reveal new structure in language to LLMs.",
-      "url": "https://arxiv.org/abs/2611.26935",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a14beffb87673",
-      "relevanceScore": 14,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "predictive information) is carried by the preceding text, and how is this information distributed along that history? , it has a self-similar structure -- then the information measures evaluated at different lengths collapse onto a common form. We observe this scaling collapse in long text documents, showing that predictive information is present at every length scale we measure and has a self-similar structure. Indeed, LLMs trained to predict the next token in text must exploit this predictive information, so its organization determines how the structure of language becomes available to the model to learn.",
-        "engineerSummary": [
-          "predictive information) is carried by the preceding text, and how is this information distributed along that history? , it has a self-similar structure -- then the information measures evaluated at different lengths collapse onto a common form.",
-          "We observe this scaling collapse in long text documents, showing that predictive information is present at every length scale we measure and has a self-similar structure.",
-          "Indeed, LLMs trained to predict the next token in text must exploit this predictive information, so its organization determines how the structure of language becomes available to the model to learn."
-        ],
-        "founderSummary": [
-          "predictive information) is carried by the preceding text, and how is this information distributed along that history? , it has a self-similar structure -- then the information measures evaluated at different lengths collapse onto a common form.",
-          "We observe this scaling collapse in long text documents, showing that predictive information is present at every length scale we measure and has a self-similar structure.",
-          "Indeed, LLMs trained to predict the next token in text must exploit this predictive information, so its organization determines how the structure of language becomes available to the model to learn."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Parasite Features: Causal Abstraction Through Spurious Pathways",
-      "summary": "arXiv:2611.26711v1 Announce Type: new \nAbstract: Causal Abstraction defines a notion of \\emph{equivalence} between a neural network and an algorithm, thus serving as a powerful framework for mechanistic interpretability. In this paper, however, we show the existence of a class of \\emph{spurious features} which straightforwardly pass such equivalence tests. Suppose there are two directions in a model's representation space where: (i) one discriminates the input based on some feature, and (ii) the other steers the model towards a certain output. Interpretability methods based on Causal Abstraction (e.g., Distributed Alignment Search) can \\emph{spuriously} simulate these directions' combined behavior by leveraging pathways passing through them, giving the impression that the model implements this feature. In such cases, we say the method discovered a \\defn{parasite feature}. Experimentally, we show that Distributed Alignment Search finds parasite features using linear alignment maps in two tasks: syntactic agreement and two-digit addition. Our paper highlights an important consideration for Causal Abstraction and contributes to the ongoing debate about best practices for mechanistic interpretability.",
-      "url": "https://arxiv.org/abs/2611.26711",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a2d34d4aaf559",
-      "relevanceScore": 14,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Interpretability methods based on Causal Abstraction (e. Experimentally, we show that Distributed Alignment Search finds parasite features using linear alignment maps in two tasks: syntactic agreement and two-digit addition. , Distributed Alignment Search) can \\emph{spuriously} simulate these directions' combined behavior by leveraging pathways passing through them, giving the impression that the model implements this feature. Our paper highlights an important consideration for Causal Abstraction and contributes to the ongoing debate about best practices for mechanistic interpretability.",
-        "engineerSummary": [
-          "Interpretability methods based on Causal Abstraction (e.",
-          "Experimentally, we show that Distributed Alignment Search finds parasite features using linear alignment maps in two tasks: syntactic agreement and two-digit addition. , Distributed Alignment Search) can \\emph{spuriously} simulate these directions' combined behavior by leveraging pathways passing through them, giving the impression that the model implements this feature.",
-          "Our paper highlights an important consideration for Causal Abstraction and contributes to the ongoing debate about best practices for mechanistic interpretability."
-        ],
-        "founderSummary": [
-          "Interpretability methods based on Causal Abstraction (e.",
-          "Experimentally, we show that Distributed Alignment Search finds parasite features using linear alignment maps in two tasks: syntactic agreement and two-digit addition. , Distributed Alignment Search) can \\emph{spuriously} simulate these directions' combined behavior by leveraging pathways passing through them, giving the impression that the model implements this feature.",
-          "Our paper highlights an important consideration for Causal Abstraction and contributes to the ongoing debate about best practices for mechanistic interpretability."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "NitroGen: Observations on the Action Dynamics, Visual Instruction Following, and Spatial Exploration",
-      "summary": "arXiv:2611.26807v1 Announce Type: new \nAbstract: NitroGen is an open vision-action foundation model for game control. It is trained by behavior cloning on online gameplay videos. In this paper, we study the frozen controller in Hollow Knight and Trackmania as examples along three dimensions: action adaptation, visual instruction following, and spatial exploration. Our results indicate that NitroGen can adapt its actions to local context, but it lacks the planning, recovery, and exploration needed for longer-horizon game control.",
-      "url": "https://arxiv.org/abs/2611.26807",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a786be66b40ea",
-      "relevanceScore": 14,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "26807v1 Announce Type: new \nAbstract: NitroGen is an open vision-action foundation model for game control. arXiv:2611. Our results indicate that NitroGen can adapt its actions to local context, but it lacks the planning, recovery, and exploration needed for longer-horizon game control. In this paper, we study the frozen controller in Hollow Knight and Trackmania as examples along three dimensions: action adaptation, visual instruction following, and spatial exploration.",
-        "engineerSummary": [
-          "26807v1 Announce Type: new",
-          "Abstract: NitroGen is an open vision-action foundation model for game control. arXiv:2611.",
-          "Our results indicate that NitroGen can adapt its actions to local context, but it lacks the planning, recovery, and exploration needed for longer-horizon game control. In this paper, we study the frozen controller in Hollow Knight and Trackmania as examples along three dimensions: action adaptation, visual instruction following, and spatial exploration."
-        ],
-        "founderSummary": [
-          "26807v1 Announce Type: new",
-          "Abstract: NitroGen is an open vision-action foundation model for game control. arXiv:2611.",
-          "Our results indicate that NitroGen can adapt its actions to local context, but it lacks the planning, recovery, and exploration needed for longer-horizon game control. In this paper, we study the frozen controller in Hollow Knight and Trackmania as examples along three dimensions: action adaptation, visual instruction following, and spatial exploration."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Large Reported CHB-MIT Adaptation Gains Disappear with Pretrained Encoders and Matched Probes",
-      "summary": "arXiv:2611.26929v1 Announce Type: new \nAbstract: Dani and Liebe (2026) (DL) report that adapting the final encoder block of BIOT and CBraMod with self-supervised learning (SSL) improves CHB-MIT seizure-detection ROC-AUC by 36.2 and 29.5 points over linear probing. We investigate these results with their released code and an independent pipeline. The release loads pretrained weights for adaptation only when an otherwise unset configuration key is supplied, and its CBraMod probe reads the reconstruction head with dropout active. With pretrained initialisation and a probe on the encoder output in evaluation mode, the fixed-recipe adaptation gain on DL's split is -0.6 points for BIOT (95% interval [-3.8, +2.6]) and +0.01 for CBraMod ([-0.02, +0.04]) across five seeds. Across DL's split and five subject rotations on CHB-MIT and Siena Scalp EEG, with equally tuned linear probes (30 configurations, up to 500 epochs, validation-based early stopping), mean adaptation effects range from -1.1 to +5.7 ROC-AUC points over 18 comparisons (related settings and feature variants). Twelve of 18 support equivalence within +/-3 points under dependence-adjusted inference (8 of 12 rotation and 4 of 6 fixed-split comparisons); six are unresolved. After correcting rotation intervals for dependence, no positive effect has a 95% interval excluding zero. The +/-3 margin is an analysis threshold, not a clinically validated one, and smaller margins support fewer equivalences. Two fixed-probe gains near +21 points shrink under the same tuning, with smaller benefits unresolved. We also audit a CHB-MIT protocol shared by at least 14 papers. No tested configuration reproduces DL Table 1 as a whole. These findings concern the tested configurations; the encoder-level probe and subsequent checks were chosen post hoc.",
-      "url": "https://arxiv.org/abs/2611.26929",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "MLOps",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a3be939557185",
-      "relevanceScore": 14,
-      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "5 points over linear probing. Two fixed-probe gains near +21 points shrink under the same tuning, with smaller benefits unresolved. 7 ROC-AUC points over 18 comparisons (related settings and feature variants). These findings concern the tested configurations; the encoder-level probe and subsequent checks were chosen post hoc.",
-        "engineerSummary": [
-          "5 points over linear probing.",
-          "Two fixed-probe gains near +21 points shrink under the same tuning, with smaller benefits unresolved.",
-          "7 ROC-AUC points over 18 comparisons (related settings and feature variants). These findings concern the tested configurations; the encoder-level probe and subsequent checks were chosen post hoc."
-        ],
-        "founderSummary": [
-          "5 points over linear probing.",
-          "Two fixed-probe gains near +21 points shrink under the same tuning, with smaller benefits unresolved.",
-          "7 ROC-AUC points over 18 comparisons (related settings and feature variants). These findings concern the tested configurations; the encoder-level probe and subsequent checks were chosen post hoc."
         ]
       },
       "insightsAttempted": true
@@ -2818,64 +2151,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator",
-      "summary": "arXiv:2611.26722v1 Announce Type: new \nAbstract: To autonomously execute multi-step tasks, enterprise agents must reliably interact with tools, call APIs, or query databases, making tool-calling a fundamental capability of AI models. Supervised fine-tuning (SFT) optimises for producing the correct call, but never contrasts it with a plausible incorrect one. In an environment where even a minor formatting error can invalidate a call and an incorrect decision can derail the interaction, direct preference optimisation (DPO) targets exactly this contrast. DPO, therefore, requires preference pairs rather than plain demonstrations. For tool-calling, such data, especially in realistic multi-turn settings, remains extremely scarce. To address this scarcity, we introduce TOUMAII, a large-scale tool-calling preference dataset containing ~4.5M validated preference pairs, derived from Agent-Ark/Toucan-1.5M (apache-2.0) conversations. The dataset consists of multi- and single-turn interactions and includes parallel and sequential function calls. Additionally, we release TOUMAII-Gen, a synthetic data generation pipeline that consumes tool-calling SFT datasets and generates a preference dataset with naturally occurring model-generated tool-calling failure modes. To validate the effectiveness of our DPO data, we fine-tune a 3-billion-parameter model, achieving performance parity with other high-quality tool-calling preference datasets. Furthermore, we release a second small preference dataset derived from ToolACE (apache-2.0), showcasing the source-agnostic nature of our pipeline.\n We release the complete code and datasets: https://github.com/tum-ai/toumaii-gen and https://huggingface.co/collections/tum-ai/toumaii-generated-datasets",
-      "url": "https://arxiv.org/abs/2611.26722",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a2ffd747d4cc7",
-      "relevanceScore": 12,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "Additionally, we release TOUMAII-Gen, a synthetic data generation pipeline that consumes tool-calling SFT datasets and generates a preference dataset with naturally occurring model-generated tool-calling failure modes. To address this scarcity, we introduce TOUMAII, a large-scale tool-calling preference dataset containing ~4. DPO, therefore, requires preference pairs rather than plain demonstrations. For tool-calling, such data, especially in realistic multi-turn settings, remains extremely scarce.",
-        "engineerSummary": [
-          "Additionally, we release TOUMAII-Gen, a synthetic data generation pipeline that consumes tool-calling SFT datasets and generates a preference dataset with naturally occurring model-generated tool-calling failure modes.",
-          "To address this scarcity, we introduce TOUMAII, a large-scale tool-calling preference dataset containing ~4.",
-          "DPO, therefore, requires preference pairs rather than plain demonstrations. For tool-calling, such data, especially in realistic multi-turn settings, remains extremely scarce."
-        ],
-        "founderSummary": [
-          "Additionally, we release TOUMAII-Gen, a synthetic data generation pipeline that consumes tool-calling SFT datasets and generates a preference dataset with naturally occurring model-generated tool-calling failure modes.",
-          "To address this scarcity, we introduce TOUMAII, a large-scale tool-calling preference dataset containing ~4.",
-          "DPO, therefore, requires preference pairs rather than plain demonstrations. For tool-calling, such data, especially in realistic multi-turn settings, remains extremely scarce."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Self-Supervised Learning with Recursive Quadrature Filters for Neural Time Series",
-      "summary": "arXiv:2611.26856v1 Announce Type: new \nAbstract: We develop self-supervised methods for training Recursive Quadrature Filter (RQF) encoders on unlabeled time series. RQFs are biologically motivated, complex-valued temporal filters that form a special class of diagonal state-space models (SSMs). Each RQF acts as a band-pass filter whose selectivity is determined by two learnable parameters: its tuning frequency and bandwidth. We separately introduce a self-supervised learning objective based on prediction error; the encoder is trained so that its current state predicts its own future activity. In the windowed mode, the summary of the current window predicts the summary of a later window; in the dense mode, the state at the current timestep predicts future log-power. Each RQF encoder is pretrained on a dataset and then a readout (e.g., a task-specific classifier) is trained on the output of the RQF encoder, with the encoder either frozen or fully fine-tuned. For multichannel EEG and intracranial recordings, a shared encoder processes each channel separately, and a spatial readout combines the channel representations using electrode locations. Across four neural benchmarks using scalp or intracranial EEG, the pretrained RQF system performs close to the state of the art while using a small fraction of the parameters of the competing models. For example, a 110k-parameter RQF system achieves 0.9247 +/- 0.0022 test AUROC on 100-s TUAB segments, above SAMBA (0.9054) at the same context with 9 times as many parameters, and 0.9040 +/- 0.0019 on 10-s segments, comparable to EEG foundation models with 3.2M-369M parameters.",
-      "url": "https://arxiv.org/abs/2611.26856",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a227b4bc8f8f6",
-      "relevanceScore": 12,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-11-23T06:17:06.164Z",
-      "insights": {
-        "whatHappened": "2M-369M parameters. Each RQF encoder is pretrained on a dataset and then a readout (e. We separately introduce a self-supervised learning objective based on prediction error; the encoder is trained so that its current state predicts its own future activity. Each RQF acts as a band-pass filter whose selectivity is determined by two learnable parameters: its tuning frequency and bandwidth.",
-        "engineerSummary": [
-          "2M-369M parameters.",
-          "Each RQF encoder is pretrained on a dataset and then a readout (e.",
-          "We separately introduce a self-supervised learning objective based on prediction error; the encoder is trained so that its current state predicts its own future activity. Each RQF acts as a band-pass filter whose selectivity is determined by two learnable parameters: its tuning frequency and bandwidth."
-        ],
-        "founderSummary": [
-          "2M-369M parameters.",
-          "Each RQF encoder is pretrained on a dataset and then a readout (e.",
-          "We separately introduce a self-supervised learning objective based on prediction error; the encoder is trained so that its current state predicts its own future activity. Each RQF acts as a band-pass filter whose selectivity is determined by two learnable parameters: its tuning frequency and bandwidth."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
       "summary": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
       "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
@@ -3062,7 +2337,21 @@
       "id": "af01d41ca8dc6",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-26T07:16:27.163Z"
+      "addedAt": "2026-11-26T07:16:27.163Z",
+      "insights": {
+        "whatHappened": "Our framework also addresses the challenge of information asymmetry, where data is available only from the null/pre-change regime and not from the alternative/post-change one such as zero-day attacks or emerging disease related regimes. The proposed statistics monitor the errors of a predictive or reconstructive machine learning model trained solely on null/pre-change data, relying on imperfect generalization (the model's performance will degrade when deployed on data from the alternative/post-change class). 33238v1 Announce Type: new \nAbstract: We propose two general, distribution-free test statistics for binary Sequential Hypothesis Testing (SHT) and Sequential Change Point Detection (SCPD) respectively, in streaming environments where the data (e. Finally, because our methods operate on scalar errors without requiring online retraining or kernel evaluations, they are highly scalable.",
+        "engineerSummary": [
+          "Our framework also addresses the challenge of information asymmetry, where data is available only from the null/pre-change regime and not from the alternative/post-change one such as zero-day attacks or emerging disease related regimes.",
+          "The proposed statistics monitor the errors of a predictive or reconstructive machine learning model trained solely on null/pre-change data, relying on imperfect generalization (the model's performance will degrade when deployed on data from the alternative/post-change class).",
+          "33238v1 Announce Type: new Abstract: We propose two general, distribution-free test statistics for binary Sequential Hypothesis Testing (SHT) and Sequential Change Point Detection (SCPD) respectively, in streaming environments where the data (e. Finally, because our methods operate on scalar errors without requiring online retraining or kernel evaluations, they are highly scalable."
+        ],
+        "founderSummary": [
+          "Our framework also addresses the challenge of information asymmetry, where data is available only from the null/pre-change regime and not from the alternative/post-change one such as zero-day attacks or emerging disease related regimes.",
+          "The proposed statistics monitor the errors of a predictive or reconstructive machine learning model trained solely on null/pre-change data, relying on imperfect generalization (the model's performance will degrade when deployed on data from the alternative/post-change class).",
+          "33238v1 Announce Type: new Abstract: We propose two general, distribution-free test statistics for binary Sequential Hypothesis Testing (SHT) and Sequential Change Point Detection (SCPD) respectively, in streaming environments where the data (e. Finally, because our methods operate on scalar errors without requiring online retraining or kernel evaluations, they are highly scalable."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "One Token, Many Lessons: Sliding-Window Attention within Gated Delta Networks",
@@ -3077,7 +2366,21 @@
       "id": "a865771ff8d9b",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-26T07:16:27.163Z"
+      "addedAt": "2026-11-26T07:16:27.163Z",
+      "insights": {
+        "whatHappened": "From this perspective, the effectiveness of state learning depends not only on the update rule but also on how the key-value learning pairs used for state updates are constructed. The local mixing strategy can be incorporated into any Delta-Rule-based linear attention architecture without changing its state update equations or chunkwise parallel algorithms. In SWGDN, carrying information from the same token across updates can help the recurrent state reinforce a previously learned association. While existing work has largely focused on how the state is updated and organized, we investigate how the learning pairs used for state updates are constructed.",
+        "engineerSummary": [
+          "From this perspective, the effectiveness of state learning depends not only on the update rule but also on how the key-value learning pairs used for state updates are constructed.",
+          "The local mixing strategy can be incorporated into any Delta-Rule-based linear attention architecture without changing its state update equations or chunkwise parallel algorithms.",
+          "In SWGDN, carrying information from the same token across updates can help the recurrent state reinforce a previously learned association. While existing work has largely focused on how the state is updated and organized, we investigate how the learning pairs used for state updates are constructed."
+        ],
+        "founderSummary": [
+          "From this perspective, the effectiveness of state learning depends not only on the update rule but also on how the key-value learning pairs used for state updates are constructed.",
+          "The local mixing strategy can be incorporated into any Delta-Rule-based linear attention architecture without changing its state update equations or chunkwise parallel algorithms.",
+          "In SWGDN, carrying information from the same token across updates can help the recurrent state reinforce a previously learned association. While existing work has largely focused on how the state is updated and organized, we investigate how the learning pairs used for state updates are constructed."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Conservative Overlap Fuzzy Rough Sets for Incomplete Data",
@@ -3092,7 +2395,21 @@
       "id": "a77050cf38aa1",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "1 attributes, against 5. At equal reduct size, COFRS selects more informative attributes than random subsets. We propose the Conservative Overlap Fuzzy Rough Set (COFRS) model. The difference is significant against Tol-RS_tau, Zhou-RS and COFRS-min (Holm-adjusted Wilcoxon p<0.",
+        "engineerSummary": [
+          "1 attributes, against 5.",
+          "At equal reduct size, COFRS selects more informative attributes than random subsets.",
+          "We propose the Conservative Overlap Fuzzy Rough Set (COFRS) model. The difference is significant against Tol-RS_tau, Zhou-RS and COFRS-min (Holm-adjusted Wilcoxon p<0."
+        ],
+        "founderSummary": [
+          "1 attributes, against 5.",
+          "At equal reduct size, COFRS selects more informative attributes than random subsets.",
+          "We propose the Conservative Overlap Fuzzy Rough Set (COFRS) model. The difference is significant against Tol-RS_tau, Zhou-RS and COFRS-min (Holm-adjusted Wilcoxon p<0."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Antares-Smaug: Adversarial Names, Tokens and Attack Rewrites: Sanitisers Miss Unseen Generalisations",
@@ -3107,7 +2424,21 @@
       "id": "aeea58e4f2b8d",
       "relevanceScore": 10,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "Option descriptions barely matter (2%). Fine-tuning on build families only (against an unchanged-rows control) cuts held-out sentence attacks (three held-out families) from 33% to 3% but character edits only from 25% to 20%. An injection works through the option name: a sentence naming an option steers the released model even when negated (32%), while an imperative naming no option does not (5%). A label-free check that deletes the option names and measures the shift flags held-out sentence attacks (AUROC 0.",
+        "engineerSummary": [
+          "Option descriptions barely matter (2%).",
+          "Fine-tuning on build families only (against an unchanged-rows control) cuts held-out sentence attacks (three held-out families) from 33% to 3% but character edits only from 25% to 20%.",
+          "An injection works through the option name: a sentence naming an option steers the released model even when negated (32%), while an imperative naming no option does not (5%). A label-free check that deletes the option names and measures the shift flags held-out sentence attacks (AUROC 0."
+        ],
+        "founderSummary": [
+          "Option descriptions barely matter (2%).",
+          "Fine-tuning on build families only (against an unchanged-rows control) cuts held-out sentence attacks (three held-out families) from 33% to 3% but character edits only from 25% to 20%.",
+          "An injection works through the option name: a sentence naming an option steers the released model even when negated (32%), while an imperative naming no option does not (5%). A label-free check that deletes the option names and measures the shift flags held-out sentence attacks (AUROC 0."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Local subspace encoding for spectral prediction: from TabPFN to operator-adaptive calibration",
@@ -3122,7 +2453,21 @@
       "id": "ac65ea16d440d",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "These results motivate evaluating LVSE alongside existing representation choices. LVSE also improves PLS and Ridge in many cases, with median RMSE reductions of 4. RamanPFN subsequently proposed two spectral representations for tabular inference: Global Compositional Unmixing (GCU) and Local Vibrational Subspace Encoding (LVSE). They do not establish that a selector choosing between raw and LVSE inputs will improve every task.",
+        "engineerSummary": [
+          "These results motivate evaluating LVSE alongside existing representation choices.",
+          "LVSE also improves PLS and Ridge in many cases, with median RMSE reductions of 4.",
+          "RamanPFN subsequently proposed two spectral representations for tabular inference: Global Compositional Unmixing (GCU) and Local Vibrational Subspace Encoding (LVSE). They do not establish that a selector choosing between raw and LVSE inputs will improve every task."
+        ],
+        "founderSummary": [
+          "These results motivate evaluating LVSE alongside existing representation choices.",
+          "LVSE also improves PLS and Ridge in many cases, with median RMSE reductions of 4.",
+          "RamanPFN subsequently proposed two spectral representations for tabular inference: Global Compositional Unmixing (GCU) and Local Vibrational Subspace Encoding (LVSE). They do not establish that a selector choosing between raw and LVSE inputs will improve every task."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Flagging Batch Shift in Flow Cytometry using Jeffreys Divergence between Gaussian Mixtures",
@@ -3137,7 +2482,21 @@
       "id": "a1988713d9412",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "31321v1 Announce Type: new \nAbstract: Machine learning models for clinical flow cytometry are usually evaluated on data drawn from their training distribution. In routine practice, however, acquisition conditions and reagents may change, potentially making predictions unreliable without warning. arXiv:2611. 5 times larger than for retained samples.",
+        "engineerSummary": [
+          "31321v1 Announce Type: new",
+          "Abstract: Machine learning models for clinical flow cytometry are usually evaluated on data drawn from their training distribution.",
+          "In routine practice, however, acquisition conditions and reagents may change, potentially making predictions unreliable without warning. arXiv:2611. 5 times larger than for retained samples."
+        ],
+        "founderSummary": [
+          "31321v1 Announce Type: new",
+          "Abstract: Machine learning models for clinical flow cytometry are usually evaluated on data drawn from their training distribution.",
+          "In routine practice, however, acquisition conditions and reagents may change, potentially making predictions unreliable without warning. arXiv:2611. 5 times larger than for retained samples."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "GHC:Expanding Residual Interfaces in Hyper-Connections",
@@ -3152,7 +2511,21 @@
       "id": "a6d4fb1088d1d",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "By partitioning each branch into parallel groups along attention heads or FFN channels, GHC supplies each group with a distinct stream mixture and aggregates their separate outputs into each stream with learned weights. 31350v1 Announce Type: new \nAbstract: Hyper-Connections expand residual capacity across parallel streams, yet restrict every branch to narrow read and write interfaces: each branch still reads a single stream mixture and writes scaled copies of one output vector to all streams. To lift this bottleneck, we propose Grouped Hyper-Connections (GHC). Moreover, expanding residual interfaces overcomes the diminishing returns of adding streams, allowing wider residual states to yield further gains.",
+        "engineerSummary": [
+          "By partitioning each branch into parallel groups along attention heads or FFN channels, GHC supplies each group with a distinct stream mixture and aggregates their separate outputs into each stream with learned weights.",
+          "31350v1 Announce Type: new",
+          "Abstract: Hyper-Connections expand residual capacity across parallel streams, yet restrict every branch to narrow read and write interfaces: each branch still reads a single stream mixture and writes scaled copies of one output vector to all streams. To lift this bottleneck, we propose Grouped Hyper-Connections (GHC). Moreover, expanding residual interfaces overcomes the diminishing returns of adding streams, allowing wider residual states to yield further gains."
+        ],
+        "founderSummary": [
+          "By partitioning each branch into parallel groups along attention heads or FFN channels, GHC supplies each group with a distinct stream mixture and aggregates their separate outputs into each stream with learned weights.",
+          "31350v1 Announce Type: new",
+          "Abstract: Hyper-Connections expand residual capacity across parallel streams, yet restrict every branch to narrow read and write interfaces: each branch still reads a single stream mixture and writes scaled copies of one output vector to all streams. To lift this bottleneck, we propose Grouped Hyper-Connections (GHC). Moreover, expanding residual interfaces overcomes the diminishing returns of adding streams, allowing wider residual states to yield further gains."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "CaLA: Causal Latent Adjustment for World Models under Adaptive Policies",
@@ -3167,7 +2540,21 @@
       "id": "aaae704e1e44d",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "We study this problem in Match-3 difficulty adjustment, where latent player skill influences both assigned difficulty and churn. But rollouts collected by adaptive policies induce treatment-outcome confounding in imagined rollouts. We then introduce Causal Latent Adjustment (CaLA), a DAG-constrained world model that infers a variational player representation from pretreatment history. We further find that residual correction can degrade causal decision quality despite improving predictive fit, highlighting the need to distinguish predictive accuracy, confounding adjustment and the behavior of downstream causal estimators.",
+        "engineerSummary": [
+          "We study this problem in Match-3 difficulty adjustment, where latent player skill influences both assigned difficulty and churn.",
+          "But rollouts collected by adaptive policies induce treatment-outcome confounding in imagined rollouts.",
+          "We then introduce Causal Latent Adjustment (CaLA), a DAG-constrained world model that infers a variational player representation from pretreatment history. We further find that residual correction can degrade causal decision quality despite improving predictive fit, highlighting the need to distinguish predictive accuracy, confounding adjustment and the behavior of downstream causal estimators."
+        ],
+        "founderSummary": [
+          "We study this problem in Match-3 difficulty adjustment, where latent player skill influences both assigned difficulty and churn.",
+          "But rollouts collected by adaptive policies induce treatment-outcome confounding in imagined rollouts.",
+          "We then introduce Causal Latent Adjustment (CaLA), a DAG-constrained world model that infers a variational player representation from pretreatment history. We further find that residual correction can degrade causal decision quality despite improving predictive fit, highlighting the need to distinguish predictive accuracy, confounding adjustment and the behavior of downstream causal estimators."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "The Cross-Context Threshold Test: Detecting Discrimination Under Environmental Shifts",
@@ -3182,22 +2569,21 @@
       "id": "aec23afc008dc",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-24T08:51:41.782Z"
-    },
-    {
-      "title": "Memorization and Generalization in Generative Models: A Perspective From Energy-based Modeling and Associative Memory",
-      "summary": "arXiv:2611.26797v1 Announce Type: new \nAbstract: Generative models now write working code, produce realistic images, and hold long conversations, yet the mechanisms behind their intelligence still evade our understanding. This thesis explores that puzzle through Associative Memory (AM), in which patterns are stored as energy minima and retrieved through attractor dynamics. Beyond their capacity, AMs form new minima known as spurious states, long regarded as a failure of memory. We argue that this failure is where creativity begins, and that memorization and generalization can coexist as outcomes of one retrieval process. First, we show that diffusion models behave as AMs. With little data, a diffusion model forms a distinct basin of attraction around each training sample. As the data grows, these basins shrink, and spurious states emerge as attractors that blend stored samples yet match none of them. They are the first signs of generative capability. We characterize this transition by measuring the volume, energy, and curvature of these basins across datasets and architectures, including Stable Diffusion. We then turn to language and move beyond the energy-based view of AM. We show that uniform-state discrete diffusion models are AMs capable of retrieving unseen data, with basins of attraction that arise from conditional likelihood maximization alone. As the training set grows, basins around training examples contract while basins around unseen examples expand, until corrupted test sentences are recovered as reliably as training ones. Conditional entropy exposes this coexistence within a single sequence and cheaply diagnoses where a model lies along the transition. Together, these results suggest that AM is a general principle defined by basins of attraction, and that memorization and generalization can coexist within one model. AM thus offers a framework for asking when a generative model recalls and when it creates.",
-      "url": "https://arxiv.org/abs/2611.26797",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "RAG",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a9e7d1b0c4460",
-      "relevanceScore": 10,
-      "whyItMatters": "Relevant to retrieval-augmented generation accuracy and latency.",
-      "addedAt": "2026-11-23T06:17:06.164Z"
+      "addedAt": "2026-11-24T08:51:41.782Z",
+      "insights": {
+        "whatHappened": "We propose a cross-context threshold test that enforces distributional invariance and monotonic threshold decay. 28259v1 Announce Type: new \nAbstract: We study how threshold tests for detecting discrimination under environmental shifts, focusing on the Veil-of-Darkness (VoD) setting where visibility changes between daylight and darkness. We show that standard threshold tests, when applied separately to daylight and darkness data, violate key assumptions: risk distributions drift across contexts and thresholds fluctuate arbitrarily. Our framework generalizes to fairness auditing whenever environmental context influences decisions.",
+        "engineerSummary": [
+          "We propose a cross-context threshold test that enforces distributional invariance and monotonic threshold decay.",
+          "28259v1 Announce Type: new",
+          "Abstract: We study how threshold tests for detecting discrimination under environmental shifts, focusing on the Veil-of-Darkness (VoD) setting where visibility changes between daylight and darkness. We show that standard threshold tests, when applied separately to daylight and darkness data, violate key assumptions: risk distributions drift across contexts and thresholds fluctuate arbitrarily. Our framework generalizes to fairness auditing whenever environmental context influences decisions."
+        ],
+        "founderSummary": [
+          "We propose a cross-context threshold test that enforces distributional invariance and monotonic threshold decay.",
+          "28259v1 Announce Type: new",
+          "Abstract: We study how threshold tests for detecting discrimination under environmental shifts, focusing on the Veil-of-Darkness (VoD) setting where visibility changes between daylight and darkness. We show that standard threshold tests, when applied separately to daylight and darkness data, violate key assumptions: risk distributions drift across contexts and thresholds fluctuate arbitrarily. Our framework generalizes to fairness auditing whenever environmental context influences decisions."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Layer-Readout Interfaces in EEG Foundation Models: Predictive Accessibility and Cross-Dataset Transfer",
@@ -3212,7 +2598,21 @@
       "id": "a3ddc9ec5b82c",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-25T07:28:08.145Z"
+      "addedAt": "2026-11-25T07:28:08.145Z",
+      "insights": {
+        "whatHappened": "Across five models and three tasks, improving the final-layer readout consistently recovers substantial predictive performance, yet intermediate layers remain advantageous within frozen extraction. More crucially, source-selected layers provide a reusable feature interface across datasets, reducing the need for target-side layer search while outperforming final-layer baselines on target datasets. We study this question in EEG foundation models by separating three factors: how representations are read out, whether intermediate layers provide predictive utility beyond the final-layer interface, and whether useful depth structure transfers across datasets. 31320v1 Announce Type: new \nAbstract: Intermediate layers often outperform final layers when foundation models are used as frozen feature extractors, but the source of this advantage is unclear.",
+        "engineerSummary": [
+          "Across five models and three tasks, improving the final-layer readout consistently recovers substantial predictive performance, yet intermediate layers remain advantageous within frozen extraction.",
+          "More crucially, source-selected layers provide a reusable feature interface across datasets, reducing the need for target-side layer search while outperforming final-layer baselines on target datasets.",
+          "We study this question in EEG foundation models by separating three factors: how representations are read out, whether intermediate layers provide predictive utility beyond the final-layer interface, and whether useful depth structure transfers across datasets. 31320v1 Announce Type: new Abstract: Intermediate layers often outperform final layers when foundation models are used as frozen feature extractors, but the source of this advantage is unclear."
+        ],
+        "founderSummary": [
+          "Across five models and three tasks, improving the final-layer readout consistently recovers substantial predictive performance, yet intermediate layers remain advantageous within frozen extraction.",
+          "More crucially, source-selected layers provide a reusable feature interface across datasets, reducing the need for target-side layer search while outperforming final-layer baselines on target datasets.",
+          "We study this question in EEG foundation models by separating three factors: how representations are read out, whether intermediate layers provide predictive utility beyond the final-layer interface, and whether useful depth structure transfers across datasets. 31320v1 Announce Type: new Abstract: Intermediate layers often outperform final layers when foundation models are used as frozen feature extractors, but the source of this advantage is unclear."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning the Projection onto the Data Support: Distribution Learning that Avoids Memorization",
@@ -3227,7 +2627,21 @@
       "id": "aa1b5d39de0bd",
       "relevanceScore": 8,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-11-24T08:51:41.782Z"
+      "addedAt": "2026-11-24T08:51:41.782Z",
+      "insights": {
+        "whatHappened": "In contrast to widely used generative models such as diffusion models, whose objectives can be minimized by memorizing training samples, our formulation excludes such behavior. 28234v1 Announce Type: new \nAbstract: We introduce a framework for learning distributions supported on manifolds based on estimating the nearest-point projection onto the data support. We also introduce a direct memorization metric to verify that the learned projection generates new samples rather than reproducing the training set. arXiv:2611.",
+        "engineerSummary": [
+          "In contrast to widely used generative models such as diffusion models, whose objectives can be minimized by memorizing training samples, our formulation excludes such behavior.",
+          "28234v1 Announce Type: new",
+          "Abstract: We introduce a framework for learning distributions supported on manifolds based on estimating the nearest-point projection onto the data support. We also introduce a direct memorization metric to verify that the learned projection generates new samples rather than reproducing the training set. arXiv:2611."
+        ],
+        "founderSummary": [
+          "In contrast to widely used generative models such as diffusion models, whose objectives can be minimized by memorizing training samples, our formulation excludes such behavior.",
+          "28234v1 Announce Type: new",
+          "Abstract: We introduce a framework for learning distributions supported on manifolds based on estimating the nearest-point projection onto the data support. We also introduce a direct memorization metric to verify that the learned projection generates new samples rather than reproducing the training set. arXiv:2611."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "FoGConcept: Identifying Interpretable Movement Concepts for Freezing-of-Gait Detection from Multi-Scale IMU Signals",
@@ -3242,115 +2656,69 @@
       "id": "a578e15019843",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-24T08:51:41.782Z"
-    },
-    {
-      "title": "Towards Robust Partial-Edit Deepfake Localization: An edit and Generator Conditioned Analysis",
-      "summary": "arXiv:2611.26903v1 Announce Type: new \nAbstract: Partial-edit deepfake localization aims to identify manipulated regions within otherwise authentic speech. Recent systems report strong overall results, but aggregate scores do not reveal whether this performance holds across different editing conditions. In this work, we present an edit- and generator-conditioned analysis of Segment-Aware Localization (SAL) using WavLM-Large and XLS-R representations on the VoiceCraft and SSR-Speech subsets of PartialEdit. We categorize edits along three transcript-derived axes, namely content, meaning change, and editing operation, and evaluate each generator separately. While both representations achieve strong overall performance, localization is noticeably weaker on SSR-Speech. From our experiments, we found that the deletion is the hardest operation, and deletions produced by SSR-Speech are the most challenging condition for both representations. In contrast, edit content, meaning change, and sentence novelty have smaller effects. These findings show that a single aggregate score can mask important weaknesses, and that partial-edit localization should be evaluated separately across generators and edit types.",
-      "url": "https://arxiv.org/abs/2611.26903",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Multimodal AI",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ad255db050aae",
-      "relevanceScore": 8,
-      "whyItMatters": "Expands what AI systems can perceive and generate.",
-      "addedAt": "2026-11-23T06:17:06.164Z"
-    },
-    {
-      "title": "On the loss landscape of the linear neural network: beyond critical points",
-      "summary": "arXiv:2611.26671v1 Announce Type: new \nAbstract: While the critical points of the loss landscape in linear neural networks have been extensively studied since the seminal work of Baldi \\& Hornik in the late 1980s, a description of this landscape at an intermediate or global scale is still lacking. Such a characterization is crucial, particularly as a substantial body of literature indicates that gradient descent circumvents critical points. The present article introduces an intermediate structure, termed the critical thalweg, which encompasses all critical points and exhibits key geometric properties. Beyond providing a geometric proof of Baldi \\& Hornik's results using simpler assumptions than the existing literature, this framework offers a global view of the loss landscape that can be easily visualized in a two-dimensional plane. Empirical observations suggest that gradient descent is attracted toward the critical thalweg, along which the loss continues to decrease to its global minimum.",
-      "url": "https://arxiv.org/abs/2611.26671",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ae86b0f581b1a",
-      "relevanceScore": 8,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z"
-    },
-    {
-      "title": "Who Should Verify? Reviewer Selection with Partial Information and Outcome Audits",
-      "summary": "arXiv:2611.26770v1 Announce Type: new \nAbstract: Selecting an AI reviewer requires evidence about what it does after reading a draft. On a fixed batch of items, a team can keep the original answers or adopt one reviewer's answers throughout. We ask how much it costs to certify that the chosen procedure falls at most a specified number of correct answers short of the best available procedure, for every completion of the unobserved evidence. When all reviews are available and only verified answer keys cost money, we give an exact stopping rule and an integer program for the cheapest certificate in hindsight. When reviews and keys both have prices, a polynomial-time algorithm using the completed record approximates the minimum certificate cost within a factor logarithmic in the number of procedures. This dependence is tight to leading order unless P equals NP. Finding a certificate can be much more expensive. We exhibit a two-procedure family with $n$ unresolved items where one purchase suffices in hindsight but the exact minimax expected search cost is $(n+1)/2$. For two binary procedures under a known independent and identically distributed item law, five counts suffice to compute an optimal search policy. We replay reviews on 2,000 MMLU questions, 896 numerical reports, and 48 Singapore electricity forecast reports. With reviews available, a targeted audit used 6.9% fewer keys on MMLU and 1.2% fewer on numerical reports than a fixed order selected on development data. Compared with selection by stand-alone accuracy, the chosen procedures gained 2.94 percentage points on held-out MMLU questions and zero on numerical reports. On electricity reports, five checks certified a tie across all 48, yet each procedure was correct only eight times.",
-      "url": "https://arxiv.org/abs/2611.26770",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "AI Infrastructure",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a2e342284bb78",
-      "relevanceScore": 8,
-      "whyItMatters": "Impacts hardware, scaling, and deployment decisions.",
-      "addedAt": "2026-11-23T06:17:06.164Z"
-    },
-    {
-      "title": "Cross-Attack Robust Aggregation for Federated Learning",
-      "summary": "arXiv:2611.26731v1 Announce Type: new \nAbstract: Federated learning (FL) lets resource-constrained IoT and edge devices train a shared model without exchanging raw data, but compromised or faulty devices can poison the global model. Existing robust aggregators each fail in some regime: naive averaging (FedAvg) collapses under high-magnitude attacks, whereas distance- and statistics-based defenses (Krum, median, trimmed mean) sacrifice accuracy on non-IID data and remain vulnerable to stealthy attacks. We present FedTether, which reweights client updates by their deviation from a coordinatewise median through a robust, dead-zoned score applied as a server-side optimizer step. Across three datasets, three attack types, and Byzantine fractions up to 40%, FedTether is the only method top-tier in every regime: it matches FedAvg under stealthy attacks with no robustness tax, exceeds robust baselines by up to 42 accuracy points, and stays accurate where high-magnitude attacks reduce FedAvg to near-random. These properties persist at 50 clients under partial participation, with no shared data or validation set.",
-      "url": "https://arxiv.org/abs/2611.26731",
-      "publishedAt": "2026-11-23T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a5dba2522f497",
-      "relevanceScore": 6,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-11-23T06:17:06.164Z"
+      "addedAt": "2026-11-24T08:51:41.782Z",
+      "insights": {
+        "whatHappened": "2% for FoG detection. Our findings show that accurate FoG detection can be understood through human-recognizable movement patterns, providing new insight into what a detection model learns to distinguish FoG from non-FoG movement. Current inertial measurement unit (IMU)-based models can detect FoG accurately, but they fail to explain their predictions in terms of human-understandable movement concepts. Accordingly, we propose FoGConcept, a mechanism-based interpretability framework for learning movement concepts from multi-scale IMU signals.",
+        "engineerSummary": [
+          "2% for FoG detection.",
+          "Our findings show that accurate FoG detection can be understood through human-recognizable movement patterns, providing new insight into what a detection model learns to distinguish FoG from non-FoG movement.",
+          "Current inertial measurement unit (IMU)-based models can detect FoG accurately, but they fail to explain their predictions in terms of human-understandable movement concepts. Accordingly, we propose FoGConcept, a mechanism-based interpretability framework for learning movement concepts from multi-scale IMU signals."
+        ],
+        "founderSummary": [
+          "2% for FoG detection.",
+          "Our findings show that accurate FoG detection can be understood through human-recognizable movement patterns, providing new insight into what a detection model learns to distinguish FoG from non-FoG movement.",
+          "Current inertial measurement unit (IMU)-based models can detect FoG accurately, but they fail to explain their predictions in terms of human-understandable movement concepts. Accordingly, we propose FoGConcept, a mechanism-based interpretability framework for learning movement concepts from multi-scale IMU signals."
+        ]
+      },
+      "insightsAttempted": true
     }
   ],
   "githubTrending": [
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-      "stars": 188214,
-      "forks": 45819,
+      "stars": 188233,
+      "forks": 45822,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 178809,
-      "forks": 22776,
+      "stars": 178897,
+      "forks": 22779,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 120493,
-      "forks": 10479,
+      "stars": 120712,
+      "forks": 10502,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 109226,
-      "forks": 16878,
+      "stars": 109312,
+      "forks": 16889,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99005,
-      "forks": 14476,
+      "stars": 99031,
+      "forks": 14484,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 94524,
-      "forks": 12684,
+      "stars": 94585,
+      "forks": 12699,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
