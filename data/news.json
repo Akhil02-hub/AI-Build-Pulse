@@ -1,9 +1,38 @@
 {
-  "generatedAt": "2026-12-06T11:48:16.404+05:30",
+  "generatedAt": "2026-12-07T12:16:58.395+05:30",
   "retentionDays": 7,
-  "totalStories": 61,
-  "newToday": 1,
+  "totalStories": 91,
+  "newToday": 30,
   "articles": [
+    {
+      "title": "Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Trajectories",
+      "summary": "arXiv:2612.06387v1 Announce Type: new \nAbstract: Large language models (LLMs) are used in a growing number of applications and systems, and they increasingly work on their own as agents rather than as assistants that a person checks at each step. As their use expands into more domains, task misalignment can affect a growing range of critical systems, decisions, and actions. Meta-prompting methods improve alignment and performance by optimizing a target instruction set, the prompt or agent skill that an executor model follows to perform a task. They primarily rely on individual sample labels to specify the intended behavior and to guide revision. Labeling samples by hand does not scale and becomes impractical when inputs are long or complex. This limits the range of tasks a human can reasonably supervise and leaves gaps in alignment for segments of the data that are never labeled. Without proper alignment, an LLM may produce outputs, or an agent take actions, that conflict with the task requirements and negatively affect the systems that rely on them. We introduce unlabeled prompt optimization (UPO), a meta-prompting method that does not require any sample-level labels. Instead, a reviewer adds feedback to patterns that cluster together samples with similar trajectories produced by the executor model. The unit of review shifts from a sample to a pattern. We evaluate UPO on six benchmarks spanning classification, generation, and agentic tool use, with two executor models from different model families, Claude Haiku 4.5 and GPT-5.6 Luna, which are cost-effective and can be deployed at scale. Across the six benchmarks, UPO achieves competitive performance compared to state-of-the-art baselines while requiring up to 195$\\times$ fewer review units.",
+      "url": "https://arxiv.org/abs/2612.06387",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a244299f7afc1",
+      "relevanceScore": 46,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "As their use expands into more domains, task misalignment can affect a growing range of critical systems, decisions, and actions. We introduce unlabeled prompt optimization (UPO), a meta-prompting method that does not require any sample-level labels. We evaluate UPO on six benchmarks spanning classification, generation, and agentic tool use, with two executor models from different model families, Claude Haiku 4. Meta-prompting methods improve alignment and performance by optimizing a target instruction set, the prompt or agent skill that an executor model follows to perform a task.",
+        "engineerSummary": [
+          "As their use expands into more domains, task misalignment can affect a growing range of critical systems, decisions, and actions.",
+          "We introduce unlabeled prompt optimization (UPO), a meta-prompting method that does not require any sample-level labels.",
+          "We evaluate UPO on six benchmarks spanning classification, generation, and agentic tool use, with two executor models from different model families, Claude Haiku 4. Meta-prompting methods improve alignment and performance by optimizing a target instruction set, the prompt or agent skill that an executor model follows to perform a task."
+        ],
+        "founderSummary": [
+          "As their use expands into more domains, task misalignment can affect a growing range of critical systems, decisions, and actions.",
+          "We introduce unlabeled prompt optimization (UPO), a meta-prompting method that does not require any sample-level labels.",
+          "We evaluate UPO on six benchmarks spanning classification, generation, and agentic tool use, with two executor models from different model families, Claude Haiku 4. Meta-prompting methods improve alignment and performance by optimizing a target instruction set, the prompt or agent skill that an executor model follows to perform a task."
+        ]
+      },
+      "insightsAttempted": true
+    },
     {
       "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
       "summary": "As agents begin to act on a user’s behalf, open source technologies enable users to control what models they run, as well as where and how they run them — including on their local hardware — helping make technological advancements more accessible, affordable and secure.\n\n\n The latest local AI hardware — including NVIDIA RTX Spark , DGX Spark and DGX Station — lets companies run open models safely and economically, fine-tune them for their needs and retrain using their data. And tools like OpenShell allow users to deploy and run agents safely.\n\n\n At GTC D.C., NVIDIA is bringing new capabilities to every layer of that stack:\n\n\n \n OpenShell enables agents to run sandboxing under strict security controls. The open, secure agent runtime is coming to Perplexity’s Portable Computer, and ServiceNow’s Arc desktop agent. \n DGX Spark clusters now scale to eight systems with NVIDIA Sync Cluster Assistant, running large, frontier-class models like Muse Spark Open locally. \n Experimental Ubuntu and Omarchy support arrives on NVIDIA RTX Spark laptops. \n New powerful open models empower agents, from NVIDIA Nemotron 4 Super to NVIDIA Nemotron 3.5 Decision, Thinking Machines&#8217; Inkling 2 Mini and Meta&#8217;s Muse Spark Open. \n \n &nbsp;\n\n\n Read All NVIDIA GTC Washington, D.C., Announcements \n &nbsp;\n\n\n OpenShell Enables Advanced Security in Local AI Agents  \n Agents can supercharge user productivity by reading files, running tools and writing code. Given those capabilities, it’s important to set clear boundaries on what an agent can do. OpenShell enforces those boundaries by running the agent in a sandbox with user-defined security policies.   \n\n\n For example, a developer can let a coding agent freely edit and test in one repository without asking for permission at every step, while keeping the rest of the system off limits.\n\n\n Perplexity’s local agent platform, Portable Computer, is enabling OpenShell in beta on their Windows app, coming later this week. Follow @NVIDIARTXSpark on X for availability updates.\n\n\n ServiceNow built its Arc desktop agent from the ground up on OpenShell, relying on its secure runtime to enforce agent policy on local systems. Arc also taps into NVIDIA NeMo Switchyard model routing, enabling users to direct queries to smaller, cheaper models and escalate to larger models when needed.\n\n\n Learn more about NVIDIA’s work advancing agent safety .\n\n\n DGX Spark Clusters Enable Frontier Intelligence Deskside \n The most capable open models span hundreds of billions of parameters, which is more than a single system can hold in local memory, requiring cloud or data center resources to run them. Clustering DGX Spark systems together enables systems to pool memory to run these large models, keeping data local and eliminating per-token fees.\n\n\n The NVIDIA Sync app simplifies creating DGX Spark clusters. The app has been updated to support clustering of up to eight DGX Spark systems.\n\n\n With a cluster of eight DGX Spark systems, users can run ultralarge models such as Muse Spark Open for a completely local, frontier-class experience.\n\n\n DGX Spark clusters provide benefits beyond serving, delivering AI compute performance of up to 1 petaflop per system for pretraining workloads. An eight DGX Spark node cluster delivers an over 7x speedup over a single DGX Spark for pretraining a nanochat model with 896.5 million parameters, 20 transformer layers, and 1,280 and 2,048 token sequences — making DGX Spark clusters an ideal local platform for training small models from scratch.\n\n\n Clustering on DGX Spark is accelerated by the ultrafast NVIDIA ConnectX-7 interconnect. Users can connect up to four DGX Spark systems directly to each other using the ConnectX-7 cables, known as QSFP cables. Clustering eight DGX Spark systems requires connecting the systems using a network switch.\n\n\n Playbooks for multi-system cluster setups are available on build.nvidia.com/spark .\n\n\n Linux Experimental Distributions Now Available on NVIDIA RTX Spark Systems \n NVIDIA has collaborated with the open source community to enable Linux support in RTX Spark. The first experimental distributions are available for feedback: Canonical’s Ubuntu , and Omarchy’s agentic-first OS.\n\n\n The experience today is experimental, and compatibility may vary by device and workload. To get started:   \n\n\n \n Check hardware compatibility . For Ubuntu, check the setup guide for the list of compatible devices. Omarchy currently works with ASUS and Dell systems, with additional manufacturer support coming shortly. \n Update Firmware. Go to Settings → Windows Update, install all available updates and restart. For users with ASUS laptops, complete the extra firmware update, and see the firmware instructions . \n Install Linux. Create a bootable USB drive and follow the distro setup guide. To keep Windows, follow the dual-boot setup steps for Ubuntu , Omarchy or Omarchy . \n \n Once Linux is installed, the recommended playbooks are available to inspire the next project:\n\n\n \n Run models and create content: Try ComfyUI , Open WebUI with Ollama or llama.cpp on DGX Spark . \n Build agents and set up compute: Get started with a command-line coding agent , try example NVIDIA NemoClaw agents or register AI compute with Brev . \n Fine-tune and optimize models: Explore LLaMA Factory , NVIDIA NeMo , Unsloth , vision language model fine-tuning or NVFP4 quantization with NVIDIA Model Optimizer . \n \n Developers are encouraged to share their experience with these experimental Linux builds with the Canonical Ubuntu and Omarchy teams, and the NVIDIA developer forums using the RTX-Spark-Linux tag. User feedback helps improve Linux support on NVIDIA RTX Spark.\n\n\n New Open Models for On-Device Agents \n NVIDIA Nemotron is a family of open models built for long-running agentic AI that developers can post-train on their own data and run on infrastructure they choose. Nemotron 4 Super , announced at GTC Washington, D.C. , today, is the first model in the new NVIDIA Nemotron 4 family. It’s designed for long-running coding and enterprise knowledge work agents and is expected to be available early next year.\n\n\n Nemotron 3.5 Decision is NVIDIA’s first decision model. The 8-billion-parameter open model helps agents classify requests, select tools or escalate complex cases to a person or larger model, and runs locally with vLLM on NVIDIA DGX Spark, DGX Station and RTX PRO 6000. NVIDIA plans to release Nemotron 3.5 Decision later this month.\n\n\n Thinking Machines ’ Inkling 2 Mini is a 26.4-billion-parameter open weight model that features a new looped transformer architecture that improves reasoning and agentic capabilities while maintaining a small memory footprint. With Unsloth’s recently released 3-bit quantization, people are successfully running it in as little as 16GB VRAM, enabling users to run agents in consumer-grade hardware such as NVIDIA RTX Spark 32GB Windows laptops. Download the original model weights from Hugging Face or Unsloth’s 3-bit checkpoint .\n\n\n Meta’s Muse Spark Open , an 816-billion-parameter model for coding, image reasoning and multistep tool use, now has optimized NVIDIA inference recipes to run with vLLM on one DGX Station , two DGX Station systems or eight DGX Spark systems .\n\n\n What to See at GTC Washington, D.C. \n To dive deeper into the latest developments, GTC Washington, D.C. attendees can tune into sessions on agents and on-device AI , with replays available on NVIDIA On-Demand after the event.\n\n\n Through Thursday, Dec. 3, at Supplyhouse D.C., attendees can also explore live agent demos, build a local AI agent with help from NVIDIA engineers at the Builder Bar and get resources to keep building at home. Attendees can purchase NVIDIA RTX Spark, DGX Spark and Jetson developer kits at the on-site Spark Store.\n\n\n Plus, ServiceNow is demoing its Arc desktop agent on RTX Spark — built from the ground up on OpenShell, and now with local model routing powered by NeMo Switchyard and Nemotron open models — for cost-efficient inference and data security. Check out the demo at GTC D.C. booth H965.\n\n\n #ICYMI: Recent Updates From NVIDIA Local AI \n NVIDIA PAIR 1.1. The latest release delivers vLLM support, expanding model downloads and improving routing, startup and reliability across paired devices. Download NVIDIA PAIR .\n\n\n Scaling Local AI With DGX Spark : Check out the latest NVIDIA technical blog on how clustering up to eight DGX Spark systems to run multi-model orchestration, enabling queries to be routed to small models for quick answers or to up to 1-trillion-parameter models to get access to frontier intelligence.\n\n\n Follow NVIDIA RTX Spark on X , Instagram , TikTok and Facebook — and stay informed by subscribing to the NVIDIA Local AI newsletter . Follow NVIDIA Workstation on LinkedIn and X .  \n\n\n See notice regarding software product information. \n\n\n Livestream the NVIDIA GTC Washington, D.C., spotlight sessions from NVIDIA leaders and explore sessions . \n\n\n &nbsp;\n\n\n Read All NVIDIA GTC Washington, D.C., Announcements",
@@ -179,6 +208,64 @@
       "insightsAttempted": true
     },
     {
+      "title": "TRACE: Benchmarking Agentic Causal Estimation from Text under Covariate and Posterior Shift",
+      "summary": "arXiv:2612.06351v1 Announce Type: new \nAbstract: Average treatment effect (ATE) estimation is central to causal inference, but extending it to settings with open-ended text covariates is not straightforward. An estimator must connect information in individual narratives to a target-population effect, even when source and target populations differ in their covariates and causal mechanisms. Large language models (LLMs) can interpret text and perform mathematical reasoning, but those abilities alone do not ensure reliable effect estimates. To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. Generic LLM agents, including direct estimation and planning-based approaches, are unreliable on this benchmark, while structured statistical estimators remain competitive. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change. TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation. TRACE-NN is an LLM-free, factor-augmented neural realization of the same framework. Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs. We finally prove that the proposed TRACE is doubly robust, which will give consistent estimation of ATE as long as either the propensity or outcome model is consistently estimated.",
+      "url": "https://arxiv.org/abs/2612.06351",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a7dbd5e93e676",
+      "relevanceScore": 30,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs. TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation. To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change.",
+        "engineerSummary": [
+          "Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs.",
+          "TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation.",
+          "To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change."
+        ],
+        "founderSummary": [
+          "Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs.",
+          "TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation.",
+          "To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Nomi-Mem: Hippocampus-Neocortex-Inspired Sparse-Dense Memory Self-Organization for LLM Agents",
+      "summary": "arXiv:2612.06375v1 Announce Type: new \nAbstract: Memory is essential for LLM agents to retain and reuse information, but reliable associative access remains challenging over extended interactions. Relevant evidence may span temporally distant interactions, yet existing methods often decouple associative memory organization from fine-grained evidence retrieval and therefore miss related information. Inspired by hippocampus-neocortex interactions in human memory, we propose Nomi-Mem, a sparse-dense memory self-organization framework for LLM agents. Within the resulting memory bank, Sparse Attractor (SA) performs associative indexing over topic basins, while Dense Representation (DR) supports fine-grained memory consolidation over candidate chunks. Sparse-to-dense activation and dense-to-sparse calibration close the bidirectional interaction loop, forming a brain-inspired mechanism for memory organization. Experiments on LongMemEval, 2WikiMultiHopQA, and MuSiQue show that Nomi-Mem achieves the best R@5 on all three benchmarks and the best average QA performance with GPT-4.1-mini. Ablations with different retrievers show that SA, DR, and the sparse-dense interaction modules each contribute to performance, supporting self-organization as a practical mechanism for memory retrieval.",
+      "url": "https://arxiv.org/abs/2612.06375",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ab7c11d96b79e",
+      "relevanceScore": 30,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Inspired by hippocampus-neocortex interactions in human memory, we propose Nomi-Mem, a sparse-dense memory self-organization framework for LLM agents. Sparse-to-dense activation and dense-to-sparse calibration close the bidirectional interaction loop, forming a brain-inspired mechanism for memory organization. Within the resulting memory bank, Sparse Attractor (SA) performs associative indexing over topic basins, while Dense Representation (DR) supports fine-grained memory consolidation over candidate chunks. Relevant evidence may span temporally distant interactions, yet existing methods often decouple associative memory organization from fine-grained evidence retrieval and therefore miss related information.",
+        "engineerSummary": [
+          "Inspired by hippocampus-neocortex interactions in human memory, we propose Nomi-Mem, a sparse-dense memory self-organization framework for LLM agents.",
+          "Sparse-to-dense activation and dense-to-sparse calibration close the bidirectional interaction loop, forming a brain-inspired mechanism for memory organization.",
+          "Within the resulting memory bank, Sparse Attractor (SA) performs associative indexing over topic basins, while Dense Representation (DR) supports fine-grained memory consolidation over candidate chunks. Relevant evidence may span temporally distant interactions, yet existing methods often decouple associative memory organization from fine-grained evidence retrieval and therefore miss related information."
+        ],
+        "founderSummary": [
+          "Inspired by hippocampus-neocortex interactions in human memory, we propose Nomi-Mem, a sparse-dense memory self-organization framework for LLM agents.",
+          "Sparse-to-dense activation and dense-to-sparse calibration close the bidirectional interaction loop, forming a brain-inspired mechanism for memory organization.",
+          "Within the resulting memory bank, Sparse Attractor (SA) performs associative indexing over topic basins, while Dense Representation (DR) supports fine-grained memory consolidation over candidate chunks. Relevant evidence may span temporally distant interactions, yet existing methods often decouple associative memory organization from fine-grained evidence retrieval and therefore miss related information."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Multimodal AI Detection In Two Words",
       "summary": "arXiv:2612.02621v1 Announce Type: new \nAbstract: AI-generated text, images, audio, and video are now ubiquitous and difficult for humans to reliably identify, making automated detection a practical necessity. Existing detectors are, however, largely unimodal and their predictions are not faithfully explainable. We propose a unified method that addresses both of these issues by extending neologism learning from steering of text generation to multimodal classification. We add two tokens $\\lt\\mathtt{REAL}\\gt$ and $\\lt\\mathtt{AIGEN}\\gt$, to the vocabulary of an otherwise-frozen multimodal LLM (MLLM) and train only their embedding rows (less than 0.001% of the backbone), making the model's next-token distribution encode the real vs. AI-generated prediction. Because all modalities exist in a shared input embedding space, the same token pair may apply across text, image, audio, and video without the need for modality-specific heads. We show that configurations trained on only some of these modalities do, in fact, transfer to held-out modalities. The trained tokens further admit natural-language descriptions of what $\\lt\\mathtt{REAL}\\gt$ and $\\lt\\mathtt{AIGEN}\\gt$ have come to mean, without explicit supervision; we validate their causal faithfulness via plug-in evaluation. Across text, audio, image, and video benchmarks, our method matches or exceeds modality-specific detectors and outperforms MLLM-based explainable detectors, despite training orders of magnitude fewer parameters without human-annotated explanations. Code, weights, and data are available at https://neologism-detection.github.io/.",
       "url": "https://arxiv.org/abs/2612.02621",
@@ -237,6 +324,35 @@
       "insightsAttempted": true
     },
     {
+      "title": "Why Personalized LLM Agents Fail at Implicit Preference Updates",
+      "summary": "arXiv:2612.06323v1 Announce Type: new \nAbstract: Alignment between a user and a personalized assistant is not a static achievement. Circumstances evolve, and users typically communicate these shifts through life events rather than explicit declarations. Whether a preference revision successfully registers with the assistant is therefore a property of the coupled interaction system rather than a capability of the model in isolation. We introduce a novel diagnostic framework that rigorously isolates implicit event-to-preference inference from standard memory retrieval. Evaluating nine models on 27,720 items, we find that assistants honor explicitly declared revisions with near-perfect accuracy but barely recognize revisions implied by events, performing significantly below chance at 2.2 to 13.3\\%. These implicit signals are nevertheless highly legible to humans, as annotators resolve them at 93.3\\% accuracy, maintaining 90.0\\% on strictly unambiguous subsets where model accuracy falls to 2.2\\%. We demonstrate that this deficit is neither a long-context retrieval failure nor a bottleneck solvable by increased test-time computation. Blind-scored reasoning traces reveal a dissociation between stated reasoning and final choice where models that derive an event's consequence are no more likely to act on it than those that do not. The strongest predictor we identify is the weight the interaction places on the initial statement, which is set by the framing. Recasting the exchange as an ordinary conversation rather than an evaluation improves accuracy by 52 points, while inducing a mirror vulnerability where assistants improperly override explicit preferences. A deployed system can thus be overly deferential to initial statements and insufficiently deferential to recent ones, demonstrating that robust preference supersession relies fundamentally on the dynamics of the user-agent coupling. We have released the datasets, model output, and code.",
+      "url": "https://arxiv.org/abs/2612.06323",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "adff7648d0c6a",
+      "relevanceScore": 28,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Circumstances evolve, and users typically communicate these shifts through life events rather than explicit declarations. 0\\% on strictly unambiguous subsets where model accuracy falls to 2. 3\\% accuracy, maintaining 90. Recasting the exchange as an ordinary conversation rather than an evaluation improves accuracy by 52 points, while inducing a mirror vulnerability where assistants improperly override explicit preferences.",
+        "engineerSummary": [
+          "Circumstances evolve, and users typically communicate these shifts through life events rather than explicit declarations.",
+          "0\\% on strictly unambiguous subsets where model accuracy falls to 2.",
+          "3\\% accuracy, maintaining 90. Recasting the exchange as an ordinary conversation rather than an evaluation improves accuracy by 52 points, while inducing a mirror vulnerability where assistants improperly override explicit preferences."
+        ],
+        "founderSummary": [
+          "Circumstances evolve, and users typically communicate these shifts through life events rather than explicit declarations.",
+          "0\\% on strictly unambiguous subsets where model accuracy falls to 2.",
+          "3\\% accuracy, maintaining 90. Recasting the exchange as an ordinary conversation rather than an evaluation improves accuracy by 52 points, while inducing a mirror vulnerability where assistants improperly override explicit preferences."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving",
       "summary": "arXiv:2612.02720v1 Announce Type: new \nAbstract: Open-source vision-language-action (VLA) models for autonomous driving can make systematic errors on challenging scenarios, and additional supervised training can exacerbate these failures. Privileged self-distillation promises to convert information available at training time into improvements in a deployment-time policy. We introduce CritiqueWheel, a critique-privileged self-distillation framework that uses critiques of a model's failures as privileged supervision for trajectory-producing VLAs. After pretraining a driving VLA, we mine poor trajectory predictions and generate textual critiques with a VLM critic that diagnose each error using the ground-truth trajectory. We use the failed trajectory and critique as privileged context for a teacher, then distill its behavior into a student that receives only deployment-time inputs. To prevent the teacher from over-relying on information unavailable to the student, we introduce a privileged information bottleneck that regularizes it toward the original unprivileged VLA. We find that the most accurate privileged teacher is not the best distillation target, revealing a trade-off between exploiting corrective feedback and preserving distillability. Compared with continued supervised training, standard self-distillation, and variants without informative feedback, our method substantially improves downstream driving metrics. On the WOD-E2E benchmark, CritiqueWheel achieves state-of-the-art rater feedback score; on NAVSIM benchmarks, it improves pseudo-closed-loop planning across multiple VLA backbones and continues to improve over repeated cycles of failure mining. Our results demonstrate that self-distilling corrective critiques can turn privileged information available only during training into improved deployment-time policies, while showing that controlling teacher reliance on this information is important for effective transfer.",
       "url": "https://arxiv.org/abs/2612.02720",
@@ -261,6 +377,35 @@
           "Privileged self-distillation promises to convert information available at training time into improvements in a deployment-time policy.",
           "Our results demonstrate that self-distilling corrective critiques can turn privileged information available only during training into improved deployment-time policies, while showing that controlling teacher reliance on this information is important for effective transfer.",
           "We introduce CritiqueWheel, a critique-privileged self-distillation framework that uses critiques of a model's failures as privileged supervision for trajectory-producing VLAs. Compared with continued supervised training, standard self-distillation, and variants without informative feedback, our method substantially improves downstream driving metrics."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "What a Model Evaluation Score Hides: Auditable Evidence from a Political-Questionnaire Study of Large Language Models",
+      "summary": "arXiv:2612.06496v1 Announce Type: new \nAbstract: Under the EU AI Act, providers of general-purpose AI models with systemic risk must run state-of-the-art evaluations and document their results and limitations. That evidence is only useful if a reviewer can tell what a reported number measures. We examine this in one fully documented setting: the 59-item Afinidad Pol\\'itica voting-advice questionnaire, given to seven API deployments one item at a time, all at once, in shuffled order, and in Spanish, Catalan, Basque and Galician (808 complete questionnaires from 843 attempts; logs released). Four findings show how a single score can mislead. First, answering the midpoint to every item is common and differs across administration conditions: GPT-6 did so in 19/20 sequential and 7/20 batch questionnaires, GPT-5.6 in 12/20 and 20/20. A pilot that allowed skipping suggests some all-midpoint profiles may reflect constrained abstention rather than moderation. Second, the scorer turns degenerate answers into party rankings: all-midpoint answers rank Coalici\\'on Canaria first, all-5 answers EH Bildu and all-1 answers VOX. Third, a mean can hide a mixture: GPT-6's economic mean moved 17.5 points left as fewer questionnaires were all-midpoint, while the mean of its other profiles moved toward zero. Fourth, reprocessing alone moved Mistral's economic mean by 19.3 points with no new model response. Groups were collected at different times, so these are descriptive, not causal, comparisons. We distil the findings into an eight-layer evaluation-record checklist and show which AI Act documentation objective each layer can support.",
+      "url": "https://arxiv.org/abs/2612.06496",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a28cb7c7d9595",
+      "relevanceScore": 27,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Second, the scorer turns degenerate answers into party rankings: all-midpoint answers rank Coalici\\'on Canaria first, all-5 answers EH Bildu and all-1 answers VOX. 5 points left as fewer questionnaires were all-midpoint, while the mean of its other profiles moved toward zero. Third, a mean can hide a mixture: GPT-6's economic mean moved 17. Four findings show how a single score can mislead.",
+        "engineerSummary": [
+          "Second, the scorer turns degenerate answers into party rankings: all-midpoint answers rank Coalici\\'on Canaria first, all-5 answers EH Bildu and all-1 answers VOX.",
+          "5 points left as fewer questionnaires were all-midpoint, while the mean of its other profiles moved toward zero.",
+          "Third, a mean can hide a mixture: GPT-6's economic mean moved 17. Four findings show how a single score can mislead."
+        ],
+        "founderSummary": [
+          "Second, the scorer turns degenerate answers into party rankings: all-midpoint answers rank Coalici\\'on Canaria first, all-5 answers EH Bildu and all-1 answers VOX.",
+          "5 points left as fewer questionnaires were all-midpoint, while the mean of its other profiles moved toward zero.",
+          "Third, a mean can hide a mixture: GPT-6's economic mean moved 17. Four findings show how a single score can mislead."
         ]
       },
       "insightsAttempted": true
@@ -348,6 +493,35 @@
           "NVIDIA and U.",
           "Read All NVIDIA GTC Washington, D.",
           "Read All NVIDIA GTC Washington, D. Livestream the NVIDIA GTC Washington, D."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "SWO: Structured Workflow Optimization for Self-Improving AI Agents",
+      "summary": "arXiv:2612.06334v1 Announce Type: new \nAbstract: Reliable deployment of AI agents still requires substantial human effort to inspect failures, identify root causes, modify the appropriate workflow component, and repeatedly re-evaluate the system. This challenge becomes more severe as agent workflows grow more complex and failures can arise from prompts, tools, routing logic, workflow structure, or code. We introduce Structured Workflow Optimization (SWO), an evaluation-driven framework for iterative agent self-improvement. SWO provides the meta-optimizer with three forms of structured context: (1) structured failure evidence, (2) an explicit editable-surface representation over prompts, tools, workflow scaffolding, and executable code, and (3) cross-iteration optimization memory that records previous interventions and outcomes. This structure helps the optimizer diagnose failures, select appropriate intervention surfaces, and avoid redundant or regressive updates. Across the tau-bench benchmark family and VitaBench, SWO consistently improves task success and outperforms unconstrained native-agent self-optimization. SWO achieves up to a 21.0-point Pass^1 improvement on the tau-bench benchmark family and a 6.7-point improvement on VitaBench, while reducing optimization-token usage by approximately 17.4% and 27.3%, respectively. These results suggest that reliable agent self-improvement depends not only on stronger optimization models, but also on structuring the evidence, intervention space, and optimization history available to the optimizer.",
+      "url": "https://arxiv.org/abs/2612.06334",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "MLOps",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aeecc466dfdd5",
+      "relevanceScore": 26,
+      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "We introduce Structured Workflow Optimization (SWO), an evaluation-driven framework for iterative agent self-improvement. Across the tau-bench benchmark family and VitaBench, SWO consistently improves task success and outperforms unconstrained native-agent self-optimization. These results suggest that reliable agent self-improvement depends not only on stronger optimization models, but also on structuring the evidence, intervention space, and optimization history available to the optimizer. 7-point improvement on VitaBench, while reducing optimization-token usage by approximately 17.",
+        "engineerSummary": [
+          "We introduce Structured Workflow Optimization (SWO), an evaluation-driven framework for iterative agent self-improvement.",
+          "Across the tau-bench benchmark family and VitaBench, SWO consistently improves task success and outperforms unconstrained native-agent self-optimization.",
+          "These results suggest that reliable agent self-improvement depends not only on stronger optimization models, but also on structuring the evidence, intervention space, and optimization history available to the optimizer. 7-point improvement on VitaBench, while reducing optimization-token usage by approximately 17."
+        ],
+        "founderSummary": [
+          "We introduce Structured Workflow Optimization (SWO), an evaluation-driven framework for iterative agent self-improvement.",
+          "Across the tau-bench benchmark family and VitaBench, SWO consistently improves task success and outperforms unconstrained native-agent self-optimization.",
+          "These results suggest that reliable agent self-improvement depends not only on stronger optimization models, but also on structuring the evidence, intervention space, and optimization history available to the optimizer. 7-point improvement on VitaBench, while reducing optimization-token usage by approximately 17."
         ]
       },
       "insightsAttempted": true
@@ -527,6 +701,64 @@
       "insightsAttempted": true
     },
     {
+      "title": "Acquiring Formal Temporal-Abstraction and Therapy-Planning Knowledge from Free-Text Clinical Guidelines Using Large Language Models",
+      "summary": "arXiv:2612.06494v1 Announce Type: new \nAbstract: Guideline-based decision support requires the knowledge in free-text clinical guidelines to be converted into explicit, machine-comprehensible form. We developed and evaluated a language-model-assisted process for acquiring declarative Temporal Abstraction Knowledge (TAK) and, in an exploratory extension, procedural knowledge represented as Asbru plans. Language models author structured intermediate descriptions, which deterministic software converts into linked XML definitions and validates. We compared three organizations of TAK extraction requests (direct, independent ontological-type and sequential ontological-type extraction) and tested source preannotation, worked examples, domain retrieval, segmented concept discovery, semantic consolidation and guarded structural repair. Evaluation used an atrial-fibrillation (AF) protocol and a pre-eclampsia/eclampsia (PET) guideline with GPT-5.4 mini and Gemini 3.7 Flash, and measured completeness, structural correctness and clinical correctness separately against knowledge-engineered references. Mean TAK completeness was 73.9% for direct, 85.5% for independent and 82.0% for sequential extraction; clinical correctness ranged from 86.5% to 87.9% and structural correctness from 96.9% to 98.8%. In a matched comparison, a combined sequential pipeline increased PET completeness from 82.3% to 94.7% (GPT-5.4 mini) and from 68.8% to 83.7% (Gemini), with higher clinical and lower structural correctness, at higher cost. An exploratory Asbru revision raised structurally valid plans from 12/54 to 46/54, with unchanged completeness. Language-model authoring combined with deterministic construction can acquire reviewable temporal-abstraction definitions and procedural plan structures from free-text guidelines; knowledge recovery, formal validity and clinical fidelity must be evaluated separately, and expert verification remains necessary.",
+      "url": "https://arxiv.org/abs/2612.06494",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5d34b4681a58",
+      "relevanceScore": 23,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "0% for sequential extraction; clinical correctness ranged from 86. 9% and structural correctness from 96. 7 Flash, and measured completeness, structural correctness and clinical correctness separately against knowledge-engineered references. 7% (Gemini), with higher clinical and lower structural correctness, at higher cost.",
+        "engineerSummary": [
+          "0% for sequential extraction; clinical correctness ranged from 86.",
+          "9% and structural correctness from 96.",
+          "7 Flash, and measured completeness, structural correctness and clinical correctness separately against knowledge-engineered references. 7% (Gemini), with higher clinical and lower structural correctness, at higher cost."
+        ],
+        "founderSummary": [
+          "0% for sequential extraction; clinical correctness ranged from 86.",
+          "9% and structural correctness from 96.",
+          "7 Flash, and measured completeness, structural correctness and clinical correctness separately against knowledge-engineered references. 7% (Gemini), with higher clinical and lower structural correctness, at higher cost."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Few-shot Task Learning via Compositional Concept Inference",
+      "summary": "arXiv:2612.06459v1 Announce Type: new \nAbstract: Humans can learn new tasks from just a few demonstrations. Prior methods like behavior cloning struggle to replicate this ability because they imitate demonstrations without learning the underlying concepts, such as goals, positional relations, and constraints. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. We implement this approach with a diffusion model, and show that it is effective at few-shot learning across diverse domains. On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. On the LIBERO robotics benchmark, COIN achieves a 96.6% average success rate on LIBERO-90, matching pretrained policies such as $\\pi_0$ with roughly $7\\times$ fewer parameters. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime. The website and code for this paper can be found at https://compositional-concepts.github.io/.",
+      "url": "https://arxiv.org/abs/2612.06459",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a81f962d489a8",
+      "relevanceScore": 23,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "06459v1 Announce Type: new \nAbstract: Humans can learn new tasks from just a few demonstrations. On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime.",
+        "engineerSummary": [
+          "06459v1 Announce Type: new",
+          "Abstract: Humans can learn new tasks from just a few demonstrations.",
+          "On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime."
+        ],
+        "founderSummary": [
+          "06459v1 Announce Type: new",
+          "Abstract: Humans can learn new tasks from just a few demonstrations.",
+          "On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "TesseraKV: KV Paging via Co-retrieval",
       "summary": "arXiv:2611.38220v1 Announce Type: new \nAbstract: Agentic workloads increasingly operate over long contexts, causing KV caches to grow rapidly and making memory bandwidth a major bottleneck during generation. KV paging alleviates this cost by retaining the cache while retrieving only the pages needed at each decoding step. There are two critical challenges in KV paging: how keys are grouped into pages and how pages are scored for retrieval. Existing methods construct pages using heuristics, and score those pages using a separate criterion. These two decisions should instead be derived from a common objective: whether the keys in a page are likely to be retrieved together. We propose TesseraKV, which derives both page construction and page scoring from co-retrieval: keys should share a page when their attention logits tend to vary together under the query distribution of a head. This common principle yields a covariance-weighted geometry for partitioning keys and a spread-aware score for estimating the attention mass of each page. Because the decoding-query distribution is unavailable when the cache is constructed, we further study how to estimate this geometry from queries available beforehand. We find that prefill queries provide a useful but task-dependent signal for decoding-query geometry, while incorporating queries from the downstream instruction substantially improves the co-retrieval structure relevant to partitioning. Across a range of LLMs with NoPE, long-context tasks, and agentic workloads, TesseraKV consistently improves downstream generation quality over state-of-the-art KV retrieval methods at matched KV budgets. For example, on Claw-Eval agentic tasks, TesseraKV achieves an overall success rate of 70.32, improving over the previous state of the art at 42.58 by 27.74 points. We further report empirical results of TesseraKV on RoPE models and its integration with KV CPU offloading.",
       "url": "https://arxiv.org/abs/2611.38220",
@@ -551,6 +783,35 @@
           "Existing methods construct pages using heuristics, and score those pages using a separate criterion.",
           "We propose TesseraKV, which derives both page construction and page scoring from co-retrieval: keys should share a page when their attention logits tend to vary together under the query distribution of a head.",
           "There are two critical challenges in KV paging: how keys are grouped into pages and how pages are scored for retrieval. Because the decoding-query distribution is unavailable when the cache is constructed, we further study how to estimate this geometry from queries available beforehand."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Scaling Parallel Spiking Language Models on WikiText-2: Benchmarking StateLeaky and Two Higher-Order Extensions",
+      "summary": "arXiv:2612.06446v1 Announce Type: new \nAbstract: Spiking neural networks (SNNs) promise sparse, event-driven computation, but training them on language has been limited by sequential backpropagation through time. StateLeaky, a reset-free leaky integrate-and-fire layer that trains as a parallel convolution, removes this bottleneck. We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. A grid of 109 runs covers three model sizes (1.9M to 17.5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget. At the small scale, StateLeaky trails the GRU by 49 test perplexity points and the Transformer by about 2 points at context 512, but it degrades by 7% from context 128 to 2048 while the Transformer degrades by 50%. Neither extension improved on StateLeaky. The dual-state readout was the best second-order design, and zero-frequency initialization restored StateLeaky-level quality for the complex model. Estimated energy per token is 13% to 18% below the Transformer, mostly because the sequence mixer is cheaper, not because of spike sparsity. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results.",
+      "url": "https://arxiv.org/abs/2612.06446",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aba075ec754bb",
+      "relevanceScore": 22,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Neither extension improved on StateLeaky. 5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget. We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results.",
+        "engineerSummary": [
+          "Neither extension improved on StateLeaky.",
+          "5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget.",
+          "We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results."
+        ],
+        "founderSummary": [
+          "Neither extension improved on StateLeaky.",
+          "5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget.",
+          "We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results."
         ]
       },
       "insightsAttempted": true
@@ -725,6 +986,93 @@
           "US Quantum Ecosystem Building on NVIDIA",
           "Infleqtion announced that the NVIDIA Accelerated Quantum Research Center will host an Infleqtion neutral atom quantum computer.",
           "Learn more about NVIDIA quantum computing technologies and LPX-based decoding. , quantum industry partners Alice &amp; Bob announced quantum error-correction breakthroughs, and Kvantify ran simulations on pharmaceutical applications for quantum computing. The work builds on NVIDIA’s growing set of quantum error-correction tools."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "From Confidence to Reliability: Error-Controlled Online LLM Judging with Adaptive JEV Cascades",
+      "summary": "arXiv:2612.06384v1 Announce Type: new \nAbstract: Large language models (LLMs) are widely used as judges, yet controlling their error rates in online settings remains challenging. Existing selective judging methods offer statistical error guarantees but typically require pre-deployment calibration data, which may be unavailable in online scenarios, whereas JEV-based cascading leverages informative native confidence scores to reduce reliance on such data but lacks explicit error control. To address this gap, we propose JASCO (Judging with Adaptive Selective Cascades Online), a closed-loop framework that integrates online confidence calibration, adaptive cascading under a shared error budget, and selective human feedback. Together, these components enable online error control without requiring pre-deployment calibration data. Theoretically, we establish a conditional asymptotic error bound for the overall cascade. Empirically, across PPE, RM-Bench, and RewardBench 2, JASCO achieves error rates below the 5% target with 83.5%--94.2% coverage, yielding lower error rates than fixed-threshold cascading while offering competitive error--coverage trade-offs compared with offline-calibrated baselines.",
+      "url": "https://arxiv.org/abs/2612.06384",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "abad628424a3e",
+      "relevanceScore": 19,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Together, these components enable online error control without requiring pre-deployment calibration data. 2% coverage, yielding lower error rates than fixed-threshold cascading while offering competitive error--coverage trade-offs compared with offline-calibrated baselines. Existing selective judging methods offer statistical error guarantees but typically require pre-deployment calibration data, which may be unavailable in online scenarios, whereas JEV-based cascading leverages informative native confidence scores to reduce reliance on such data but lacks explicit error control. To address this gap, we propose JASCO (Judging with Adaptive Selective Cascades Online), a closed-loop framework that integrates online confidence calibration, adaptive cascading under a shared error budget, and selective human feedback.",
+        "engineerSummary": [
+          "Together, these components enable online error control without requiring pre-deployment calibration data.",
+          "2% coverage, yielding lower error rates than fixed-threshold cascading while offering competitive error--coverage trade-offs compared with offline-calibrated baselines.",
+          "Existing selective judging methods offer statistical error guarantees but typically require pre-deployment calibration data, which may be unavailable in online scenarios, whereas JEV-based cascading leverages informative native confidence scores to reduce reliance on such data but lacks explicit error control. To address this gap, we propose JASCO (Judging with Adaptive Selective Cascades Online), a closed-loop framework that integrates online confidence calibration, adaptive cascading under a shared error budget, and selective human feedback."
+        ],
+        "founderSummary": [
+          "Together, these components enable online error control without requiring pre-deployment calibration data.",
+          "2% coverage, yielding lower error rates than fixed-threshold cascading while offering competitive error--coverage trade-offs compared with offline-calibrated baselines.",
+          "Existing selective judging methods offer statistical error guarantees but typically require pre-deployment calibration data, which may be unavailable in online scenarios, whereas JEV-based cascading leverages informative native confidence scores to reduce reliance on such data but lacks explicit error control. To address this gap, we propose JASCO (Judging with Adaptive Selective Cascades Online), a closed-loop framework that integrates online confidence calibration, adaptive cascading under a shared error budget, and selective human feedback."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "TG-PFT: A Topography-Guided Progressive Focused Transformer for Flood Map Downscaling",
+      "summary": "arXiv:2612.06336v1 Announce Type: new \nAbstract: Flood warning and emergency response require timely, accurate, and spatially detailed flood maps. Fine-grid hydrodynamic simulations provide such maps but are computationally expensive. Coarse-grid simulations are faster but less accurate and lack spatial detail. Flood map downscaling addresses this trade-off by refining coarse-grid flood maps onto a fine grid. Recent studies use deep learning models from image super-resolution to learn this refinement. However, these studies do not fully exploit the fine-grid topography as guidance and overlook the severe imbalance between dry and flooded cells. We therefore propose the Topography-Guided Progressive Focused Transformer (TG-PFT) with multi-scale topographic guidance, which fuses the fine-grid topography at every scale during upsampling. To mitigate the imbalance between dry and flooded cells, we introduce an ordinal classification term and severity-balanced sampling. TG-PFT is trained on 18 flood scenarios forced by spatially and temporally varying design rainfall and a mean high water spring tide in the Gisborne catchment, New Zealand, and evaluated on six other scenarios and Ex-Tropical Cyclone Gabrielle. Results show that TG-PFT accurately reproduces the flooded extent and the values of the fine-grid water depth and flow velocities, while outperforming three existing flood map downscaling models. From a downscaling factor of 2 to 16, the speed-up over the fine-grid simulation rises from 2.78 to 144.79 with no observed decline in performance. We release the paired coarse- and fine-grid flood maps of the water depth and the flow velocities at four downscaling factors as a public benchmark to advance research on flood map downscaling.",
+      "url": "https://arxiv.org/abs/2612.06336",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac1c4b10b7549",
+      "relevanceScore": 19,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Flood map downscaling addresses this trade-off by refining coarse-grid flood maps onto a fine grid. Fine-grid hydrodynamic simulations provide such maps but are computationally expensive. We release the paired coarse- and fine-grid flood maps of the water depth and the flow velocities at four downscaling factors as a public benchmark to advance research on flood map downscaling. 06336v1 Announce Type: new \nAbstract: Flood warning and emergency response require timely, accurate, and spatially detailed flood maps.",
+        "engineerSummary": [
+          "Flood map downscaling addresses this trade-off by refining coarse-grid flood maps onto a fine grid.",
+          "Fine-grid hydrodynamic simulations provide such maps but are computationally expensive.",
+          "We release the paired coarse- and fine-grid flood maps of the water depth and the flow velocities at four downscaling factors as a public benchmark to advance research on flood map downscaling. 06336v1 Announce Type: new Abstract: Flood warning and emergency response require timely, accurate, and spatially detailed flood maps."
+        ],
+        "founderSummary": [
+          "Flood map downscaling addresses this trade-off by refining coarse-grid flood maps onto a fine grid.",
+          "Fine-grid hydrodynamic simulations provide such maps but are computationally expensive.",
+          "We release the paired coarse- and fine-grid flood maps of the water depth and the flow velocities at four downscaling factors as a public benchmark to advance research on flood map downscaling. 06336v1 Announce Type: new Abstract: Flood warning and emergency response require timely, accurate, and spatially detailed flood maps."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Clustering-Based Real-Time Traffic Accident Prediction with Explainable AI for Improved Risk Assessment",
+      "summary": "arXiv:2612.06381v1 Announce Type: new \nAbstract: This paper presents a novel approach for real-time traffic accident prediction that leverages a clustering-based methodology and integrates multiple data sources, including historical accident records, traffic conditions, weather information, and road infrastructure characteristics. The proposed system identifies accident-prone zones by analyzing geospatial patterns in accident occurrences and clusters these zones based on multi-criteria similarities. Subsequently, six predictive models are trained separately on each cluster to capture context-specific risk factors. The performance of the cluster-based models is evaluated against a global model trained on the entire dataset, showing that specialized models outperform the global model in detecting accident occurrences, with significant improvements in recall and F1-score. Further, the generalization ability of the approach is assessed by predicting accident occurrences in previously unseen zones, demonstrating the effectiveness of the clustering approach. To enhance interpretability, the integration of LIME (Local Interpretable Model-agnostic Explanations) is proposed to provide textual explanations for each prediction, supporting informed decision-making and proactive accident prevention.",
+      "url": "https://arxiv.org/abs/2612.06381",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a14b9e50ce26f",
+      "relevanceScore": 19,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "The proposed system identifies accident-prone zones by analyzing geospatial patterns in accident occurrences and clusters these zones based on multi-criteria similarities. 06381v1 Announce Type: new \nAbstract: This paper presents a novel approach for real-time traffic accident prediction that leverages a clustering-based methodology and integrates multiple data sources, including historical accident records, traffic conditions, weather information, and road infrastructure characteristics. Further, the generalization ability of the approach is assessed by predicting accident occurrences in previously unseen zones, demonstrating the effectiveness of the clustering approach. The performance of the cluster-based models is evaluated against a global model trained on the entire dataset, showing that specialized models outperform the global model in detecting accident occurrences, with significant improvements in recall and F1-score.",
+        "engineerSummary": [
+          "The proposed system identifies accident-prone zones by analyzing geospatial patterns in accident occurrences and clusters these zones based on multi-criteria similarities.",
+          "06381v1 Announce Type: new",
+          "Abstract: This paper presents a novel approach for real-time traffic accident prediction that leverages a clustering-based methodology and integrates multiple data sources, including historical accident records, traffic conditions, weather information, and road infrastructure characteristics. Further, the generalization ability of the approach is assessed by predicting accident occurrences in previously unseen zones, demonstrating the effectiveness of the clustering approach. The performance of the cluster-based models is evaluated against a global model trained on the entire dataset, showing that specialized models outperform the global model in detecting accident occurrences, with significant improvements in recall and F1-score."
+        ],
+        "founderSummary": [
+          "The proposed system identifies accident-prone zones by analyzing geospatial patterns in accident occurrences and clusters these zones based on multi-criteria similarities.",
+          "06381v1 Announce Type: new",
+          "Abstract: This paper presents a novel approach for real-time traffic accident prediction that leverages a clustering-based methodology and integrates multiple data sources, including historical accident records, traffic conditions, weather information, and road infrastructure characteristics. Further, the generalization ability of the approach is assessed by predicting accident occurrences in previously unseen zones, demonstrating the effectiveness of the clustering approach. The performance of the cluster-based models is evaluated against a global model trained on the entire dataset, showing that specialized models outperform the global model in detecting accident occurrences, with significant improvements in recall and F1-score."
         ]
       },
       "insightsAttempted": true
@@ -962,6 +1310,64 @@
       "insightsAttempted": true
     },
     {
+      "title": "Level of Detail Attention: Allocating Resolution Instead of Sparsity",
+      "summary": "arXiv:2612.06330v1 Announce Type: new \nAbstract: Most sparse attention methods attend to a subset of keys, ignoring the rest and thereby amplifying any mistakes while entirely removing the ignored set from softmax normalization. We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. For language inference, LoD requires no changes to pretrained model weights and achieves $O(N^{3/2})$ prefill work and $O(N^{1/2})$ work per decode step. Experiments on Qwen3.8 and K2 Horizon show that LoD largely preserves aggregate quality. On Qwen3.8, two-tier LoD accelerates attention computation by over 6x during both prefill and decode in our 128K prompt batch size 8 benchmarks. Its similarity-based grouping scheme also permits the reduction of the LLM key-value cache to a compact INT4 representation, saving VRAM with little additional aggregate quality loss. To show the versatility of our method across modalities we also demonstrate LoD for MiniMax-H3 video generation. We release our code under the Apache 2 license at https://github.com/featherless-ai/LoD-paper",
+      "url": "https://arxiv.org/abs/2612.06330",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4aa4cb3e8853",
+      "relevanceScore": 18,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "8 and K2 Horizon show that LoD largely preserves aggregate quality. 8, two-tier LoD accelerates attention computation by over 6x during both prefill and decode in our 128K prompt batch size 8 benchmarks. We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. To show the versatility of our method across modalities we also demonstrate LoD for MiniMax-H3 video generation.",
+        "engineerSummary": [
+          "8 and K2 Horizon show that LoD largely preserves aggregate quality.",
+          "8, two-tier LoD accelerates attention computation by over 6x during both prefill and decode in our 128K prompt batch size 8 benchmarks.",
+          "We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. To show the versatility of our method across modalities we also demonstrate LoD for MiniMax-H3 video generation."
+        ],
+        "founderSummary": [
+          "8 and K2 Horizon show that LoD largely preserves aggregate quality.",
+          "8, two-tier LoD accelerates attention computation by over 6x during both prefill and decode in our 128K prompt batch size 8 benchmarks.",
+          "We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. To show the versatility of our method across modalities we also demonstrate LoD for MiniMax-H3 video generation."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Improving and Learning to Guide Heuristics for 2-Edge-Connectivity Augmentation: Efficient, Lightweight, and Generalizable",
+      "summary": "arXiv:2612.06338v1 Announce Type: new \nAbstract: In recent years, improving combinatorial optimization with machine learning has become an active area of research and experimentation. The 2-Edge-Connectivity Augmentation problem, which asks for a minimum-cost subset of candidate edges to add to a graph so that it becomes 2-edge-connected, is a fundamental NP-hard problem with important applications in network reliability and infrastructure design. In this paper, we first improve upon an existing heuristic by integrating structural reductions directly into the solving process while also significantly reducing the time complexity of the reductions. We then introduce the first machine learning approach for this problem, training a lightweight Graph Neural Network (GNN) on 30-node graphs and using its outputs to guide this improved heuristic toward better edge selections. On the unweighted instances, our improved and GNN-guided heuristic reduces the average optimality gap by 68--100\\% on out-of-distribution instances of varying sizes for which optima are known, and shows similarly strong empirical improvements over greedy baselines on graphs with millions of nodes. Tests on weighted instances using the reduction-based heuristic guided by the GNN have shown comparable qualitative improvements. We also derive an unsupervised loss function for use in both learning and per-instance optimization, further improving performance. This combination of learned guidance and an improved algorithm establishes a new state-of-the-art heuristic for the 2-Edge-Connectivity Augmentation problem. These results confirm the utility of machine learning in combinatorial optimization and motivate its continued application to classical algorithms.",
+      "url": "https://arxiv.org/abs/2612.06338",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ad5b6b33fd3fd",
+      "relevanceScore": 18,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "We then introduce the first machine learning approach for this problem, training a lightweight Graph Neural Network (GNN) on 30-node graphs and using its outputs to guide this improved heuristic toward better edge selections. Tests on weighted instances using the reduction-based heuristic guided by the GNN have shown comparable qualitative improvements. 06338v1 Announce Type: new \nAbstract: In recent years, improving combinatorial optimization with machine learning has become an active area of research and experimentation. These results confirm the utility of machine learning in combinatorial optimization and motivate its continued application to classical algorithms.",
+        "engineerSummary": [
+          "We then introduce the first machine learning approach for this problem, training a lightweight Graph Neural Network (GNN) on 30-node graphs and using its outputs to guide this improved heuristic toward better edge selections.",
+          "Tests on weighted instances using the reduction-based heuristic guided by the GNN have shown comparable qualitative improvements.",
+          "06338v1 Announce Type: new Abstract: In recent years, improving combinatorial optimization with machine learning has become an active area of research and experimentation. These results confirm the utility of machine learning in combinatorial optimization and motivate its continued application to classical algorithms."
+        ],
+        "founderSummary": [
+          "We then introduce the first machine learning approach for this problem, training a lightweight Graph Neural Network (GNN) on 30-node graphs and using its outputs to guide this improved heuristic toward better edge selections.",
+          "Tests on weighted instances using the reduction-based heuristic guided by the GNN have shown comparable qualitative improvements.",
+          "06338v1 Announce Type: new Abstract: In recent years, improving combinatorial optimization with machine learning has become an active area of research and experimentation. These results confirm the utility of machine learning in combinatorial optimization and motivate its continued application to classical algorithms."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Linked flows - accelerating flow matching using instantaneous transformations",
       "summary": "arXiv:2612.02460v1 Announce Type: new \nAbstract: Flow matching boasts many advantages over traditional normalizing flows, but still requires expensive evaluations of differential equations for sample generation. We propose a novel framework called linked flow, which after an initial pre-training setup allows for fast and accurate one-step generation of new samples distributed like the original data, as well as density estimation. This is enabled by directly linking data and latent samples by solving a straightforward optimal transport problem. We present an implementation of the linked flow, showing that it outperforms traditional flow matching approaches both in speed and accuracy by at least an order of magnitude.",
       "url": "https://arxiv.org/abs/2612.02460",
@@ -1047,6 +1453,65 @@
         ]
       },
       "insightsAttempted": true
+    },
+    {
+      "title": "How Large Language Models Can Autonomously Perform Decision Analysis: Where the Boundary Lies, on a Classical Influence Diagram",
+      "summary": "arXiv:2612.06327v1 Announce Type: new \nAbstract: Can a large language model autonomously perform decision analysis correctly? We test seven models from four providers on the Oil Wildcatter influence diagram, a classical problem with a known correct answer. The answer depends on where the computation is done. Computed in context, narrow single-step tasks are reliable once a previously unrecognized structured-output defect is fixed (a reasoning field must precede the numeric answer), but integration across steps fails through several distinct mechanisms, and one representation can make a step numerically ill-conditioned. Delegated to code, the picture changes. Across the seven models, writing a program yields a fully correct top-down answer in 82% of runs versus 39% answering directly (60% under a looser tolerance); given only a natural-language specification, the four strongest models wrote a correct solver passing 29 ground-truth tests in 20 of 20 attempts, and formulated four plain-English decision problems correctly in 128 of 128 runs. What remains are silent specification errors: chiefly treating a sunk cost as decision-relevant (21 of 32 formulation runs for DeepSeek; GPT-4o's power-utility code applies the invalid shortcut in 3 of 5 attempts) and entering a positive predictive value where a sensitivity is required (GPT-4o, 0 of 8). We conclude that the boundary lies not in arithmetic but in specification and verification, and offer a design principle: the model determines what to compute, the code computes it, and checks must verify its correctness.",
+      "url": "https://arxiv.org/abs/2612.06327",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5bf6ba9b9a78",
+      "relevanceScore": 17,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "06327v1 Announce Type: new \nAbstract: Can a large language model autonomously perform decision analysis correctly? We test seven models from four providers on the Oil Wildcatter influence diagram, a classical problem with a known correct answer. Across the seven models, writing a program yields a fully correct top-down answer in 82% of runs versus 39% answering directly (60% under a looser tolerance); given only a natural-language specification, the four strongest models wrote a correct solver passing 29 ground-truth tests in 20 of 20 attempts, and formulated four plain-English decision problems correctly in 128 of 128 runs. arXiv:2612.",
+        "engineerSummary": [
+          "06327v1 Announce Type: new",
+          "Abstract: Can a large language model autonomously perform decision analysis correctly?",
+          "We test seven models from four providers on the Oil Wildcatter influence diagram, a classical problem with a known correct answer. Across the seven models, writing a program yields a fully correct top-down answer in 82% of runs versus 39% answering directly (60% under a looser tolerance); given only a natural-language specification, the four strongest models wrote a correct solver passing 29 ground-truth tests in 20 of 20 attempts, and formulated four plain-English decision problems correctly in 128 of 128 runs. arXiv:2612."
+        ],
+        "founderSummary": [
+          "06327v1 Announce Type: new",
+          "Abstract: Can a large language model autonomously perform decision analysis correctly?",
+          "We test seven models from four providers on the Oil Wildcatter influence diagram, a classical problem with a known correct answer. Across the seven models, writing a program yields a fully correct top-down answer in 82% of runs versus 39% answering directly (60% under a looser tolerance); given only a natural-language specification, the four strongest models wrote a correct solver passing 29 ground-truth tests in 20 of 20 attempts, and formulated four plain-English decision problems correctly in 128 of 128 runs. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "HARNESS-SHIFT: Evidence-Guided Self-Modification of Agent Harnesses Under Workflow Shift",
+      "summary": "arXiv:2612.06385v1 Announce Type: new \nAbstract: In self-evolving agents, edits to the scaffolding around a large language model (LLM) can pass the same regression tests yet yield different decisions under distribution shift. We introduce HARNESS-SHIFT, a procedure for revising decision rules in LLM agents. It acquires outcomes where admissible edits disagree and saves their consensus with the original policy as a fallback. We characterize what diagnostic queries can identify and bound accuracy changes by the fraction of inputs on which an admissible edit can change a decision. Of 24 simulated episodes, 19 had a uniquely identifiable target. A symbolic decision tree recovered the target in all identifiable episodes using 54 labels in total. A local language model succeeded in 13 episodes using 59 labels. In an offline reimbursement replay on 4,324 international test prefixes, the policy revised using six targeted labels corrected ten false negatives for Request Payment as the next activity. A source-only shortest-prefix rule matched the active predictions on the international test set. Active revision preserved all 9,576 domestic test predictions. Across six further tasks from loan and service-ticket logs, active selection improved on passive sampling by 3.99 and 0.33 percentage points on two ticket tasks. The 95% interval for the smaller gain included zero. An earlier-period selector matched both active accuracies. On the larger gain, random sampling among disagreement cases accounted for 207 of the 288 additional correct predictions over passive sampling. The loan mask fixed 99.84% of test predictions, and none changed under active revision. Together, the simulations and offline replays separate the benefits of choosing diagnostic cases from the effects of protection and the availability of earlier labels.",
+      "url": "https://arxiv.org/abs/2612.06385",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5c6c5cfd7905",
+      "relevanceScore": 17,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference",
+      "summary": "arXiv:2612.06435v1 Announce Type: new \nAbstract: Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect. Replicating hot experts addresses both problems at the cost of memory, yet when replication pays off is not well understood. We present ExpertScaler, a simple runtime policy that tracks per-layer expert load with an exponentially weighted moving average, replicates persistently hot experts within a memory budget, and dispatches tokens to local replicas, without changing the model or its routing decisions. We study it in two regimes, obtaining routing by applying each layer's router to token embeddings. Within one NVSwitch node, Mixtral-8x7B is mildly skewed, and the full policy removes at most 4.9% of cross-GPU dispatches. Across two 8xH100 nodes, with replicas selected from profiling batches and then held fixed, replication removes 48-72% of DeepSeek-V3's cross-node transfers on real text and speeds up a stack of 10 routed-expert layers by up to 1.16x over GPUDirect-TCPXO and 1.89x over TCP. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches.",
+      "url": "https://arxiv.org/abs/2612.06435",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a7938aec44f9a",
+      "relevanceScore": 17,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
     },
     {
       "title": "How we measure alignment",
@@ -1163,6 +1628,36 @@
         ]
       },
       "insightsAttempted": true
+    },
+    {
+      "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
+      "summary": "arXiv:2612.06332v1 Announce Type: new \nAbstract: Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. Speculative decoding improves utilization by drafting multiple future tokens and verifying them together. However, the situation changes in large batches. Vanilla decoding already provides substantial parallelism across requests. Longer drafts then add work to the shared verification pass, while their marginal benefit becomes smaller. This makes draft-length selection a batch-level cost-reward tradeoff rather than an independent per-request choice. This work introduces \\textbf{\\textsc{CoRe-Draft}}, a cost-reward framework for draft length routing in batched speculative decoding. At each verification iteration, \\textsc{CoRe-Draft} estimates the latency of each candidate batch action from workload features, and estimates each request's expected token progress from the draft model's token probabilities. It then solves a fractional optimization problem that chooses draft lengths for all active requests, jointly deciding both the size of the verification workload and its allocation across the batch. End-to-end evaluations across multiple target models and diverse datasets show that \\textsc{CoRe-Draft} improves over a fixed 16-token draft-length policy on average for all target models at batch size 32, with \\(12.2\\%\\)--\\(44.6\\%\\) throughput gains.",
+      "url": "https://arxiv.org/abs/2612.06332",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Inference",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "adf42cb5128f2",
+      "relevanceScore": 16,
+      "whyItMatters": "Affects serving cost, throughput, and latency.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "BitECG: Ultra-Compact 1.58-bit Ternary Neural Networks for Real-Time Edge ECG Biometrics",
+      "summary": "arXiv:2612.06337v1 Announce Type: new \nAbstract: Deep learning models for Electrocardiogram (ECG) biometric identification are accurate, but their memory and energy demands are hard to meet on edge hardware. This paper presents BitECG, an ultra-compact 1.58-bit ternary 1D convolutional neural network trained from scratch with quantization-aware training and edge-preserving signal refinements. Hardware feasibility is assessed without accelerator bias on a single-thread CPU benchmark that profiles memory, single-core latency, operation counts, and a theoretical CMOS energy model; identification is evaluated on ECG-ID, CYBHi, and Heartprint. BitECG reaches 88.46% record identification on Heartprint and 81.48% on ECG-ID, within 2.1~points of its FP32 student on Heartprint and 0.7~points above it on ECG-ID under identical whitened record scoring, with record-level EERs of 2.9%/5.1%, and 91.80%--73.21% on CYBHi under its published within-phase protocol (34.85%--41.54% cross-phase), at or near the FP32 baseline throughout. It converts 97.0%--97.8% of FP32 multiply-accumulate operations into ternary bit operations, and needs only 0.15--0.28~MB of weight storage, 17--66~KB of peak activation RAM, and 1.56--2.50~ms per heartbeat at standard width. These results indicate that high-precision continuous ECG biometrics fit within sub-350~KB budgets on microcontroller-class hardware. Nonetheless, the budgets are estimated on a single-thread CPU proxy; validation on physical edge platforms remains future work.",
+      "url": "https://arxiv.org/abs/2612.06337",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5c924965c4cf",
+      "relevanceScore": 16,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
     },
     {
       "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
@@ -1385,6 +1880,21 @@
       "addedAt": "2026-12-01T14:50:37.095Z"
     },
     {
+      "title": "FedRACE-P: Risk-Calibrated Personalized Federated Learning for Credit Risk under Heterogeneous Bank Portfolios",
+      "summary": "arXiv:2612.06331v1 Announce Type: new \nAbstract: Cross-institution credit modeling is a natural federated learning (FL) problem: borrower records are privacy-sensitive, while portfolios differ sharply in default prevalence, exposure scale, and risk composition. Yet standard FL optimizes average predictive loss, whereas a lender consumes probability of default (PD) estimates for decisions in which miscalibration and high-exposure missed defaults can matter more than a small change in average accuracy. We propose FedRACE-P, a risk-aligned personalized FL framework combining exposure-weighted tail learning, Brier regularization, bounded lender-risk-aware aggregation, proximal local adaptation, and local monotone calibration. We evaluate it on three public credit benchmarks plus 216,782 mature U.S. SBA 7(a) loans naturally partitioned across 20 real lending institutions. The SBA study uses a strict out-of-time protocol (2010-2016 train, 2017 validation, 2018-2019 test), while the benchmark suite adds 5-50-client scaling, three Dirichlet heterogeneity levels, ablations, and hierarchical paired inference. On SBA, FedRACE-P improves mean AUPRC from 0.4357 to 0.4557 and AUROC from 0.8330 to 0.8386 over the matched FedAvg-FT personalization baseline; hierarchical 95% intervals exclude zero for both gains. On the 150,000-borrower GMSC benchmark, it also reduces ECE from 0.119 under FedAvg to 0.017 and ES90 exposure-tail loss from 0.672 to 0.415. The results show that scalable federated credit-risk learning should be evaluated on natural institutional boundaries and temporal shift, not only synthetic non-IID partitions or pooled ranking.",
+      "url": "https://arxiv.org/abs/2612.06331",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a413c1c83c426",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
       "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
       "summary": "",
       "url": "https://huggingface.co/blog/allenai/molmo3",
@@ -1415,6 +1925,21 @@
       "addedAt": "2026-12-01T14:50:37.095Z"
     },
     {
+      "title": "Embedding Highly Localized Weather Conditions into Electricity Demand Forecasting through Deep Learning",
+      "summary": "arXiv:2612.06335v1 Announce Type: new \nAbstract: Electricity demand is driven, in part, by heterogeneous local weather conditions, which are shifting under climate change. Here, we present a data-centric framework based in a novel deep learning fusion model to predict electricity demand across US balancing authorities while preserving the critical local weather information. To demonstrate the applicability to demand forecasting, we conduct a retrospective and prospective demand analysis that shows how shifting weather conditions have already led to demand increases across much of the US and will continue to lead to increased demand in the future under climate change. Specifically, our fusion model achieves a mean absolute percentage error (MAPE) of 2.1-4.5 within the observational period. Applying the model retrospectively reveals that climate change has already led to a marginal decrease in overall winter demand, while summer demand has risen 6 regionally. Projecting the weather into the future, our model shows that this modest winter demand relief largely disappears and regional summer demand increases by more than 9. Overall, our results show that failing to account for shifting temperatures under climate change risks underestimating annual demand, putting the reliable electricity supply for over 15.9 million households at-risk for supply inadequacies without substantial investment into generation and transmission expansion.",
+      "url": "https://arxiv.org/abs/2612.06335",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "af99b82309dbf",
+      "relevanceScore": 13,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
       "title": "Identifiability of LLaMA-style decoders",
       "summary": "arXiv:2612.02679v1 Announce Type: new \nAbstract: We prove that a LLaMA-style decoder, with pre-norm RMSNorm, skip connections, rotary positions, grouped-query attention, a causal mask, SwiGLU feed-forward layers and a tied or untied unembedding, is determined by the function it computes on soft tokens, up to an explicit gauge group, for all parameters outside a proper algebraic subset. The group consists of one orthogonal change of frame of the residual stream, a torus and a general linear group for each key-value group, a scaling for each neuron, and permutations. For Mistral-7B its orbits have dimension $1.3\\cdot10^{7}$, which is 0.18% of the parameters. For $\\varepsilon>0$ and contexts longer than three times the head dimension, the function also determines each of the 2D sublayers at non-generic parameters and against wider networks, whenever every block has a head whose attention pattern occurs in no other block. A tied unembedding fixes the frame of the residual stream up to signed permutations. The method treats exponentials of attention scores and gate pre-activations as coordinates on a torus, shows that the partition function of a head that sees three positions is prime, and isolates heads and neurons by residues of an expansion at large input norm. We then test what exact equality leaves open in practice. In six released checkpoints of up to $7.2\\cdot10^{9}$ parameters, the assumptions of the long-context corollary hold, and random gauge transformations move the weights by more than their norm while changing the logits by at most $5\\cdot10^{-13}$. On small decoders, all 580 students that converge to their teacher lie on its orbit, or agree with it sublayer by sublayer when they are wider. At the trained weights of small decoders the differential of the parameter map has rank equal to the number of parameters minus the dimension of the group, on soft tokens and on sequences of hard tokens in which every token occurs.",
       "url": "https://arxiv.org/abs/2612.02679",
@@ -1428,6 +1953,51 @@
       "relevanceScore": 13,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
       "addedAt": "2026-12-04T00:08:42.737Z"
+    },
+    {
+      "title": "Language-Mass Precision: A Measure-Theoretic View of Finite Logs and Infinite Model Languages",
+      "summary": "arXiv:2612.06345v1 Announce Type: new \nAbstract: In process mining, precision assesses how much behaviour permitted by a process model is unsupported by the observed event log. We propose Language-Mass Precision (LMP): a quotient-based measure of model-language precision, defined as the mass of observed traces admitted by the model divided by the mass of the entire model language. These masses are not empirical frequencies and do not constitute a stochastic model of the process. Rather, they are derived from a a fixed, full-support, reference measure that renders language precision well-defined for infinite languages and supports additive trace-level attribution of imprecision. We demonstrate that LMP satisfies the precision axioms of Tax et al. LMP separates precision from fitness, respects language inclusion, penalises overgeneralisation, and remains invariant under model-language equivalence. Under a geometric prior, LMP enables efficient exact computation for regular model languages. Evaluation on three heterogeneous real event logs shows that model rankings are largely stable under trace-prior variations and robust to log subsampling.",
+      "url": "https://arxiv.org/abs/2612.06345",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a2053c92aa955",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Mixture-of-Chains: Learning Causal Graphs from Human Knowledge",
+      "summary": "arXiv:2612.06328v1 Announce Type: new \nAbstract: Human causal knowledge offers a valuable yet underexplored source of structural information for causal discovery. However, eliciting and using such knowledge can be nontrivial, since causal beliefs are typically heterogeneous across individuals and human judgments can be noisy. Existing methods tend to treat human input as auxiliary constraints or priors, failing to capture the underlying causal structure and frequently yielding unreliable or cyclic graphs. In this paper, we propose Mixture-of-Chains (MOC), a framework for directly learning causal graphs from human causal judgments by modeling them as a mixture of latent causal chains. Each chain represents a coherent pathway within human belief structures, which allows MOC to capture variations across individuals and reasoning contexts. The framework adaptively extracts these chains from noisy inputs and integrates them into a globally consistent causal graph. Experiments on synthetic Bayesian network benchmarks and real human data show that MOC can effectively recover the ground-truth causal structures with strong robustness to input noise and inter-subject variability, supported by the theoretical analysis for recovery conditions. These results suggest that human knowledge can serve not merely as a supplement to data-driven methods, but as a primary source for causal structure learning, and highlight the promise of chain-level modeling for reliable causal discovery.",
+      "url": "https://arxiv.org/abs/2612.06328",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5e7ab3e2b8b3",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Judging chains of thought before they end",
+      "summary": "arXiv:2612.06454v1 Announce Type: new \nAbstract: A reasoning model works through a chain of thought before it answers, and every step it writes costs computation. Serving or training one means deciding when a chain's answer is settled enough to stop, how to split a budget across problems, and how to reward steps. A process reward model, a second model that grades each step, turns a chain into a running tally of evidence on whether its final answer will be right. When the grades are calibrated and, given whether the chain is correct, independent and equally informative, a correct chain needs on average about $\\log((1-\\delta)/\\delta)/K$ steps to call its outcome with confidence $1-\\delta$, where $K$ is the evidence one grade adds. So more confidence costs only logarithmically more steps, while a scorer half as sharp doubles them. The paper proves this law, extends it to grades whose sharpness drifts along the chain, and uses it to build a stopping rule, a recalibration fitted on held-out labels, a meter that ranks problems by difficulty from their first steps, and a rule for splitting one budget. It also builds a per-step training reward whose total over a chain is the outcome reward plus a bonus on the scorer's final confidence. A chain's length is the time its evidence takes to become decisive, so a scorer twice as sharp roughly halves the reasoning needed for a confident verdict.",
+      "url": "https://arxiv.org/abs/2612.06454",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a1fc1dbd63288",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
     },
     {
       "title": "Detecting Abliteration as a Projection of the Base Weights",
@@ -1520,6 +2090,36 @@
       "addedAt": "2026-12-01T14:50:37.095Z"
     },
     {
+      "title": "OwnPI: Your Own Principal Investigator",
+      "summary": "arXiv:2612.06341v1 Announce Type: new \nAbstract: AI research agents increasingly support tasks across the scientific process, yet coordinating these tasks into a sustained research workflow remains challenging. Here, we present a research agent, OwnPI, designed to achieve end-to-end research from an initial question through the preparation of a scientific manuscript and its accompanying materials. OwnPI currently focuses on neuroscience and closely related areas, and its architecture separates a general research core from domain-specific extensions. The core organizes work into stages, applies iterative produce--review cycles to research objectives, and provides high-level guidance on the overall direction of a project. It also supports the management of research progress, ongoing processes, and plans over long-running research trajectories. The domain-specific extensions include a hierarchical knowledge base and an agent-facing toolkit for brain-data research workflows. Ultimately, OwnPI aims to automate as much of the research process as possible to accelerate the pace of scientific research. The source code and product downloads are available at https://github.com/yzz673/OwnPI.",
+      "url": "https://arxiv.org/abs/2612.06341",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a0883d2ff28b1",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Interpretability Needs Four Levels: Recognition, Behavior, Decision, and Prediction",
+      "summary": "arXiv:2612.06379v1 Announce Type: new \nAbstract: We propose four compositional levels of intelligence as a framework for interpreting machine learning models: Recognition, Behavior, Decision, and Prediction. Recognizing an object identifies what it is, and knowing its behavior specifies what it does and what an agent can do with it. A decision selects a path through those possibilities toward a goal. Next-token prediction and passive probabilistic extrapolation can operate at any level. Level 4 Prediction asks a different question: how would events unfold over time if the agent made a different decision, and why? Each level supplies the explanatory vocabulary for the next, even when a running model loops across all four in parallel. Current interpretability tools focus on Recognition and shallow factual recall. At Decision and Prediction, it is harder to fully specify what counts as a good choice or forecast. We advance this relational framework, answer the objection that prediction comes first, and predict graded cross-system convergence across levels. Four controlled studies cover four open-weight frontier architectures: a sparse mixture of experts (MoE), hybrid linear attention, a looped MoE, and block discrete diffusion. First, functional transfer is stronger for physical than for social forecasts and stronger for Behavior than for value dilemmas. Second, erasing rank-4 affordance subspaces impairs target decisions more than object recognition or control plans in all three decoders. Third, explicit decisions mediate 73.5-95.0% of the total forecast shift. Patching locates a sharp mid-layer transition in causal control. Cross-domain steering shifts forecasts in opposite directions under opposite rules. Holding the decision fixed nearly eliminates that shift. Fourth, on tasks matched for difficulty before scrambling, all four architectures retain progressively less accuracy from Recognition to Prediction when text order is disrupted.",
+      "url": "https://arxiv.org/abs/2612.06379",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a7da526aeedea",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
       "title": "Too Many Digits? A Test of False Precision in Language-Model Calculations",
       "summary": "arXiv:2612.02818v1 Announce Type: new \nAbstract: A calculation can be numerically correct and still report more digits than its measured inputs justify. We tested this false precision on 180 calculations from six task families. Three language models answered each task under a neutral prompt, a lab-report prompt, and a prompt asking for the significant-figure rules, yielding 4860 responses. After recovering unambiguous JSON answers from surrounding text, false precision occurred in 32.4% to 43.9% of neutral responses across models, although 1619 of 1620 neutral answers were numerically correct. Both instructions reduced false precision by at least 32.2 percentage points in every model, even when unresolved responses were scored against the instruction. Under strict JSON parsing, only 20 of Claude Haiku 5.5's 1620 responses were scorable, and a JSON schema raised strict coverage to 90 of 90 in a follow-up. In a separate two-model control, neutral prompts elicited more false precision in plain decimal notation than in scientific notation.",
       "url": "https://arxiv.org/abs/2612.02818",
@@ -1533,6 +2133,66 @@
       "relevanceScore": 10,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
       "addedAt": "2026-12-04T00:08:42.737Z"
+    },
+    {
+      "title": "Mimicking Human Solving Techniques for the Rubik's Cube",
+      "summary": "arXiv:2612.06477v1 Announce Type: new \nAbstract: Shortest-path solvers of the Rubik's Cube explore move combinations beyond what a human can reason through during a solve. In this paper, we introduce Kybos, a neural-network system trained on recorded human solves of the 3x3 Rubik's Cube. For a given scramble, Kybos predicts a solution path and assigns a time to each turn from predicted phase durations. The results show that Kybos solved 98.13% of the random-state scrambles. The solution paths provided by Kybos were closer to recorded human solves in length and consecutive-face patterns than those produced by an exact shortest-path algorithm. Median lengths were 84 turns for Kybos, 82 for the human solver, and 18 for the shortest-path algorithm. The difference in consecutive-face patterns from the human solves was smaller for Kybos (RMSE 0.024) than for the shortest-path algorithm (RMSE 0.152) or DeepCubeA (RMSE 0.131).",
+      "url": "https://arxiv.org/abs/2612.06477",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a048148e135ef",
+      "relevanceScore": 8,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Errata for the AutoLogi English Verifiers: Missing Global Rules, Mis-encoded Constraints, and Unsatisfiable Variants",
+      "summary": "arXiv:2612.06329v1 Announce Type: new \nAbstract: AutoLogi grades open-ended logic-puzzle answers with a program verifier for each puzzle. While using the English test set in our own experiments, we found answers that the official verifier accepts although they break a rule stated in the puzzle text, and correct answers that it rejects. We read the official verifier code of the 93 base puzzles behind the 698 tasks we use, without executing it, and wrote an independent checker for each puzzle from its text. 38 of the 93 base puzzles have a demonstrated verifier error, that is, an inconsistency with the text on at least one complete task (39 if we include base puzzle 139, whose official exemption we treat as a relaxation of the printed rule); 43 have a finding under our classification, and in 37 at least one of our labels changes. The findings include global scenario rules that the format check never tests, constraints encoded differently from their text, format checks stricter or looser than the text, and task variants with no solution. On the 13,262 outputs of three Qwen3 models in our experiments, the checker changes 695 labels, a net change of -2.68 points in pass rate; the official labels credit the two smaller models with arrangements our checker rejects and fail some answers of the largest that it accepts. These are effects on our outputs under the current checker, not an AutoLogi-wide error rate. We release the checker, the per-puzzle findings and the corrected labels of our outputs under Apache-2.0, and we thank the AutoLogi authors for a benchmark whose open, program-based design made this audit possible.",
+      "url": "https://arxiv.org/abs/2612.06329",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3dffa21f3d9e",
+      "relevanceScore": 8,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Variance Path Diffusion: Per-Region Noise Schedules for Inpainting and Motion In-Betweening",
+      "summary": "arXiv:2612.06453v1 Announce Type: new \nAbstract: Diffusion models corrupt each coordinate on a single, predefined noise schedule, yet most conditional tasks, such as inpainting, local editing, and motion in-betweening, require noise levels that differ across space and time. Existing methods specify such region-wise schedules separately for each task. We study the problem by treating the variance as a random variable. Variance Path Diffusion (VPD) models the cumulative noise as a Gamma process pinned in expectation to a nominal schedule, making variance allocation a free design variable. We show that under a shared rate, a well-behaved low-noise regime forces the path to be nearly deterministic, and repair it with a Time-Varying-Rate (TVR) construction based on Beta thinning, which restores admissible VPD properties while leaving the marginals intact, and show that the randomness of the path is bounded and empirically does not affect quality. What remains is structure. A single allocation parameter $\\gamma$, applied at sampling time to one model trained once, spans unconditional generation, editing, and inpainting. VPD covers temporal allocation for motion. VPD achieves the lowest or tied all-joint keyframe error on HumanML3D in-betweening, and sets a new state of the art for inpainting on FFHQ, LSUN Bedroom, and ImageNet.",
+      "url": "https://arxiv.org/abs/2612.06453",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a57ce881c52f6",
+      "relevanceScore": 8,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
+    },
+    {
+      "title": "Adversarial stability of null-space and residual networks",
+      "summary": "arXiv:2612.06333v1 Announce Type: new \nAbstract: Null-space networks add a learned correction to a regularized reconstruction only in the null space of the forward operator, so their output is consistent with the data. We show that, under adversarial perturbations, the reconstruction error splits exactly into a range and a null-space component. The range component equals that of the pseudoinverse, and its worst case is computable for given noise; the null-space component is identical for a null-space network and a residual network when their inner networks have the same weights, and is bounded by a local cross-calmness constant of this network. Accurate null-space completion forces this constant to be large for images that differ mainly in the null space. Experiments in limited-angle CT illustrate these results: data consistency controls the range but not the null space; attacks on the total error mainly measure the pseudoinverse, and the network is only tested by attacks on the null-space error.",
+      "url": "https://arxiv.org/abs/2612.06333",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a9c0e5de3a0b7",
+      "relevanceScore": 6,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-07T06:46:58.395Z"
     },
     {
       "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -1554,59 +2214,80 @@
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188300,
-      "forks": 45814,
+      "stars": 188323,
+      "forks": 45819,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 179331,
-      "forks": 22799,
+      "stars": 179386,
+      "forks": 22806,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 121903,
-      "forks": 10635,
+      "stars": 122054,
+      "forks": 10653,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 109605,
-      "forks": 16936,
+      "stars": 109651,
+      "forks": 16943,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99321,
-      "forks": 14545,
+      "stars": 99343,
+      "forks": 14549,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 94972,
-      "forks": 12753,
+      "stars": 95037,
+      "forks": 12769,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
   ],
   "jobs": [
     {
-      "title": "AI Marketer",
-      "company": "Sermo",
-      "location": "Remote",
-      "salary": "130k - 160k",
-      "url": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497"
+      "title": "Staff AI Engineer - Grafana AI/ML | Germany | Remote",
+      "company": "Grafana Labs",
+      "location": "Europe",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-germany-remote-grafana-labs-1138639"
+    },
+    {
+      "title": "Staff AI Engineer - Grafana AI/ML | Spain | Remote",
+      "company": "Grafana Labs",
+      "location": "Europe",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-spain-remote-grafana-labs-1138638"
+    },
+    {
+      "title": "Staff AI Engineer - Grafana AI/ML | United Kingdom | Remote",
+      "company": "Grafana Labs",
+      "location": "UK Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-united-kingdom-remote-grafana-labs-1138637"
+    },
+    {
+      "title": "QA Lead, AI Quality Engineering",
+      "company": "Urrly",
+      "location": "US Only",
+      "salary": "125k - 155k",
+      "url": "https://remoteOK.com/remote-jobs/remote-qa-lead-ai-quality-engineering-urrly-1138629"
     }
   ]
 }
