@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T19:30:26.117+05:30",
+  "generatedAt": "2026-12-12T19:27:55.957+05:30",
   "retentionDays": 7,
-  "totalStories": 121,
-  "newToday": 30,
+  "totalStories": 122,
+  "newToday": 32,
   "articles": [
     {
       "title": "Orthogonal Scaling in Agentic AI: Why a 0.8B Small Language Model in the YPipe Full-Stack Neuro-Symbolic AI Platform Outperforms 70B-671B LLMs on Safety Guardrails",
@@ -1467,7 +1467,21 @@
       "id": "ad694c57577fc",
       "relevanceScore": 19,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "We then run 762 counterfactual evaluations by combinatorially varying the evaluation design choices from these original papers to see how conclusions shift under the reasonable alternatives adopted in other papers. Overall, these findings suggest that even rigorous evaluations with reasonable design choices may provide surprisingly limited insight when considered in isolation. This same flexibility also creates many researcher degrees of freedom in the design of evaluations, where even seemingly minor design differences can substantially affect findings. 779, revealing that seemingly fragile evaluation results may still have a learnable structure.",
+        "engineerSummary": [
+          "We then run 762 counterfactual evaluations by combinatorially varying the evaluation design choices from these original papers to see how conclusions shift under the reasonable alternatives adopted in other papers.",
+          "Overall, these findings suggest that even rigorous evaluations with reasonable design choices may provide surprisingly limited insight when considered in isolation.",
+          "This same flexibility also creates many researcher degrees of freedom in the design of evaluations, where even seemingly minor design differences can substantially affect findings. 779, revealing that seemingly fragile evaluation results may still have a learnable structure."
+        ],
+        "founderSummary": [
+          "We then run 762 counterfactual evaluations by combinatorially varying the evaluation design choices from these original papers to see how conclusions shift under the reasonable alternatives adopted in other papers.",
+          "Overall, these findings suggest that even rigorous evaluations with reasonable design choices may provide surprisingly limited insight when considered in isolation.",
+          "This same flexibility also creates many researcher degrees of freedom in the design of evaluations, where even seemingly minor design differences can substantially affect findings. 779, revealing that seemingly fragile evaluation results may still have a learnable structure."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "ReForge: LLM-Guided Redesign of High-Strength Steels for Lower Raw-Material Cost",
@@ -1482,7 +1496,21 @@
       "id": "acf86b19c9c7d",
       "relevanceScore": 19,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "Together, these results demonstrate that coupling language-model guidance with uncertainty-aware prediction and multi-objective search yields viable lower-cost redesigns of existing steels. We therefore present ReForge, a framework that couples these capabilities to redesign an existing steel for lower raw-material cost while retaining its mechanical properties. Redesigning existing alloys for lower cost while retaining mechanical performance typically requires iterative experimentation and costly simulations. We cast one redesign for each of four selected high-strength steels, with three retaining 86-95% of their anchor's estimated tensile strength at 37-74% lower raw-material cost.",
+        "engineerSummary": [
+          "Together, these results demonstrate that coupling language-model guidance with uncertainty-aware prediction and multi-objective search yields viable lower-cost redesigns of existing steels.",
+          "We therefore present ReForge, a framework that couples these capabilities to redesign an existing steel for lower raw-material cost while retaining its mechanical properties.",
+          "Redesigning existing alloys for lower cost while retaining mechanical performance typically requires iterative experimentation and costly simulations. We cast one redesign for each of four selected high-strength steels, with three retaining 86-95% of their anchor's estimated tensile strength at 37-74% lower raw-material cost."
+        ],
+        "founderSummary": [
+          "Together, these results demonstrate that coupling language-model guidance with uncertainty-aware prediction and multi-objective search yields viable lower-cost redesigns of existing steels.",
+          "We therefore present ReForge, a framework that couples these capabilities to redesign an existing steel for lower raw-material cost while retaining its mechanical properties.",
+          "Redesigning existing alloys for lower cost while retaining mechanical performance typically requires iterative experimentation and costly simulations. We cast one redesign for each of four selected high-strength steels, with three retaining 86-95% of their anchor's estimated tensile strength at 37-74% lower raw-material cost."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning When to Release, Revise, or Escalate Language Model Decisions with CRDO-AC Architecture",
@@ -1555,7 +1583,21 @@
       "id": "aae4970299037",
       "relevanceScore": 19,
       "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-09T10:08:52.794Z"
+      "addedAt": "2026-12-09T10:08:52.794Z",
+      "insights": {
+        "whatHappened": "This work investigates how physics-informed signal representation can improve fault diagnosis using industrial sensors and cell phone sensors. Interpreting harmonic fault signatures from these responses becomes difficult when different types of sensors are used due to bandwidth and signal scaling limitations. Based on this formulation, a structured signal processing framework named Unit-Normalized Selective Embedding with Harmonic Loss (UNSE-HL) is proposed, combining unit normalization, selective embedding, and a physics-informed harmonic loss function to improve the representation of modulation patterns during diagnosis. These findings highlight the importance of signal transmission physics in condition monitoring and indicate that, for the specific smartphone sensors and operating conditions tested, appropriate preprocessing improves the usability of low-bandwidth sensors for fault diagnosis.",
+        "engineerSummary": [
+          "This work investigates how physics-informed signal representation can improve fault diagnosis using industrial sensors and cell phone sensors.",
+          "Interpreting harmonic fault signatures from these responses becomes difficult when different types of sensors are used due to bandwidth and signal scaling limitations.",
+          "Based on this formulation, a structured signal processing framework named Unit-Normalized Selective Embedding with Harmonic Loss (UNSE-HL) is proposed, combining unit normalization, selective embedding, and a physics-informed harmonic loss function to improve the representation of modulation patterns during diagnosis. These findings highlight the importance of signal transmission physics in condition monitoring and indicate that, for the specific smartphone sensors and operating conditions tested, appropriate preprocessing improves the usability of low-bandwidth sensors for fault diagnosis."
+        ],
+        "founderSummary": [
+          "This work investigates how physics-informed signal representation can improve fault diagnosis using industrial sensors and cell phone sensors.",
+          "Interpreting harmonic fault signatures from these responses becomes difficult when different types of sensors are used due to bandwidth and signal scaling limitations.",
+          "Based on this formulation, a structured signal processing framework named Unit-Normalized Selective Embedding with Harmonic Loss (UNSE-HL) is proposed, combining unit normalization, selective embedding, and a physics-informed harmonic loss function to improve the representation of modulation patterns during diagnosis. These findings highlight the importance of signal transmission physics in condition monitoring and indicate that, for the specific smartphone sensors and operating conditions tested, appropriate preprocessing improves the usability of low-bandwidth sensors for fault diagnosis."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "TraceGate: Cross-Runtime Trace Normalization and Layered Quality Gates for Local Agents",
@@ -1715,7 +1757,21 @@
       "id": "a6db81dfc3c23",
       "relevanceScore": 18,
       "whyItMatters": "Relevant to retrieval-augmented generation accuracy and latency.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "6$\\times$ faster than text summarization. 5% accuracy of the full text corpus with 10$\\times$ fewer tokens, and reaches 81. In retrieval question answering, it matches or exceeds text accuracy with 9-19$\\times$ fewer tokens. We evaluate Activation Contexts on four workloads to show their ability to preserve information with fewer tokens.",
+        "engineerSummary": [
+          "6$\\times$ faster than text summarization.",
+          "5% accuracy of the full text corpus with 10$\\times$ fewer tokens, and reaches 81.",
+          "In retrieval question answering, it matches or exceeds text accuracy with 9-19$\\times$ fewer tokens. We evaluate Activation Contexts on four workloads to show their ability to preserve information with fewer tokens."
+        ],
+        "founderSummary": [
+          "6$\\times$ faster than text summarization.",
+          "5% accuracy of the full text corpus with 10$\\times$ fewer tokens, and reaches 81.",
+          "In retrieval question answering, it matches or exceeds text accuracy with 9-19$\\times$ fewer tokens. We evaluate Activation Contexts on four workloads to show their ability to preserve information with fewer tokens."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Healing Unlocks Deep Cross-Layer KV Cache Compression",
@@ -1730,7 +1786,21 @@
       "id": "a3ff62293ffb1",
       "relevanceScore": 18,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "Existing compression methods rely on token eviction, quantization, system-level paging, or low-rank and cross-layer sharing, but those that share a compact representation across layers have so far been reported only up to 20x compression (without token eviction). With a cheap per-context correction, a long-context model answers retrieval queries over one and two million tokens with no measurable loss. Here we overcome this limit by storing a single compact latent vector per token for each block of 16 consecutive layers. 7% of their average score at 27x compression and 96.",
+        "engineerSummary": [
+          "Existing compression methods rely on token eviction, quantization, system-level paging, or low-rank and cross-layer sharing, but those that share a compact representation across layers have so far been reported only up to 20x compression (without token eviction).",
+          "With a cheap per-context correction, a long-context model answers retrieval queries over one and two million tokens with no measurable loss.",
+          "Here we overcome this limit by storing a single compact latent vector per token for each block of 16 consecutive layers. 7% of their average score at 27x compression and 96."
+        ],
+        "founderSummary": [
+          "Existing compression methods rely on token eviction, quantization, system-level paging, or low-rank and cross-layer sharing, but those that share a compact representation across layers have so far been reported only up to 20x compression (without token eviction).",
+          "With a cheap per-context correction, a long-context model answers retrieval queries over one and two million tokens with no measurable loss.",
+          "Here we overcome this limit by storing a single compact latent vector per token for each block of 16 consecutive layers. 7% of their average score at 27x compression and 96."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding",
@@ -1745,7 +1815,21 @@
       "id": "a71f51f3b77b7",
       "relevanceScore": 18,
       "whyItMatters": "Affects serving cost, throughput, and latency.",
-      "addedAt": "2026-12-08T10:09:00.296Z"
+      "addedAt": "2026-12-08T10:09:00.296Z",
+      "insights": {
+        "whatHappened": "Existing methods mainly optimize agreement-based proxies that capture draft--target consistency, yet overlook intrinsic runtime differences across draft configurations. We present SPIRIT, a speed-driven online adaptation framework for self-speculative decoding that directly optimizes realized decode throughput---measured as generated tokens per second---using window-level runtime feedback. Consequently, configurations with similar acceptance can still yield substantially different realized decode throughput. 48\\times$ with NF4 self-drafts while preserving the target model's output distribution, establishing a practical foundation for plug-and-play, high-throughput LLM inference.",
+        "engineerSummary": [
+          "Existing methods mainly optimize agreement-based proxies that capture draft--target consistency, yet overlook intrinsic runtime differences across draft configurations.",
+          "We present SPIRIT, a speed-driven online adaptation framework for self-speculative decoding that directly optimizes realized decode throughput---measured as generated tokens per second---using window-level runtime feedback.",
+          "Consequently, configurations with similar acceptance can still yield substantially different realized decode throughput. 48\\times$ with NF4 self-drafts while preserving the target model's output distribution, establishing a practical foundation for plug-and-play, high-throughput LLM inference."
+        ],
+        "founderSummary": [
+          "Existing methods mainly optimize agreement-based proxies that capture draft--target consistency, yet overlook intrinsic runtime differences across draft configurations.",
+          "We present SPIRIT, a speed-driven online adaptation framework for self-speculative decoding that directly optimizes realized decode throughput---measured as generated tokens per second---using window-level runtime feedback.",
+          "Consequently, configurations with similar acceptance can still yield substantially different realized decode throughput. 48\\times$ with NF4 self-drafts while preserving the target model's output distribution, establishing a practical foundation for plug-and-play, high-throughput LLM inference."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Level of Detail Attention: Allocating Resolution Instead of Sparsity",
@@ -1818,7 +1902,21 @@
       "id": "a7f9366a0d77b",
       "relevanceScore": 17,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "MEMO aggregates error signals across iterations and incorporates them into subsequent reflections as prior knowledge, enabling single-example reflections to capture recurring error patterns without jointly processing multiple long-context samples. To address this challenge, we propose MEMO (Memory-Guided Error Momentum), a framework that accumulates textual feedback from individual reflections through an error-frequency memory unit. 15968v1 Announce Type: new \nAbstract: While automatic prompt optimization (APO) provides a powerful framework for test-time learning, extending it to long-context reasoning (LCR) introduces new optimization challenges. Together, these designs resemble momentum in gradient-based optimization by leveraging accumulated historical signals to suppress sample-specific noise, enabling more effective and context-efficient optimization.",
+        "engineerSummary": [
+          "MEMO aggregates error signals across iterations and incorporates them into subsequent reflections as prior knowledge, enabling single-example reflections to capture recurring error patterns without jointly processing multiple long-context samples.",
+          "To address this challenge, we propose MEMO (Memory-Guided Error Momentum), a framework that accumulates textual feedback from individual reflections through an error-frequency memory unit.",
+          "15968v1 Announce Type: new Abstract: While automatic prompt optimization (APO) provides a powerful framework for test-time learning, extending it to long-context reasoning (LCR) introduces new optimization challenges. Together, these designs resemble momentum in gradient-based optimization by leveraging accumulated historical signals to suppress sample-specific noise, enabling more effective and context-efficient optimization."
+        ],
+        "founderSummary": [
+          "MEMO aggregates error signals across iterations and incorporates them into subsequent reflections as prior knowledge, enabling single-example reflections to capture recurring error patterns without jointly processing multiple long-context samples.",
+          "To address this challenge, we propose MEMO (Memory-Guided Error Momentum), a framework that accumulates textual feedback from individual reflections through an error-frequency memory unit.",
+          "15968v1 Announce Type: new Abstract: While automatic prompt optimization (APO) provides a powerful framework for test-time learning, extending it to long-context reasoning (LCR) introduces new optimization challenges. Together, these designs resemble momentum in gradient-based optimization by leveraging accumulated historical signals to suppress sample-specific noise, enabling more effective and context-efficient optimization."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Inter-domain Inference for Gaussian Process Variational Autoencoders",
@@ -1833,7 +1931,21 @@
       "id": "a930fe2e7cd54",
       "relevanceScore": 17,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "We introduce a scalable inference framework for GPVAEs that uses inducing variables defined as general linear functionals of the latent GPs, rather than point evaluations. 15755v1 Announce Type: new \nAbstract: Gaussian Process Variational Autoencoders (GPVAEs) effectively model sample dependencies via latent GP priors, but their inference remains computationally prohibitive at scale. arXiv:2612. More broadly, it provides a principled interface for incorporating operator-dependent representations and computational structures via the choice of inducing features.",
+        "engineerSummary": [
+          "We introduce a scalable inference framework for GPVAEs that uses inducing variables defined as general linear functionals of the latent GPs, rather than point evaluations.",
+          "15755v1 Announce Type: new",
+          "Abstract: Gaussian Process Variational Autoencoders (GPVAEs) effectively model sample dependencies via latent GP priors, but their inference remains computationally prohibitive at scale. arXiv:2612. More broadly, it provides a principled interface for incorporating operator-dependent representations and computational structures via the choice of inducing features."
+        ],
+        "founderSummary": [
+          "We introduce a scalable inference framework for GPVAEs that uses inducing variables defined as general linear functionals of the latent GPs, rather than point evaluations.",
+          "15755v1 Announce Type: new",
+          "Abstract: Gaussian Process Variational Autoencoders (GPVAEs) effectively model sample dependencies via latent GP priors, but their inference remains computationally prohibitive at scale. arXiv:2612. More broadly, it provides a principled interface for incorporating operator-dependent representations and computational structures via the choice of inducing features."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "How Large Language Models Can Autonomously Perform Decision Analysis: Where the Boundary Lies, on a Classical Influence Diagram",
@@ -1877,7 +1989,21 @@
       "id": "a5c6c5cfd7905",
       "relevanceScore": 17,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-07T06:46:58.395Z"
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Active revision preserved all 9,576 domestic test predictions. 84% of test predictions, and none changed under active revision. An earlier-period selector matched both active accuracies. A source-only shortest-prefix rule matched the active predictions on the international test set.",
+        "engineerSummary": [
+          "Active revision preserved all 9,576 domestic test predictions.",
+          "84% of test predictions, and none changed under active revision.",
+          "An earlier-period selector matched both active accuracies. A source-only shortest-prefix rule matched the active predictions on the international test set."
+        ],
+        "founderSummary": [
+          "Active revision preserved all 9,576 domestic test predictions.",
+          "84% of test predictions, and none changed under active revision.",
+          "An earlier-period selector matched both active accuracies. A source-only shortest-prefix rule matched the active predictions on the international test set."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference",
@@ -1892,7 +2018,21 @@
       "id": "a7938aec44f9a",
       "relevanceScore": 17,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-07T06:46:58.395Z"
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect. 06435v1 Announce Type: new \nAbstract: Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. 9% of cross-GPU dispatches. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches.",
+        "engineerSummary": [
+          "Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect.",
+          "06435v1 Announce Type: new",
+          "Abstract: Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. 9% of cross-GPU dispatches. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches."
+        ],
+        "founderSummary": [
+          "Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect.",
+          "06435v1 Announce Type: new",
+          "Abstract: Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. 9% of cross-GPU dispatches. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Preserving Classifiers Across Encoder Updates Without Labels",
@@ -1907,7 +2047,21 @@
       "id": "a6eac3942c673",
       "relevanceScore": 16,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "Kernel regression improves accuracy further at the cost of retaining the paired embeddings. 15840v1 Announce Type: new \nAbstract: An encoder update can invalidate a classifier whose original labels are unavailable for refitting. A shift in the distribution of fitting pairs can reduce accuracy even when the stored scores on those pairs are well represented. On the main vision benchmarks, direct score regression improves mean accuracy over Procrustes transport by 0.",
+        "engineerSummary": [
+          "Kernel regression improves accuracy further at the cost of retaining the paired embeddings.",
+          "15840v1 Announce Type: new",
+          "Abstract: An encoder update can invalidate a classifier whose original labels are unavailable for refitting. A shift in the distribution of fitting pairs can reduce accuracy even when the stored scores on those pairs are well represented. On the main vision benchmarks, direct score regression improves mean accuracy over Procrustes transport by 0."
+        ],
+        "founderSummary": [
+          "Kernel regression improves accuracy further at the cost of retaining the paired embeddings.",
+          "15840v1 Announce Type: new",
+          "Abstract: An encoder update can invalidate a classifier whose original labels are unavailable for refitting. A shift in the distribution of fitting pairs can reduce accuracy even when the stored scores on those pairs are well represented. On the main vision benchmarks, direct score regression improves mean accuracy over Procrustes transport by 0."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "STP: A Parameter-level Sharing CFD Surrogate Model for Steady and Transient Tasks",
@@ -1922,7 +2076,21 @@
       "id": "acaa7e34df590",
       "relevanceScore": 16,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-09T10:08:52.794Z"
+      "addedAt": "2026-12-09T10:08:52.794Z",
+      "insights": {
+        "whatHappened": "87% for steady tasks. STP uses one set of trainable parameters to simultaneously solve both steady and transient tasks. In this paper, we propose the Steady-Transient Predictor (STP), a parameter-level sharing multi-task computational fluid dynamics (CFD) surrogate model for both steady and unsteady tasks. The STP has an architecture of two branched encoders, one shared processor, and two branched decoders.",
+        "engineerSummary": [
+          "87% for steady tasks.",
+          "STP uses one set of trainable parameters to simultaneously solve both steady and transient tasks.",
+          "In this paper, we propose the Steady-Transient Predictor (STP), a parameter-level sharing multi-task computational fluid dynamics (CFD) surrogate model for both steady and unsteady tasks. The STP has an architecture of two branched encoders, one shared processor, and two branched decoders."
+        ],
+        "founderSummary": [
+          "87% for steady tasks.",
+          "STP uses one set of trainable parameters to simultaneously solve both steady and transient tasks.",
+          "In this paper, we propose the Steady-Transient Predictor (STP), a parameter-level sharing multi-task computational fluid dynamics (CFD) surrogate model for both steady and unsteady tasks. The STP has an architecture of two branched encoders, one shared processor, and two branched decoders."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
@@ -1937,7 +2105,21 @@
       "id": "adf42cb5128f2",
       "relevanceScore": 16,
       "whyItMatters": "Affects serving cost, throughput, and latency.",
-      "addedAt": "2026-12-07T06:46:58.395Z"
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "This work introduces \\textbf{\\textsc{CoRe-Draft}}, a cost-reward framework for draft length routing in batched speculative decoding. At each verification iteration, \\textsc{CoRe-Draft} estimates the latency of each candidate batch action from workload features, and estimates each request's expected token progress from the draft model's token probabilities. 06332v1 Announce Type: new \nAbstract: Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. End-to-end evaluations across multiple target models and diverse datasets show that \\textsc{CoRe-Draft} improves over a fixed 16-token draft-length policy on average for all target models at batch size 32, with \\(12.",
+        "engineerSummary": [
+          "This work introduces \\textbf{\\textsc{CoRe-Draft}}, a cost-reward framework for draft length routing in batched speculative decoding.",
+          "At each verification iteration, \\textsc{CoRe-Draft} estimates the latency of each candidate batch action from workload features, and estimates each request's expected token progress from the draft model's token probabilities.",
+          "06332v1 Announce Type: new Abstract: Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. End-to-end evaluations across multiple target models and diverse datasets show that \\textsc{CoRe-Draft} improves over a fixed 16-token draft-length policy on average for all target models at batch size 32, with \\(12."
+        ],
+        "founderSummary": [
+          "This work introduces \\textbf{\\textsc{CoRe-Draft}}, a cost-reward framework for draft length routing in batched speculative decoding.",
+          "At each verification iteration, \\textsc{CoRe-Draft} estimates the latency of each candidate batch action from workload features, and estimates each request's expected token progress from the draft model's token probabilities.",
+          "06332v1 Announce Type: new Abstract: Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. End-to-end evaluations across multiple target models and diverse datasets show that \\textsc{CoRe-Draft} improves over a fixed 16-token draft-length policy on average for all target models at batch size 32, with \\(12."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "BitECG: Ultra-Compact 1.58-bit Ternary Neural Networks for Real-Time Edge ECG Biometrics",
@@ -1952,7 +2134,21 @@
       "id": "a5c924965c4cf",
       "relevanceScore": 16,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-07T06:46:58.395Z"
+      "addedAt": "2026-12-07T06:46:58.395Z",
+      "insights": {
+        "whatHappened": "48% on ECG-ID, within 2. These results indicate that high-precision continuous ECG biometrics fit within sub-350~KB budgets on microcontroller-class hardware. 21% on CYBHi under its published within-phase protocol (34. 46% record identification on Heartprint and 81.",
+        "engineerSummary": [
+          "48% on ECG-ID, within 2.",
+          "These results indicate that high-precision continuous ECG biometrics fit within sub-350~KB budgets on microcontroller-class hardware.",
+          "21% on CYBHi under its published within-phase protocol (34. 46% record identification on Heartprint and 81."
+        ],
+        "founderSummary": [
+          "48% on ECG-ID, within 2.",
+          "These results indicate that high-precision continuous ECG biometrics fit within sub-350~KB budgets on microcontroller-class hardware.",
+          "21% on CYBHi under its published within-phase protocol (34. 46% record identification on Heartprint and 81."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Personal Agent Market with Verification",
@@ -1967,7 +2163,21 @@
       "id": "ade8efe58d947",
       "relevanceScore": 15,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "addedAt": "2026-12-11T14:00:26.117Z",
+      "insights": {
+        "whatHappened": "Procuring their work requires deciding which agent to hire, what effort its payment supports, and whether the resulting artifact earns payment. Repeated-market simulations found lower harm under conservative scoring, but also weak entrant access and poor simultaneous coverage. We couple contextual matching, reverse scoring and verification in an acceptance-contingent procurement market. arXiv:2612.",
+        "engineerSummary": [
+          "Procuring their work requires deciding which agent to hire, what effort its payment supports, and whether the resulting artifact earns payment.",
+          "Repeated-market simulations found lower harm under conservative scoring, but also weak entrant access and poor simultaneous coverage.",
+          "We couple contextual matching, reverse scoring and verification in an acceptance-contingent procurement market. arXiv:2612."
+        ],
+        "founderSummary": [
+          "Procuring their work requires deciding which agent to hire, what effort its payment supports, and whether the resulting artifact earns payment.",
+          "Repeated-market simulations found lower harm under conservative scoring, but also weak entrant access and poor simultaneous coverage.",
+          "We couple contextual matching, reverse scoring and verification in an acceptance-contingent procurement market. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "SafeDecontam: Risk-Controlled Benchmark Decontamination",
@@ -2375,6 +2585,21 @@
       "addedAt": "2026-12-07T06:46:58.395Z"
     },
     {
+      "title": "Introducing GPT‑6.3 Astra",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publishedAt": "2026-12-11T19:00:00.000Z",
+      "source": "OpenAI News",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac530ccf18939",
+      "relevanceScore": 11,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-12T13:57:55.957Z"
+    },
+    {
       "title": "One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models",
       "summary": "arXiv:2612.11970v1 Announce Type: new \nAbstract: A contact world model can predict each action's outcomes and still give a touch too much weight when forecasting an untried action. SWAP (Shared World, Alternate Patch) tests that update using one observed touch and two replays of the same target action. Sharing or redrawing the local friction field at fixed bulk mechanics isolates local evidence while preserving action marginals. The paired score measures squared update error relative to its oracle. Lean verifies the population target and relates the score gap to fit variance and commitment regret. On registered ManiSkill holdouts, state and frozen V-JEPA~2.1 readouts detected local evidence and overstated its size. On fresh groups the factorized model still overshot, and adding the paired loss gave no clear improvement. Fitting the observation likelihood and gating the update by geometry each reduced update size and improved matched scores against their respective controls on all fresh splits. Recovery on the short-field shift remained poor. In live control, using the touch improved reward at fixed probe cost. Carrying beliefs helped with a simulator-supervised mechanics prior, while the joint model's learned bulk belief barely changed across contacts. These results show why contact world models need separate tests of update calibration and persistent beliefs.",
       "url": "https://arxiv.org/abs/2612.11970",
@@ -2554,6 +2779,21 @@
       "addedAt": "2026-12-08T10:09:00.296Z"
     },
     {
+      "title": "Finding Your Mastery Frontier: Prerequisite Graphs for Shorter Cold-Start Placement on Generated Course Ontologies",
+      "summary": "arXiv:2612.15994v1 Announce Type: new \nAbstract: Adaptive learning systems need to place learners at useful starting points without making them repeat material they already know or advancing them beyond unmet prerequisites. We study cold-start placement on generated prerequisite graphs, where the goal is to identify the set of skills currently available for study, the learner's mastery frontier, and estimate it without prior response history. Our uncertainty-minimization question selection (UMQS) method selects each question according to its expected effect on uncertainty over this entire set, allowing one answer to clarify several possible next skills. In paired simulations on three course graphs containing 25, 72, and 34 skills, UMQS reduced average questions by 35.3%, 24.1%, and 29.1% relative to selecting among skills independently, with changes below 0.1 percentage point in prerequisite-valid release precision and frontier recall. The accompanying course-generation protocol uses a bounded evidence-driven navigator that maintains revisable structural hypotheses over source documents, chooses low-cost inspections, and supports map-reduce ontology generation for corpora beyond a single model context. Verification combines programmatic structural checks with human review. The results support UMQS as a promising operating point for efficient initial placement, though our diagnostic findings are synthetic and corpus-dependent. The prototype, source, and walkthrough are available at https://quizvid.vercel.app, https://github.com/davidcagoh/adaptive-learner, and https://youtu.be/F2JhBMiRQqU.",
+      "url": "https://arxiv.org/abs/2612.15994",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4a78a4154222",
+      "relevanceScore": 8,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-12T13:57:55.957Z"
+    },
+    {
       "title": "Preference-Guided Algorithms for Multi-objective Boolean Optimisation Problems",
       "summary": "arXiv:2612.15677v1 Announce Type: new \nAbstract: Multi-Objective Boolean Optimisation (MOBO) problems have seen a recent surge of approaches that employ SAT-based techniques to enumerate all Pareto-optimal solutions. Propositional logic strategies have been shown to be effective in solving these problems, particularly for highly constrained instances. However, when the number of Pareto-optimal solutions is high, computing the whole Pareto front may be undesirable due to the required computational effort, and the user may not be interested in analysing all optimal solutions.\n In MOBO problems, it is difficult to define a strict order of preference among objective functions. However, it is often easier for users to define preferred points in the objective space that represent a trade-off between the different objectives. Hence, an alternative to enumerating the entire Pareto front is to find a good approximation to these user preferences. A strategy that has proven successful in the multi-objective optimisation field is incorporating quality indicators into the search for such approximations. In this work, we propose new SAT-based algorithms for MOBO problems where the goal is to find the best approximation to the user preferences. These new algorithms compute a set of solutions of limited size that minimises the IGD$^+$ indicator parameterised with user preferences. Moreover, our new algorithms are shown to find a solution set that approximates such user preferences, while being significantly faster to compute than state-of-the-art approaches that enumerate the Pareto front.",
       "url": "https://arxiv.org/abs/2612.15677",
@@ -2642,36 +2882,21 @@
       "relevanceScore": 6,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
       "addedAt": "2026-12-07T06:46:58.395Z"
-    },
-    {
-      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
-      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-      "publishedAt": "2026-12-05T09:00:00.000Z",
-      "source": "OpenAI News",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a4f74d0be6288",
-      "relevanceScore": 4,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-06T06:18:16.404Z"
     }
   ],
   "githubTrending": [
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188441,
-      "forks": 45802,
+      "stars": 188470,
+      "forks": 45792,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 179837,
+      "stars": 179893,
       "forks": 22843,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
@@ -2679,32 +2904,32 @@
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 122568,
-      "forks": 10717,
+      "stars": 122664,
+      "forks": 10726,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 109835,
-      "forks": 16977,
+      "stars": 109869,
+      "forks": 16987,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99446,
-      "forks": 14563,
+      "stars": 99466,
+      "forks": 14561,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 95347,
-      "forks": 12803,
+      "stars": 95407,
+      "forks": 12817,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
@@ -2737,13 +2962,6 @@
       "location": "US Only",
       "salary": "Competitive",
       "url": "https://remoteOK.com/remote-jobs/remote-senior-program-manager-enterprise-technology-ai-gitlab-1138738"
-    },
-    {
-      "title": "AI Incubation & Platform Specialist",
-      "company": "Snowflake",
-      "location": "US Only",
-      "salary": "180k - 236k",
-      "url": "https://remoteOK.com/remote-jobs/remote-ai-incubation-platform-specialist-snowflake-1138719"
     }
   ]
 }
