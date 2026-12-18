@@ -1,9 +1,38 @@
 {
-  "generatedAt": "2026-12-16T16:45:35.239+05:30",
+  "generatedAt": "2026-12-18T09:51:46.274+05:30",
   "retentionDays": 7,
-  "totalStories": 92,
+  "totalStories": 120,
   "newToday": 30,
   "articles": [
+    {
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. \n\n\n Developers direct AI agents through natural-language instructions, review results and guide changes. Omniverse libraries provide GPU-accelerated physics, rendering and sensor simulation capabilities. \n\n\n Explore the projects below to see frontier AI models such as GPT-6 Astra at work, and check back for new examples from NVIDIA teams and developers across the ecosystem. \n\n\n \n &nbsp;\n\n\n Bring a Microduck Choir to Life in Simulation \n https://blogs.nvidia.com/wp-content/uploads/2026/12/Microduck_Choir_Omniverse.mp4 \n &nbsp;\n\n\n Getting a robot choir to sing and move in sync means coordinating sound and motion. High school developer Connor Secrist turned that challenge into a holiday project: four simulated Microducks singing Christmas carols on a snowy stage. \n\n\n Secrist asked Claude Code, using Claude Opus 5.5, to build a browser-based Microduck synthesizer and have the robots sing “Silent Night.” He then directed the agent to build a custom extension for NVIDIA Isaac Sim and a browser-based studio for coordinating the choir’s sound and motion. Pollen Robotics’ Microduck model and control software provided the foundation for the simulated robots. The studio let him arrange songs and time the robots’ head and beak movements to the music. \n\n\n Early renders revealed a timing problem: The ducks’ beaks and heads drifted out of sync with the music because rendering ran slower than the song played. To fix the issue, Secrist recorded the song’s audio and the robots’ motion commands together as a single take. Within Isaac Sim, the NVIDIA Omniverse Kit timeline kept the motion commands aligned with the song as each frame rendered. To verify that the beak movements matched the words, Secrist checked short rendered sequences at specific times in the song. \n\n\n Isaac Sim provided physics simulation and RTX rendering, while the browser studio let Secrist adjust cameras, snowfall and lighting. Next steps include improving balance and testing a physical Microduck. \n\n\n Secrist estimates he spent about two days on the original singing demo and another three on the Isaac Sim version and video. He ran Isaac Sim on his PC with an NVIDIA GeForce RTX 3090 GPU and used his Claude subscription.  \n\n\n Watch Secrist’s project walkthrough,  then explore his open source demo to create a Microduck choir. \n\n\n \n &nbsp;\n\n\n Turn a Holiday Image Into 300,000 Simulated Dominoes \n https://blogs.nvidia.com/wp-content/uploads/2026/12/Simulated_Dominoes_Omniverse.mp4 \n &nbsp;\n\n\n A field of falling dominoes gives developers a way to test how well a simulation handles thousands of interacting objects. After seeing a GPU-powered simulation with more than 2 million dominoes, developer Chungmin Liu used a holiday image to see how far he could scale his own NVIDIA Isaac Sim extension, which previously handled roughly 2,000 dominoes. \n\n\n Using Claude Haiku 5.5 through GitHub Copilot in Visual Studio Code, Liu directed the agent through small tasks and measurable milestones. He reviewed each change and required benchmark results before accepting performance claims. \n\n\n The investigation identified a bottleneck: Updating each domino’s movement separately slowed the simulation. Liu switched to OpenUSD’s PointInstancer, which lets the scene update the dominoes’ positions together while each domino still responds to physics independently. \n\n\n The agent wrote code and ran automated tests without opening the graphical interface. Liu then checked runs of up to 100,000 dominoes for physics errors, fallen-domino counts and overlapping objects. Next, he inspected the larger scenes visually and guided further layout changes. In one of the larger scenes, some dominoes remained standing, leaving Liu with a new problem to investigate: where the chain reaction stopped and why. \n\n\n The project shows how AI-assisted development can help tackle a simulation bottleneck, with benchmarks and visual checks guiding the work. Liu said the improvements used roughly $40 in GitHub Copilot AI credits. \n\n\n Explore Liu’s community project repository to turn an image into a domino scene and test it in Isaac Sim. \n\n\n \n &nbsp;\n\n\n Shake Up a Snow Globe in Simulation \n https://blogs.nvidia.com/wp-content/uploads/2026/12/Snow_Globe_Simulation_Omniverse.mp4 \n &nbsp;\n\n\n Falling snow brings a winter scene to life, but getting its movement and appearance right takes experimentation. NVIDIA technical artist Richard Yarlett directed GPT-6 Astra through Codex to help build a simulated snow globe scene featuring Microducks, a snowman and snowfall. \n\n\n Building on an original concept and scene from NVIDIA colleague Johnny Nuñez, Yarlett rebuilt the globe and directed the agent to create the snowman, snow effects and animation. His initial instructions focused on developing a detailed snow particle system using Newton , so the snowfall would interact with the globe and animated ducks. \n\n\n Working in Codex with the Omniverse Kit MCP connection , Yarlett directed the agent to modify the OpenUSD scene and inspected the results in his Kit-based application. Newton supported the snow simulation, while ovrtx provided rendered previews for inspection. \n\n\n The main challenge was artistic: balancing particle size and snowfall density so the snow looked convincing. Yarlett used the previews to judge whether the particles looked like snow and whether the snowfall was too sparse or too dense. Then he directed the agent to adjust the effect. \n\n\n The same approach can help developers prototype particle effects in other environments. They can use an agent to build a simulation, inspect rendered previews and adjust how particles move and interact with the scene. \n\n\n Explore NVIDIA Newton to experiment with physics simulation, using Yarlett’s snow globe as inspiration. \n\n\n \n &nbsp;\n\n\n Build a Virtual Coffee Contraption for a Microduck \n https://blogs.nvidia.com/wp-content/uploads/2026/12/Quack-Cafe-Omniverse.mp4 \n &nbsp;\n\n\n Testing how everyday objects roll, fall and collide gives developers a way to explore physical interactions in simulation. Software developer Sparsha Srinath built Quack Café, a virtual kitchen where a Microduck sets off a chain reaction of household objects — each one rolling, falling or bumping into the next — to drop a sugar cube into a cup of coffee. \n\n \n\n Srinath used GPT-6 Astra through Codex, connected to a cloud GPU through NVIDIA Brev , to refine the contraption’s design, write simulation code and test interactions. \n\n\n When the AI model began creating custom parts, she redirected it to use existing SimReady assets and household-object collections on Hugging Face , adapting the contraption to the available objects. She also corrected the placement of objects that passed through one another in simulation and then reran collision checks to test the revised layout. \n\n\n NVIDIA Omniverse libraries connected the experience: ovnewton supported the physics behind the recorded run, ovstage managed the scene and recorded motion, ovrtx rendered it and ovstream streamed the scene for users to explore the café. \n\n\n The project took Srinath about five days from idea to execution. She spent roughly $40 over 22 hours on an NVIDIA L40S GPU through NVIDIA Brev, not counting her Codex subscription. \n\n\n Follow the launch instructions in Srinath’s community project repository to explore the café, replay individual interactions and browse its asset catalog. \n\n\n \n &nbsp;\n\n\n Design and Test a Robotic Amusement Ride \n \n\n\n Industrial robot arms are built to move heavy loads, but carrying people introduces different demands for motion, comfort and safety. In a virtual amusement-ride experiment, Michael LaFleche, a member of PTC’s Onshape team, explored how AI could help design and test a robot arm carrying two riders.  \n\n\n LaFleche asked Claude Code, using Opus 5.5, to design a virtual two-seat ride in Onshape and test its motion in simulation. He directed the agent to create linked computer-aided design (CAD) features for the robot arm, seats and mounting connection, with checks for rider loads and robot limits. His instructions also called for simulation testing and a rendered video of the ride in motion.  \n\n\n Through the Onshape Labs MCP server and API, the agent generated CAD features, checked model errors and measurements, and revised the code. The workflow used Onshape’s SimReady Publisher to export the CAD assembly to OpenUSD. Claude-generated scripts then adjusted physical properties and joint settings for simulation in NVIDIA Isaac Sim . \n\n\n MuJoCo provided fast checks of motor loads and simulated rider forces. LaFleche ran the same motion program in Isaac Sim and found that the two simulators agreed on rider acceleration. Isaac Sim also rendered the ride from the operator and rider viewpoints.  \n\n\n The checks prompted two revisions. Emergency-stop loads on the gondola mount led LaFleche to lighten the seat structure. When the first ride sequence approached the project’s acceleration design limit, he smoothed the arm’s movements, reducing peak simulated rider acceleration from about 2x the Earth’s gravity to 1x. \n\n\n LaFleche said the simulation experiment took about three days of development and, excluding software subscriptions, cost approximately $20 in rented GPU compute through NVIDIA Brev. \n\n\n Explore the project’s scripts and setup notes to examine and adapt the CAD-to-simulation workflow. \n\n\n \n &nbsp;\n\n\n Physical AI Paves the Path to Autonomous Industrial Operations \n https://blogs.nvidia.com/wp-content/uploads/2026/11/Nyhamna_footage_take5_30s.mp4 \n &nbsp;\n\n\n AI agents powered by frontier models pave the way to autonomous operations. They use industrial tools and engineering data to help engineers build digital twins that test plans and processes and evaluate operational decisions. \n\n\n Falkor, a KONGSBERG company, shows how this works in practice. The company’s Falkor Surface platform lets customers turn their computer-aided design and engineering data into facility-scale digital twins using the GPT-6 Astra model. The platform uses NVIDIA Omniverse libraries and NVIDIA RTX PRO 6000 Server Edition GPUs on Microsoft Azure to enable advanced physics simulation. \n\n\n AI agents built on Falkor’s agentic engine understand dense technical documentation, spatial relationships and real-world physics. Engineers can create and test plans in simulation before traveling on site, reducing costly delays and mistakes. They can also inspect equipment and check clearances in a shared view. \n\n\n Read Falkor’s article and watch the livestream f or a closer look at how the company builds these tools and checks the agents’ work. \n\n\n \n &nbsp;\n\n\n Build a Robot Pick-and-Place Simulation With SimReady Assets \n \n\n\n Getting a robot model into a scene is only the start. Developers also need to assemble its components, add controls and check whether it can complete a task. \n\n\n NVIDIA developers Dillon Bailey and Rishabh Chadha used 3D assets from the SimReady Central library to build a pick-and-place simulation of a robot moving a can using the NVIDIA Isaac Sim framework. They directed an agent equipped with GPT-6 Sol and Isaac Sim skills to assemble the scene and generate pick-and-place controls. \n\n\n Testing the assembled scene shows how the assets work together, from joint movement and contact behavior to the gripper’s ability to hold, move and release the can. With that baseline in place, developers can adjust object positions and motion paths and repeat the tests to evaluate how each change affects the task. \n\n\n Follow the walkthrough to assemble and test a pick-and-place simulation in Isaac Sim, with sample agent prompts and checks for robot movement and grasp behavior. \n\n\n \n &nbsp;\n\n\n Build a Voice-Controlled VR Simulation With SimReady Assets \n \n\n\n &nbsp;\n\n\n Bringing 3D assets into virtual reality (VR) requires more than rendering a scene. Objects need to respond to controllers and behave as expected when grabbed, moved or released. \n\n\n NVIDIA Omniverse community developer Michael Wagner took on this challenge. He directed GPT-6 Astra to use Blender software to model a study environment from two reference images, balancing visual quality with efficient performance in VR.  \n\n\n He then used Claude Code to build an application that lets users find SimReady Central assets by voice and interact with them in an immersive VR scene. The Claude Code agent worked for about eight hours, and Wagner built the application over a weekend using an NVIDIA RTX 6000 Ada workstation and a Meta Quest 3 VR headset.  \n\n\n The application ran on NVIDIA Omniverse libraries : ovstage shared the OpenUSD scene, ovrtx rendered it, ovxr enabled VR and ovphysx ran physics. Wagner later built a second version with ovnewton , which integrates with ovstage, to compare the physics libraries. \n\n\n The biggest challenge for Wagner was checking what happened inside the headset. Automated tests missed problems he could feel, including objects shaking when grabbed. Wagner reported the symptoms, guided the agent through changes and verified the interaction himself. Updating the grab control once per frame resolved the shaking. His takeaway: Give agents renders and logs to inspect, then check the experience directly.  \n\n\n Explore his open source demo f or build instructions, a starting prompt and reusable agent skills. \n\n\n \n &nbsp;\n\n\n Send Microducks on Rounds in a Simulated Hospital \n https://blogs.nvidia.com/wp-content/uploads/2026/11/microducks-icu-pathtraced-16x9-1920x1080-1.mp4 \n &nbsp;\n\n\n Before adapting a robot to a new environment, developers need to test whether its walking policy — the AI that controls how it moves — can keep it stable in that setting. \n\n\n AI developer Maziyar Panahi directed Claude Code, using Claude Opus 5.5, to assemble an intensive care unit from 13 NVIDIA SimReady hospital assets and test Microduck robots inside it. The assets came with Newton physics settings, so Panahi didn’t have to model the furniture or create collision geometry from scratch. The Newton physics engine also helped replicate the ward so hundreds of copies could run together on one NVIDIA RTX PRO 6000 GPU. \n\n\n When the cloud containers lacked graphics support, Panahi and the Claude Code agent separated simulation from rendering, recording robot poses in the cloud and rendering them locally. They also treated the furniture as static collision objects, which enabled larger runs within the solver’s limits.  \n\n\n The robots walked using AI they had already been trained on and followed preset points along a route. Panahi checked how many robots remained upright: In a 256-ward run, 766 of 768 Microducks were still standing after 14 simulated seconds. He said the agent’s work took about two hours. \n\n\n Explore the open source demo for a starter prompt, checks and instructions to begin with one ward on a CPU, then scale to hundreds on an NVIDIA GPU. \n\n\n \n &nbsp;\n\n\n Create Editable 3D Assets With Houdini and AI Agents \n Creating animated 3D content requires connecting modeling, simulation, materials and rendering. Nick Scarcella, a senior technical artist on NVIDIA’s BondLab team, directed AI agents — primarily using Claude — to work with CUDA libraries and Isaac Sim to create animations. The BondLab team uses SideFX Houdini and the NVIDIA ovrtx library to develop materials, lighting and the final rendered appearance. \n\n\n In one experiment, Scarcella guided Astra to recreate an OP-1 portable synthesizer using product images, manuals and technical direction. He exported the model into the OpenUSD framework, tested it in Houdini and Blender, then used Astra and Opus to refine details before adjusting materials and textures for ovrtx rendering. \n\n\n Scarcella also used a publicly shared robot-hand checkpoint in Isaac Sim, directing the motion and developing materials and lighting in Houdini with Claude’s assistance. Working with team member Steven Dvornik, the team created an “Echos” visualization: translucent versions of the hand overlap and merge into a single hand animation, offering a visual interpretation of robot training. \n\n\n https://blogs.nvidia.com/wp-content/uploads/2026/10/Robot_Hand_Video_Omniverse.mp4 \n Figure: An artistic visualization of simulated robot-hand motion, developed with AI assistance and Houdini’s materials and lighting tools. \n\n\n These workflows bring agent-assisted creation into existing artist tools, giving teams editable content they can inspect, refine and render across applications. \n\n\n Explore Scarcella’s Houdini MCP tools and agent skill . \n\n\n \n &nbsp;\n\n\n Test Robotic Disassembly With Computer-Aided Design and Simulation \n Before a robot can disassemble a product, developers need to know whether its tools can reach and remove the parts. Jens Jebens, a senior product manager for OpenUSD at NVIDIA, directed Astra to model a car suspension in PTC Onshape and configure it in NVIDIA Isaac Sim . \n\n\n Jebens used simulation feedback to revise the tooling, including a wrench designed to reach the suspension’s bolts, and reported successful removal of a suspension component in simulation. \n\n\n https://blogs.nvidia.com/wp-content/uploads/2026/11/Robotic_Dissasembly_Omniverse.mp4 \n &nbsp;\n\n\n PTC also connects computer-aided design (CAD) with simulation through Onshape’s SimReady Publisher, built with NVIDIA Omniverse libraries. Robotics startup Sensori uses it to transfer its Yuri robot into Isaac Sim, carrying geometry, joints and configuration data so the team can evaluate design changes without repeatedly rebuilding the simulation model. \n\n\n Read Sensori’s story . \n\n\n Explore the Onshape importer guide. \n\n\n \n &nbsp;\n\n\n Create an Editable Building Model From Site Scans \n https://blogs.nvidia.com/wp-content/uploads/2026/10/relay-video-v14-1080p.mp4 \n &nbsp;\n\n\n Planning warehouse automation requires a model of the building itself, but shelving and machinery can obscure its structure in site scans. Omniverse brings together real-to-sim tools and agent skills to help developers turn real-world captures into editable starting environments for physical AI simulation. \n\n\n David Wehr, from NVIDIA’s simulation technology team, built on that work using Astra to develop a workflow for digitally reconstructing a building without its contents. The goal is an editable, simulation-ready building model where developers can add or reposition shelving and machinery to evaluate warehouse layouts and automation plans before making physical changes. \n\n\n Wehr guided Astra to interpret panoramic photos, create building geometry and align it with point-cloud measurements. OpenUSD stores the models, while Omniverse’s ovrtx library renders results for inspection. \n\n\n Explore NVIDIA Omniverse agent skills to help agents build with Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Test Gas-Turbine Operating Scenarios With a Digital Twin \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Turbine-Lab-RTX-and-What-If-under-10MB-1.mp4 \n &nbsp;\n\n\n Before changing how industrial equipment operates, engineers need a way to explore the consequences. Pradeep Kaushik, a member of the NVIDIA Omniverse developer relations team, directed Astra to build a what-if analysis application around a simulated gas turbine and generator. \n\n\n The application lets users adjust conditions such as load, ambient temperature and fuel composition, then compare power, efficiency, fuel consumption and equipment response. Six test procedures explore scenarios including load changes, a stuck fuel valve and an exhaust-sensor error. \n\n\n The prototype gives engineers an interactive way to investigate how operating changes and faults could affect equipment behavior, supporting decisions about which scenarios warrant further testing. \n\n\n Astra used tools like Cantera for thermochemistry and SciPy for equipment dynamics. The application maps solver results to rotor animation and color-coded temperature, pressure and flow-velocity indicators in a 3D turbine. NVIDIA Omniverse libraries update the scene ( ovstage ), render it with RTX (ovrtx) and stream the view to the browser (ovstream). Engineers can rotate and zoom the cutaway, switch between indicators, and pause or scrub through a simulated response alongside charts and virtual instruments. \n\n\n \n &nbsp;\n\n\n Build Simulation Scenes With Open Source SimReady Assets \n https://blogs.nvidia.com/wp-content/uploads/2026/10/kitchen_final_blog_with_music.mp4 \n &nbsp;\n\n\n With SimReady Central Library, announced at GTC Berlin , developers can access more than 2,000 simulation-ready USD assets from equipment manufacturers and asset providers for robotics simulations and AI factory digital twins workflows. \n\n\n Paul Kind, a member of NVIDIA’s Omniverse documentation team, pointed an AI agent to the library and guided scene assembly through conversation. His kitchen scene included 180 placements drawn from 63 unique library assets, alongside 18 custom geometry pieces. Kind reviewed renders produced with Isaac Sim and guided further adjustments. \n\n\n For robotics and factory workflows, developers can select SimReady assets with the simulation properties embedded to fit their required task then test in an assembled environment. \n\n\n Find assets in SimReady Central Library , and learn how to contribute . \n\n\n \n &nbsp;\n\n\n Stress-Test a Warehouse Simulation at Scale \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Infra-scale-demo-20260914_144614-Meeting-Recording.mp4 \n &nbsp;\n\n\n A warehouse simulation needs to keep running smoothly as more robot arms, conveyors and boxes fill the scene. \n\n\n When it slows down, developers need to identify what’s holding it back. Bhavik Sanganee, principal engineer at NVIDIA, used Astra with NVIDIA Omniverse libraries to build a warehouse simulation, increase its complexity and investigate slowdowns. \n\n\n Performance first fell below the target when the scene doubled in size. Running physics calculations, image rendering and video preparation concurrently restored performance and enabled further scaling. \n\n\n With 80 conveyors, 40 arms and 800 boxes, the simulation sustained 30 frames per second at full HD resolution during a two-minute test. The arms completed 640 successful box placements. \n\n\n Doubling the scene again reduced performance. Testing traced the slowdown to the physics and robot-control pipeline, giving Sanganee a specific area to improve. \n\n\n Start building with NVIDIA Omniverse libraries . \n\n\n \n &nbsp;\n\n\n Test Robot Control for Flexible Cable Routing \n https://blogs.nvidia.com/wp-content/uploads/2026/10/scurve_rl_vs_astra_side_by_side.mp4 \n &nbsp;\n\n\n In electronics assembly, a robot may need to position a flexible cable around components before plugging it into a port. The cable bends as the robot moves it, and the connector must line up precisely to fit. \n\n\n Oyindamola Omotuyi, robotics technical marketing manager at NVIDIA, directed Astra to build a robot simulation using NVIDIA Isaac Lab , Newton physics and Omniverse rendering with a Robotiq gripper handling the cable. \n\n\n Astra also developed a reinforcement learning system that combined learned cable-routing movements with position-and-orientation feedback and corrective adjustments for USB-C insertion. The simulation gave Omotuyi a way to test cable handling and connector alignment before moving to physical-robot experiments. \n\n\n The controller used information supplied directly by the simulation. Next steps include testing a friction-held grasp and using information a physical robot could obtain from cameras and sensors. \n\n\n Get started with robot learning in NVIDIA Isaac Lab . \n\n\n \n &nbsp;\n\n\n Turn Robot Computer-Aided Design Into a SimReady Asset \n Before testing whether a robot can pick up and move a box, developers need a simulation model with joints that move correctly and with grippers that can hold the object. A computer-aided design (CAD) model provides the robot’s shape, but it still needs physics properties to perform the task. \n\n\n Using an ABB Robotics YuMi robot, developers directed Astra with NVIDIA Omniverse content libraries to convert CAD files into OpenUSD, match the robot’s appearance to reference images, and configure joints and collision geometry. They checked the asset against SimReady Foundation requirements before testing it in NVIDIA Isaac Sim. \n\n\n Both arms and grippers completed four cube pick-and-place cycles, using simulated finger contact and friction. These tests demonstrated behavior under the simulated conditions — estimated physical properties were not calibrated against the real robot.\n\n \n\n\n Follow the five-step SimReady tutorial .  \n\n\n \n &nbsp;\n\n\n Build a Humanoid Simulator for a Warehouse Environment \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Humanoid-Warehouse.mp4 \n Explore a gamified, physics-based control of a humanoid robot in first- and third-person view. \n\n\n Before automating warehouse tasks, developers need an interactive simulation environment to explore task behavior and evaluate how the work gets done. Frank DeLise, Omniverse product manager at NVIDIA, used Astra to turn a SimReady warehouse and humanoid robot into an interactive simulator with first- and third-person views. \n\n\n DeLise directed Astra to connect NVIDIA Omniverse libraries for physics ( ovphysx ), scene updates ( ovstage ), rendering ( ovrtx ) and the user interface ( ovui ). He also used Astra with SimReady ( simready-foundation ) to create the physical scene in simulation. Astra then generated animation and application code to bring those capabilities together. \n\n\n Learn how to prepare and validate SimReady robot assets with frontier AI models and NVIDIA Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Connect an Autonomous-Driving Testing Workflow \n https://blogs.nvidia.com/wp-content/uploads/2026/10/zero-to-alpamayo-under-10MB.mp4 \n &nbsp;\n\n\n Changing a scene, sensor or driving model can significantly affect autonomous-vehicle simulations. Doyub Kim, a manager on the simulation technology team at NVIDIA, asked Astra to build Zero to Alpamayo — a reusable simulation environment based on San Francisco’s Market Street. \n\n\n Kim directed Astra to map out the workflow, then connect asset creation, traffic, Omniverse RTX sensor simulation and Alpamayo driving in stages, checking each integration. The resulting prototype was a testing ground for comparing models and tracing how scene or sensor changes affect downstream driving behavior. A separate Cosmos3-Nano experiment varied weather and lighting in recorded simulation videos, allowing Kim to compare the driving model’s responses to the same scenario under different conditions. \n\n\n \n &nbsp;\n\n\n Use Sensor Differences to Create and Improve Digital Twins \n https://blogs.nvidia.com/wp-content/uploads/2026/10/0_00-0_004-hubble_rivermark_Real_Sim_no_loop.mp4 \n Comparing recorded and simulated camera and lidar outputs gives developers key performance indicator-based feedback for refining a scene. \n\n\n To test robots and autonomous vehicles, developers need to know how closely simulated sensors match real ones. Ashley Reid, who works on RTX sensor validation at NVIDIA, directed Astra and Claude Fable 5 agents to compare ovrtx camera and raw LiDAR outputs with recorded data. The agents created two digital twins from scratch and improved two existing ones. \n\n \n\n Over about three days, Reid guided an iterative workflow in which agents measured differences, created or modified OpenUSD scenes, and checked the results. Changes addressed missing objects, geometry and materials, with acceptance depending on camera and LiDAR metrics. This gives developers a way to use measured discrepancies to guide scene creation and improvement. \n\n\n Start by rendering an OpenUSD scene with the ovrtx minimal Python example , then define a sensor measure to compare with recorded data. \n\n\n \n &nbsp;\n\n\n Robo Olympics: Test Robot Skills With Simulation \n Teaching robots new movements means checking whether those actions work under physical constraints. Tae Kim, who leads NVIDIA Omniverse engineering and product, used sports videos and natural-language instructions to guide Astra in building Robo Olympics, an experimental project that tests simulated Unitree G1 humanoids performing sports movements. \n\n\n Under Kim’s direction, Astra built controllers and refined them through physics trials. Newton Physics Engine simulated behavior, the open source NVIDIA Warp framework accelerated calculations and ovrtx rendered scenes and virtual-camera images. In one experiment, the robot cleared a single hurdle in 64 of 100 simulation trials. The trials gave Kim feedback for improving the robot’s timing and control. \n\n\n Watch Kim explore building simulations with Astra and NVIDIA Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Bring the International Space Station Into the Browser \n Turning 3D models into an application requires connecting assets, live data and an interface. Nic Johns, an engineering director at NVIDIA, prompted Astra to assemble NASA assets into an OpenUSD International Space Station model with telemetry. Johns built the application with a single prompt, then used a follow-up prompt to shift the scene to Earth’s daytime side so the planet was visible. \n\n\n The workflow used Blender for asset preparation and Omniverse libraries for rendering ( ovrtx ), scene runtime (ovstage) and streaming (ovstream). The application brings 3D models and operational data into the browser, with Johns guiding its development through prompts and corrections. \n\n\n Try the Omniverse Real-Time Viewer skill . \n\n\n \n &nbsp;\n\n\n Turn Captured Rooms Into Testing Environments \n A digitally reconstructed room needs editable objects and accurate physical behavior before developers can test interactions. Chirag Majithia, from the Isaac engineering applications team at NVIDIA, directed Astra to turn stereo camera captures into an editable OpenUSD studio. \n\n\n The workflow combined PyCuSFM, FoundationStereo and nvblox for reconstruction, with user review guiding object selection and placement. Astra assembled generated and Blender-authored assets and used USD Content Agents to configure how objects move and interact in simulation. Isaac Sim tests guided collision and contact revisions for doors and drawers. The studio connects captured geometry to interaction testing, making gaps and object behavior easier to inspect.  \n\n\n Explore USD Content Agents. \n\n\n Have a simulation idea? Explore NVIDIA Omniverse libraries to start building with an AI agent.",
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+      "publishedAt": "2026-12-17T17:00:35.000Z",
+      "source": "NVIDIA",
+      "category": "AI Agents",
+      "trusted": true,
+      "image": "https://blogs.nvidia.com/wp-content/uploads/2026/10/Humanoid-Warehouse.mp4",
+      "audience": "ai_engineer",
+      "id": "a5beef147a781",
+      "relevanceScore": 41,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "nvidia. nvidia. nvidia. nvidia.",
+        "engineerSummary": [
+          "nvidia. nvidia. nvidia. nvidia.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "nvidia. nvidia. nvidia. nvidia.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
+    },
     {
       "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
       "summary": "arXiv:2612.22966v1 Announce Type: new \nAbstract: To address issues in applying large language model (LLM) agents to long-cycle mechanical design, such as knowledge retrieved via retrieval-augmented generation (RAG) not being enforced as computational prerequisites, unreliable representation of engineering states through dialogue history, outdated results propagating due to lack of dependency-aware failure mechanisms for parameter changes, and process standards relying on fragile prompting rather than code-level enforcement, this paper proposes an evidence-constrained multi-agent framework based on LLMs to support auditable mechanical design. The framework introduces a constructive auditability paradigm comprising three interrelated mechanisms: evidence admission rules, which require every parameter to carry source, justification, rationale, and lifecycle status before downstream propagation; a dependency-aware recursive failure mechanism that recursively flags affected computations and geometric data as expired upon input changes; and a hard-coded gating mechanism at the code level that rejects invalid or incomplete operations at the tool layer. A master design agent coordinates CAD modeling and CAE analysis agents, driving Autodesk Inventor and ANSYS Workbench through an MCP bridge. Frozen parameters are compiled into modeling contracts, structurally preventing geometry generation from invalid data. The effectiveness of this approach is validated through four institutional experiments and two engineering case studies. The recursive failure mechanism reduces downstream leakage of stale values by 86.9% without any false positives. The code-level gating mechanism lowers the success rate of incorrect tool execution sequences from 9.2% to 2.6%. Both cases achieve closed-loop integration between Inventor and ANSYS with full parameter traceability.",
@@ -34,30 +63,30 @@
       "insightsAttempted": true
     },
     {
-      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. \n\n\n Developers direct AI agents through natural-language instructions, review results and guide changes. Omniverse libraries provide GPU-accelerated physics, rendering and sensor simulation capabilities. \n\n\n Explore the projects below to see frontier AI models such as GPT-6 Astra at work, and check back for new examples from NVIDIA teams and developers across the ecosystem. \n\n\n \n &nbsp;\n\n\n Build a Virtual Coffee Contraption for a Microduck \n https://blogs.nvidia.com/wp-content/uploads/2026/12/Quack-Cafe-Omniverse.mp4 \n &nbsp;\n\n\n Testing how everyday objects roll, fall and collide gives developers a way to explore physical interactions in simulation. Software developer Sparsha Srinath built Quack Café, a virtual kitchen where a Microduck sets off a chain reaction of household objects — each one rolling, falling or bumping into the next — to drop a sugar cube into a cup of coffee. \n\n \n\n Srinath used GPT-6 Astra through Codex, connected to a cloud GPU through NVIDIA Brev , to refine the contraption’s design, write simulation code and test interactions. \n\n\n When the frontier AI model began creating custom parts, she redirected it to use existing SimReady assets and household-object collections on Hugging Face , adapting the contraption to the available objects. She also corrected the placement of objects that passed through one another in simulation and then reran collision checks to test the revised layout. \n\n\n NVIDIA Omniverse libraries connected the experience: ovnewton supported the physics behind the recorded run, ovstage managed the scene and recorded motion, ovrtx rendered it and ovstream streamed the scene for users to explore the café. \n\n\n The project took Srinath about five days from idea to execution. She spent roughly $40 over 22 hours on an NVIDIA L40S GPU through NVIDIA Brev, not counting her Codex subscription. \n\n\n Follow the launch instructions in Srinath’s community project repository to explore the café, replay individual interactions and browse its asset catalog. \n\n\n \n &nbsp;\n\n\n Design and Test a Robotic Amusement Ride \n \n\n\n Industrial robot arms are built to move heavy loads, but carrying people introduces different demands for motion, comfort and safety. In a virtual amusement-ride experiment, Michael LaFleche, a member of PTC’s Onshape team, explored how AI could help design and test a robot arm carrying two riders.  \n\n\n LaFleche asked Claude Code, using Opus 5.5, to design a virtual two-seat ride in Onshape and test its motion in simulation. He directed the agent to create linked computer-aided design (CAD) features for the robot arm, seats and mounting connection, with checks for rider loads and robot limits. His instructions also called for simulation testing and a rendered video of the ride in motion.  \n\n\n Through the Onshape Labs MCP server and API, the agent generated CAD features, checked model errors and measurements, and revised the code. The workflow used Onshape’s SimReady Publisher to export the CAD assembly to OpenUSD. Claude-generated scripts then adjusted physical properties and joint settings for simulation in NVIDIA Isaac Sim . \n\n\n MuJoCo provided fast checks of motor loads and simulated rider forces. LaFleche ran the same motion program in Isaac Sim and found that the two simulators agreed on rider acceleration. Isaac Sim also rendered the ride from the operator and rider viewpoints.  \n\n\n The checks prompted two revisions. Emergency-stop loads on the gondola mount led LaFleche to lighten the seat structure. When the first ride sequence approached the project’s acceleration design limit, he smoothed the arm’s movements, reducing peak simulated rider acceleration from about 2x the Earth’s gravity to 1x. \n\n\n LaFleche said the simulation experiment took about three days of development and, excluding software subscriptions, cost approximately $20 in rented GPU compute through NVIDIA Brev. \n\n\n Explore the project’s scripts and setup notes to examine and adapt the CAD-to-simulation workflow. \n\n\n \n &nbsp;\n\n\n Physical AI Paves the Path to Autonomous Industrial Operations \n https://blogs.nvidia.com/wp-content/uploads/2026/11/Nyhamna_footage_take5_30s.mp4 \n &nbsp;\n\n\n AI agents powered by frontier models pave the way to autonomous operations. They use industrial tools and engineering data to help engineers build digital twins that test plans and processes and evaluate operational decisions. \n\n\n Falkor, a KONGSBERG company, shows how this works in practice. The company’s Falkor Surface platform lets customers turn their computer-aided design and engineering data into facility-scale digital twins using the GPT-6 Astra model. The platform uses NVIDIA Omniverse libraries and NVIDIA RTX PRO 6000 Server Edition GPUs on Microsoft Azure to enable advanced physics simulation. \n\n\n AI agents built on Falkor’s agentic engine understand dense technical documentation, spatial relationships and real-world physics. Engineers can create and test plans in simulation before traveling on site, reducing costly delays and mistakes. They can also inspect equipment and check clearances in a shared view. \n\n\n Read Falkor’s article and watch the livestream f or a closer look at how the company builds these tools and checks the agents’ work. \n\n\n \n &nbsp;\n\n\n Build a Robot Pick-and-Place Simulation With SimReady Assets \n \n\n\n Getting a robot model into a scene is only the start. Developers also need to assemble its components, add controls and check whether it can complete a task. \n\n\n NVIDIA developers Dillon Bailey and Rishabh Chadha used 3D assets from the SimReady Central library to build a pick-and-place simulation of a robot moving a can using the NVIDIA Isaac Sim framework. They directed an agent equipped with GPT-6 Sol and Isaac Sim skills to assemble the scene and generate pick-and-place controls. \n\n\n Testing the assembled scene shows how the assets work together, from joint movement and contact behavior to the gripper’s ability to hold, move and release the can. With that baseline in place, developers can adjust object positions and motion paths and repeat the tests to evaluate how each change affects the task. \n\n\n Follow the walkthrough to assemble and test a pick-and-place simulation in Isaac Sim, with sample agent prompts and checks for robot movement and grasp behavior. \n\n\n \n &nbsp;\n\n\n Build a Voice-Controlled VR Simulation With SimReady Assets \n \n\n\n &nbsp;\n\n\n Bringing 3D assets into virtual reality (VR) requires more than rendering a scene. Objects need to respond to controllers and behave as expected when grabbed, moved or released. \n\n\n NVIDIA Omniverse community developer Michael Wagner took on this challenge. He directed GPT-6 Astra to use Blender software to model a study environment from two reference images, balancing visual quality with efficient performance in VR.  \n\n\n He then used Claude Code to build an application that lets users find SimReady Central assets by voice and interact with them in an immersive VR scene. The Claude Code agent worked for about eight hours, and Wagner built the application over a weekend using an NVIDIA RTX 6000 Ada workstation and a Meta Quest 3 VR headset.  \n\n\n The application ran on NVIDIA Omniverse libraries : ovstage shared the OpenUSD scene, ovrtx rendered it, ovxr enabled VR and ovphysx ran physics. Wagner later built a second version with ovnewton , which integrates with ovstage, to compare the physics libraries. \n\n\n The biggest challenge for Wagner was checking what happened inside the headset. Automated tests missed problems he could feel, including objects shaking when grabbed. Wagner reported the symptoms, guided the agent through changes and verified the interaction himself. Updating the grab control once per frame resolved the shaking. His takeaway: Give agents renders and logs to inspect, then check the experience directly.  \n\n\n Explore his open source demo f or build instructions, a starting prompt and reusable agent skills. \n\n\n \n &nbsp;\n\n\n Send Microducks on Rounds in a Simulated Hospital \n https://blogs.nvidia.com/wp-content/uploads/2026/11/microducks-icu-pathtraced-16x9-1920x1080-1.mp4 \n &nbsp;\n\n\n Before adapting a robot to a new environment, developers need to test whether its walking policy — the AI that controls how it moves — can keep it stable in that setting. \n\n\n AI developer Maziyar Panahi directed Claude Code, using Claude Opus 5.5, to assemble an intensive care unit from 13 NVIDIA SimReady hospital assets and test Microduck robots inside it. The assets came with Newton physics settings, so Panahi didn’t have to model the furniture or create collision geometry from scratch. The Newton physics engine also helped replicate the ward so hundreds of copies could run together on one NVIDIA RTX PRO 6000 GPU. \n\n\n When the cloud containers lacked graphics support, Panahi and the Claude Code agent separated simulation from rendering, recording robot poses in the cloud and rendering them locally. They also treated the furniture as static collision objects, which enabled larger runs within the solver’s limits.  \n\n\n The robots walked using AI they had already been trained on and followed preset points along a route. Panahi checked how many robots remained upright: In a 256-ward run, 766 of 768 Microducks were still standing after 14 simulated seconds. He said the agent’s work took about two hours. \n\n\n Explore the open source demo for a starter prompt, checks and instructions to begin with one ward on a CPU, then scale to hundreds on an NVIDIA GPU. \n\n\n \n &nbsp;\n\n\n Create Editable 3D Assets With Houdini and AI Agents \n Creating animated 3D content requires connecting modeling, simulation, materials and rendering. Nick Scarcella, a senior technical artist on NVIDIA’s BondLab team, directed AI agents — primarily using Claude — to work with CUDA libraries and Isaac Sim to create animations. The BondLab team uses SideFX Houdini and the NVIDIA ovrtx library to develop materials, lighting and the final rendered appearance. \n\n\n In one experiment, Scarcella guided Astra to recreate an OP-1 portable synthesizer using product images, manuals and technical direction. He exported the model into the OpenUSD framework, tested it in Houdini and Blender, then used Astra and Opus to refine details before adjusting materials and textures for ovrtx rendering. \n\n\n Scarcella also used a publicly shared robot-hand checkpoint in Isaac Sim, directing the motion and developing materials and lighting in Houdini with Claude’s assistance. Working with team member Steven Dvornik, the team created an “Echos” visualization: translucent versions of the hand overlap and merge into a single hand animation, offering a visual interpretation of robot training. \n\n\n https://blogs.nvidia.com/wp-content/uploads/2026/10/Robot_Hand_Video_Omniverse.mp4 \n Figure: An artistic visualization of simulated robot-hand motion, developed with AI assistance and Houdini’s materials and lighting tools. \n\n\n These workflows bring agent-assisted creation into existing artist tools, giving teams editable content they can inspect, refine and render across applications. \n\n\n Explore Scarcella’s Houdini MCP tools and agent skill . \n\n\n \n &nbsp;\n\n\n Test Robotic Disassembly With Computer-Aided Design and Simulation \n Before a robot can disassemble a product, developers need to know whether its tools can reach and remove the parts. Jens Jebens, a senior product manager for OpenUSD at NVIDIA, directed Astra to model a car suspension in PTC Onshape and configure it in NVIDIA Isaac Sim . \n\n\n Jebens used simulation feedback to revise the tooling, including a wrench designed to reach the suspension’s bolts, and reported successful removal of a suspension component in simulation. \n\n\n https://blogs.nvidia.com/wp-content/uploads/2026/11/Robotic_Dissasembly_Omniverse.mp4 \n &nbsp;\n\n\n PTC also connects computer-aided design (CAD) with simulation through Onshape’s SimReady Publisher, built with NVIDIA Omniverse libraries. Robotics startup Sensori uses it to transfer its Yuri robot into Isaac Sim, carrying geometry, joints and configuration data so the team can evaluate design changes without repeatedly rebuilding the simulation model. \n\n\n Read Sensori’s story . \n\n\n Explore the Onshape importer guide. \n\n\n \n &nbsp;\n\n\n Create an Editable Building Model From Site Scans \n https://blogs.nvidia.com/wp-content/uploads/2026/10/relay-video-v14-1080p.mp4 \n &nbsp;\n\n\n Planning warehouse automation requires a model of the building itself, but shelving and machinery can obscure its structure in site scans. Omniverse brings together real-to-sim tools and agent skills to help developers turn real-world captures into editable starting environments for physical AI simulation. \n\n\n David Wehr, from NVIDIA’s simulation technology team, built on that work using Astra to develop a workflow for digitally reconstructing a building without its contents. The goal is an editable, simulation-ready building model where developers can add or reposition shelving and machinery to evaluate warehouse layouts and automation plans before making physical changes. \n\n\n Wehr guided Astra to interpret panoramic photos, create building geometry and align it with point-cloud measurements. OpenUSD stores the models, while Omniverse’s ovrtx library renders results for inspection. \n\n\n Explore NVIDIA Omniverse agent skills to help agents build with Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Test Gas-Turbine Operating Scenarios With a Digital Twin \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Turbine-Lab-RTX-and-What-If-under-10MB-1.mp4 \n &nbsp;\n\n\n Before changing how industrial equipment operates, engineers need a way to explore the consequences. Pradeep Kaushik, a member of the NVIDIA Omniverse developer relations team, directed Astra to build a what-if analysis application around a simulated gas turbine and generator. \n\n\n The application lets users adjust conditions such as load, ambient temperature and fuel composition, then compare power, efficiency, fuel consumption and equipment response. Six test procedures explore scenarios including load changes, a stuck fuel valve and an exhaust-sensor error. \n\n\n The prototype gives engineers an interactive way to investigate how operating changes and faults could affect equipment behavior, supporting decisions about which scenarios warrant further testing. \n\n\n Astra used tools like Cantera for thermochemistry and SciPy for equipment dynamics. The application maps solver results to rotor animation and color-coded temperature, pressure and flow-velocity indicators in a 3D turbine. NVIDIA Omniverse libraries update the scene ( ovstage ), render it with RTX (ovrtx) and stream the view to the browser (ovstream). Engineers can rotate and zoom the cutaway, switch between indicators, and pause or scrub through a simulated response alongside charts and virtual instruments. \n\n\n \n &nbsp;\n\n\n Build Simulation Scenes With Open Source SimReady Assets \n https://blogs.nvidia.com/wp-content/uploads/2026/10/kitchen_final_blog_with_music.mp4 \n &nbsp;\n\n\n With SimReady Central Library, announced at GTC Berlin , developers can access more than 2,000 simulation-ready USD assets from equipment manufacturers and asset providers for robotics simulations and AI factory digital twins workflows. \n\n\n Paul Kind, a member of NVIDIA’s Omniverse documentation team, pointed an AI agent to the library and guided scene assembly through conversation. His kitchen scene included 180 placements drawn from 63 unique library assets, alongside 18 custom geometry pieces. Kind reviewed renders produced with Isaac Sim and guided further adjustments. \n\n\n For robotics and factory workflows, developers can select SimReady assets with the simulation properties embedded to fit their required task then test in an assembled environment. \n\n\n Find assets in SimReady Central Library , and learn how to contribute . \n\n\n \n &nbsp;\n\n\n Stress-Test a Warehouse Simulation at Scale \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Infra-scale-demo-20260914_144614-Meeting-Recording.mp4 \n &nbsp;\n\n\n A warehouse simulation needs to keep running smoothly as more robot arms, conveyors and boxes fill the scene. \n\n\n When it slows down, developers need to identify what’s holding it back. Bhavik Sanganee, principal engineer at NVIDIA, used Astra with NVIDIA Omniverse libraries to build a warehouse simulation, increase its complexity and investigate slowdowns. \n\n\n Performance first fell below the target when the scene doubled in size. Running physics calculations, image rendering and video preparation concurrently restored performance and enabled further scaling. \n\n\n With 80 conveyors, 40 arms and 800 boxes, the simulation sustained 30 frames per second at full HD resolution during a two-minute test. The arms completed 640 successful box placements. \n\n\n Doubling the scene again reduced performance. Testing traced the slowdown to the physics and robot-control pipeline, giving Sanganee a specific area to improve. \n\n\n Start building with NVIDIA Omniverse libraries . \n\n\n \n &nbsp;\n\n\n Test Robot Control for Flexible Cable Routing \n https://blogs.nvidia.com/wp-content/uploads/2026/10/scurve_rl_vs_astra_side_by_side.mp4 \n &nbsp;\n\n\n In electronics assembly, a robot may need to position a flexible cable around components before plugging it into a port. The cable bends as the robot moves it, and the connector must line up precisely to fit. \n\n\n Oyindamola Omotuyi, robotics technical marketing manager at NVIDIA, directed Astra to build a robot simulation using NVIDIA Isaac Lab , Newton physics and Omniverse rendering with a Robotiq gripper handling the cable. \n\n\n Astra also developed a reinforcement learning system that combined learned cable-routing movements with position-and-orientation feedback and corrective adjustments for USB-C insertion. The simulation gave Omotuyi a way to test cable handling and connector alignment before moving to physical-robot experiments. \n\n\n The controller used information supplied directly by the simulation. Next steps include testing a friction-held grasp and using information a physical robot could obtain from cameras and sensors. \n\n\n Get started with robot learning in NVIDIA Isaac Lab . \n\n\n \n &nbsp;\n\n\n Turn Robot Computer-Aided Design Into a SimReady Asset \n Before testing whether a robot can pick up and move a box, developers need a simulation model with joints that move correctly and with grippers that can hold the object. A computer-aided design (CAD) model provides the robot’s shape, but it still needs physics properties to perform the task. \n\n\n Using an ABB Robotics YuMi robot, developers directed Astra with NVIDIA Omniverse content libraries to convert CAD files into OpenUSD, match the robot’s appearance to reference images, and configure joints and collision geometry. They checked the asset against SimReady Foundation requirements before testing it in NVIDIA Isaac Sim. \n\n\n Both arms and grippers completed four cube pick-and-place cycles, using simulated finger contact and friction. These tests demonstrated behavior under the simulated conditions — estimated physical properties were not calibrated against the real robot.\n\n \n\n\n Follow the five-step SimReady tutorial .  \n\n\n \n &nbsp;\n\n\n Build a Humanoid Simulator for a Warehouse Environment \n https://blogs.nvidia.com/wp-content/uploads/2026/10/Humanoid-Warehouse.mp4 \n Explore a gamified, physics-based control of a humanoid robot in first- and third-person view. \n\n\n Before automating warehouse tasks, developers need an interactive simulation environment to explore task behavior and evaluate how the work gets done. Frank DeLise, Omniverse product manager at NVIDIA, used Astra to turn a SimReady warehouse and humanoid robot into an interactive simulator with first- and third-person views. \n\n\n DeLise directed Astra to connect NVIDIA Omniverse libraries for physics ( ovphysx ), scene updates ( ovstage ), rendering ( ovrtx ) and the user interface ( ovui ). He also used Astra with SimReady ( simready-foundation ) to create the physical scene in simulation. Astra then generated animation and application code to bring those capabilities together. \n\n\n Learn how to prepare and validate SimReady robot assets with frontier AI models and NVIDIA Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Connect an Autonomous-Driving Testing Workflow \n https://blogs.nvidia.com/wp-content/uploads/2026/10/zero-to-alpamayo-under-10MB.mp4 \n &nbsp;\n\n\n Changing a scene, sensor or driving model can significantly affect autonomous-vehicle simulations. Doyub Kim, a manager on the simulation technology team at NVIDIA, asked Astra to build Zero to Alpamayo — a reusable simulation environment based on San Francisco’s Market Street. \n\n\n Kim directed Astra to map out the workflow, then connect asset creation, traffic, Omniverse RTX sensor simulation and Alpamayo driving in stages, checking each integration. The resulting prototype was a testing ground for comparing models and tracing how scene or sensor changes affect downstream driving behavior. A separate Cosmos3-Nano experiment varied weather and lighting in recorded simulation videos, allowing Kim to compare the driving model’s responses to the same scenario under different conditions. \n\n\n \n &nbsp;\n\n\n Use Sensor Differences to Create and Improve Digital Twins \n https://blogs.nvidia.com/wp-content/uploads/2026/10/0_00-0_004-hubble_rivermark_Real_Sim_no_loop.mp4 \n Comparing recorded and simulated camera and lidar outputs gives developers key performance indicator-based feedback for refining a scene. \n\n\n To test robots and autonomous vehicles, developers need to know how closely simulated sensors match real ones. Ashley Reid, who works on RTX sensor validation at NVIDIA, directed Astra and Claude Fable 5 agents to compare ovrtx camera and raw LiDAR outputs with recorded data. The agents created two digital twins from scratch and improved two existing ones. \n\n \n\n Over about three days, Reid guided an iterative workflow in which agents measured differences, created or modified OpenUSD scenes, and checked the results. Changes addressed missing objects, geometry and materials, with acceptance depending on camera and LiDAR metrics. This gives developers a way to use measured discrepancies to guide scene creation and improvement. \n\n\n Start by rendering an OpenUSD scene with the ovrtx minimal Python example , then define a sensor measure to compare with recorded data. \n\n\n \n &nbsp;\n\n\n Robo Olympics: Test Robot Skills With Simulation \n Teaching robots new movements means checking whether those actions work under physical constraints. Tae Kim, who leads NVIDIA Omniverse engineering and product, used sports videos and natural-language instructions to guide Astra in building Robo Olympics, an experimental project that tests simulated Unitree G1 humanoids performing sports movements. \n\n\n Under Kim’s direction, Astra built controllers and refined them through physics trials. Newton Physics Engine simulated behavior, the open source NVIDIA Warp framework accelerated calculations and ovrtx rendered scenes and virtual-camera images. In one experiment, the robot cleared a single hurdle in 64 of 100 simulation trials. The trials gave Kim feedback for improving the robot’s timing and control. \n\n\n Watch Kim explore building simulations with Astra and NVIDIA Omniverse libraries. \n\n\n \n &nbsp;\n\n\n Bring the International Space Station Into the Browser \n Turning 3D models into an application requires connecting assets, live data and an interface. Nic Johns, an engineering director at NVIDIA, prompted Astra to assemble NASA assets into an OpenUSD International Space Station model with telemetry. Johns built the application with a single prompt, then used a follow-up prompt to shift the scene to Earth’s daytime side so the planet was visible. \n\n\n The workflow used Blender for asset preparation and Omniverse libraries for rendering ( ovrtx ), scene runtime (ovstage) and streaming (ovstream). The application brings 3D models and operational data into the browser, with Johns guiding its development through prompts and corrections. \n\n\n Try the Omniverse Real-Time Viewer skill . \n\n\n \n &nbsp;\n\n\n Turn Captured Rooms Into Testing Environments \n A digitally reconstructed room needs editable objects and accurate physical behavior before developers can test interactions. Chirag Majithia, from the Isaac engineering applications team at NVIDIA, directed Astra to turn stereo camera captures into an editable OpenUSD studio. \n\n\n The workflow combined PyCuSFM, FoundationStereo and nvblox for reconstruction, with user review guiding object selection and placement. Astra assembled generated and Blender-authored assets and used USD Content Agents to configure how objects move and interact in simulation. Isaac Sim tests guided collision and contact revisions for doors and drawers. The studio connects captured geometry to interaction testing, making gaps and object behavior easier to inspect.  \n\n\n Explore USD Content Agents. \n\n\n Have a simulation idea? Explore NVIDIA Omniverse libraries to start building with an AI agent.",
-      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-      "publishedAt": "2026-12-10T17:00:35.000Z",
-      "source": "NVIDIA",
-      "category": "AI Agents",
+      "title": "Grounding Beats Evolution: An Ablation Study of Literature-Grounded LLM Agents for Alpha Factor Research",
+      "summary": "arXiv:2612.25399v1 Announce Type: new \nAbstract: Alpha factors are the predictive market signals at the core of systematic investing. Their discovery is automated today by evolutionary search over candidate formulas, and the newest systems place large language models inside that loop for mutation and recombination. In this paper, we built an agentic alpha-research system built in this tradition and then measured which of its parts actually earn their place. Agents ground their hypotheses in a knowledge graph over 1,723 papers whose queries point them at documented but still unexploited economic mechanisms; every candidate becomes executable code, is scored by a deterministic multi-objective evaluator, and counts toward a multiple-testing correction, and the decisive evidence is a five-year walk-forward record in which each half-year block is scored before the system may adapt to it. An ablation of nine configurations against a genetic-programming baseline and a published collection of 101 formulaic alphas then inverts the field's emphasis. A state-of-the-art model prompted on its own produces a collection whose record is no better than what a search over as many candidates without any predictive content would have found by chance. The component that carries the performance is not the evolutionary loop but the grounding of ideas in the literature, which matches the quality of the full system at roughly an eighth of its cost. An adversarial review stage adds no value. The grounded collections rival the published benchmark in combined predictive power while being several times less internally redundant, and this combination survives replication across seeds and transfer to a second, never-seen market. The scarce resource in automated alpha research turns out to be well-directed ideas rather than search intensity. The framework is open source at https://github.com/lucawuerker/alpha-factor-agents.",
+      "url": "https://arxiv.org/abs/2612.25399",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
       "trusted": true,
-      "image": "https://blogs.nvidia.com/wp-content/uploads/2026/10/Humanoid-Warehouse.mp4",
+      "image": null,
       "audience": "ai_engineer",
-      "id": "a5beef147a781",
-      "relevanceScore": 37,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-11T14:00:26.117Z",
+      "id": "ae3bea9e2d192",
+      "relevanceScore": 38,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
       "insights": {
-        "whatHappened": "nvidia. nvidia. nvidia. nvidia.",
+        "whatHappened": "com/lucawuerker/alpha-factor-agents. In this paper, we built an agentic alpha-research system built in this tradition and then measured which of its parts actually earn their place. The scarce resource in automated alpha research turns out to be well-directed ideas rather than search intensity. Their discovery is automated today by evolutionary search over candidate formulas, and the newest systems place large language models inside that loop for mutation and recombination.",
         "engineerSummary": [
-          "nvidia. nvidia. nvidia. nvidia.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
+          "com/lucawuerker/alpha-factor-agents.",
+          "In this paper, we built an agentic alpha-research system built in this tradition and then measured which of its parts actually earn their place.",
+          "The scarce resource in automated alpha research turns out to be well-directed ideas rather than search intensity. Their discovery is automated today by evolutionary search over candidate formulas, and the newest systems place large language models inside that loop for mutation and recombination."
         ],
         "founderSummary": [
-          "nvidia. nvidia. nvidia. nvidia.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
+          "com/lucawuerker/alpha-factor-agents.",
+          "In this paper, we built an agentic alpha-research system built in this tradition and then measured which of its parts actually earn their place.",
+          "The scarce resource in automated alpha research turns out to be well-directed ideas rather than search intensity. Their discovery is automated today by evolutionary search over candidate formulas, and the newest systems place large language models inside that loop for mutation and recombination."
         ]
       },
       "insightsAttempted": true
@@ -87,6 +116,35 @@
           "Existing guards primarily judge isolated messages against fixed harm taxonomies, overlooking contextual violations and tenant-specific policies.",
           "We introduce A2X-MultiLabel, a multi-label benchmark for agent-to-agent conversations spanning privacy, behavioral integrity and coordination failures. arXiv:2612.",
           "We also introduce A2X-Semantic-Guard, a family of guard models that evaluate each message in session context, with branched architectures that support independently editable policies."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Calibrating Agentic LLMs for Clinical Prediction",
+      "summary": "arXiv:2612.25160v1 Announce Type: new \nAbstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. This gap limits their use in high-stakes medical settings, where well-calibrated risk estimates are essential for guiding treatment and prevention decision-making. In this work, we provide conditional theoretical analyses of how agentic LLM architectures, task knowledge, and tool use affect calibration performance in clinical prediction. Motivated by these analyses, we propose $C^2$Align, a Calibrated and Clinically Aligned framework, to optimize calibration while maintaining or even improving discrimination. $C^2$Align aligns two complementary agent branches: an ensemble of task-homogeneous LLM agents and a set of clinical task-inspired LLM agents. This alignment is achieved through a novel discrimination- and calibration-aware loss that encourages clinically meaningful agreement while controlling probabilistic miscalibration. We evaluate this framework on four clinical prediction benchmarks (spanning prognostic prediction and disease diagnosis tasks) using diverse LLMs, agent architectures, and calibration methods over both MIMIC-III and MIMIC-IV datasets, and on an external in-hospital mortality cohort from an independent hospital (TJH). Extensive experiments, supported by theoretical motivation under assumptions, demonstrate that $C^2$Align improves calibration while maintaining or enhancing discrimination. Our work provides a theoretical, methodological, and benchmark reference for developing well-calibrated agentic LLMs for trustworthy clinical prediction.",
+      "url": "https://arxiv.org/abs/2612.25160",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a31f5ad18d5b5",
+      "relevanceScore": 32,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "In this work, we provide conditional theoretical analyses of how agentic LLM architectures, task knowledge, and tool use affect calibration performance in clinical prediction. 25160v1 Announce Type: new \nAbstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. Our work provides a theoretical, methodological, and benchmark reference for developing well-calibrated agentic LLMs for trustworthy clinical prediction.",
+        "engineerSummary": [
+          "In this work, we provide conditional theoretical analyses of how agentic LLM architectures, task knowledge, and tool use affect calibration performance in clinical prediction.",
+          "25160v1 Announce Type: new",
+          "Abstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. Our work provides a theoretical, methodological, and benchmark reference for developing well-calibrated agentic LLMs for trustworthy clinical prediction."
+        ],
+        "founderSummary": [
+          "In this work, we provide conditional theoretical analyses of how agentic LLM architectures, task knowledge, and tool use affect calibration performance in clinical prediction.",
+          "25160v1 Announce Type: new",
+          "Abstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. Our work provides a theoretical, methodological, and benchmark reference for developing well-calibrated agentic LLMs for trustworthy clinical prediction."
         ]
       },
       "insightsAttempted": true
@@ -179,6 +237,64 @@
       "insightsAttempted": true
     },
     {
+      "title": "CLAREX: Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory",
+      "summary": "arXiv:2612.25402v1 Announce Type: new \nAbstract: Legal article retrieval remains challenging because users often describe legal problems using informal and context-dependent language, whereas legal statutes rely on formal and abstract terminology. Existing retrieval approaches mainly focus on textual similarity and struggle to bridge the gap between user expressions, statutory language, and practical legal knowledge. This study proposes Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory (CLAREX), a graph-augmented multi-agent framework for Persian legal article retrieval. CLAREX integrates a Legal Terminology Expansion Agent to align user expressions with legal concepts, a Query Representation and Reformulation Agent to generate diverse representations of legal information needs, a Graph-Based Experiential Memory built from historical legal consultations to capture practical patterns of legal article usage, and a Dual Graph-Based Re-ranking mechanism combining semantic relevance with structural evidence. The framework was evaluated on a Persian legal benchmark containing statutory resources, annotated real-world legal consultations, and legal reasoning tasks. CLAREX consistently outperforms representative semantic, reasoning-based, graph-based, and case-based retrieval approaches, achieving 66.6% Recall@5 and 48.6% MAP@5, improving upon the strongest baseline by 12.8 and 10.0 percentage points, respectively. Furthermore, CLAREX improves bar examination accuracy from 33.0% without retrieval and 36.8% with conventional retrieval-augmented generation to 40.0%. These results demonstrate that integrating multi-agent query transformation with graph-based experiential knowledge provides an effective approach for improving legal retrieval and reasoning in low-resource legal domains.",
+      "url": "https://arxiv.org/abs/2612.25402",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a144e71b5ee9d",
+      "relevanceScore": 28,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "This study proposes Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory (CLAREX), a graph-augmented multi-agent framework for Persian legal article retrieval. The framework was evaluated on a Persian legal benchmark containing statutory resources, annotated real-world legal consultations, and legal reasoning tasks. CLAREX consistently outperforms representative semantic, reasoning-based, graph-based, and case-based retrieval approaches, achieving 66. These results demonstrate that integrating multi-agent query transformation with graph-based experiential knowledge provides an effective approach for improving legal retrieval and reasoning in low-resource legal domains.",
+        "engineerSummary": [
+          "This study proposes Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory (CLAREX), a graph-augmented multi-agent framework for Persian legal article retrieval.",
+          "The framework was evaluated on a Persian legal benchmark containing statutory resources, annotated real-world legal consultations, and legal reasoning tasks.",
+          "CLAREX consistently outperforms representative semantic, reasoning-based, graph-based, and case-based retrieval approaches, achieving 66. These results demonstrate that integrating multi-agent query transformation with graph-based experiential knowledge provides an effective approach for improving legal retrieval and reasoning in low-resource legal domains."
+        ],
+        "founderSummary": [
+          "This study proposes Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory (CLAREX), a graph-augmented multi-agent framework for Persian legal article retrieval.",
+          "The framework was evaluated on a Persian legal benchmark containing statutory resources, annotated real-world legal consultations, and legal reasoning tasks.",
+          "CLAREX consistently outperforms representative semantic, reasoning-based, graph-based, and case-based retrieval approaches, achieving 66. These results demonstrate that integrating multi-agent query transformation with graph-based experiential knowledge provides an effective approach for improving legal retrieval and reasoning in low-resource legal domains."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Multi-Shift Consensus Distillation for Single-Model Inference",
+      "summary": "arXiv:2612.25458v1 Announce Type: new \nAbstract: Test-time adaptation (TTA) for DHAuDS typically adapts models independently to individual corruption categories, requiring multiple models for multi-category deployment. We propose Multi-Shift Consensus Distillation (MSCD), which exploits correspondence among differently corrupted versions of the same test samples. MSCD uses category-specific teachers, weighted teacher consensus, and knowledge distillation to produce a single student model for inference across all corruption categories. Across 24 settings involving three audio models and four DHAuDS benchmarks, MSCD improves over 'CoNMix-based TTA' in 22 settings, achieving a mean performance improvement of 4.03 percentage points.",
+      "url": "https://arxiv.org/abs/2612.25458",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "af6b4a73fe9ba",
+      "relevanceScore": 28,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "25458v1 Announce Type: new \nAbstract: Test-time adaptation (TTA) for DHAuDS typically adapts models independently to individual corruption categories, requiring multiple models for multi-category deployment. MSCD uses category-specific teachers, weighted teacher consensus, and knowledge distillation to produce a single student model for inference across all corruption categories. We propose Multi-Shift Consensus Distillation (MSCD), which exploits correspondence among differently corrupted versions of the same test samples. Across 24 settings involving three audio models and four DHAuDS benchmarks, MSCD improves over 'CoNMix-based TTA' in 22 settings, achieving a mean performance improvement of 4.",
+        "engineerSummary": [
+          "25458v1 Announce Type: new",
+          "Abstract: Test-time adaptation (TTA) for DHAuDS typically adapts models independently to individual corruption categories, requiring multiple models for multi-category deployment.",
+          "MSCD uses category-specific teachers, weighted teacher consensus, and knowledge distillation to produce a single student model for inference across all corruption categories. We propose Multi-Shift Consensus Distillation (MSCD), which exploits correspondence among differently corrupted versions of the same test samples. Across 24 settings involving three audio models and four DHAuDS benchmarks, MSCD improves over 'CoNMix-based TTA' in 22 settings, achieving a mean performance improvement of 4."
+        ],
+        "founderSummary": [
+          "25458v1 Announce Type: new",
+          "Abstract: Test-time adaptation (TTA) for DHAuDS typically adapts models independently to individual corruption categories, requiring multiple models for multi-category deployment.",
+          "MSCD uses category-specific teachers, weighted teacher consensus, and knowledge distillation to produce a single student model for inference across all corruption categories. We propose Multi-Shift Consensus Distillation (MSCD), which exploits correspondence among differently corrupted versions of the same test samples. Across 24 settings involving three audio models and four DHAuDS benchmarks, MSCD improves over 'CoNMix-based TTA' in 22 settings, achieving a mean performance improvement of 4."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
       "summary": "arXiv:2612.15631v1 Announce Type: new \nAbstract: Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
       "url": "https://arxiv.org/abs/2612.15631",
@@ -237,6 +353,35 @@
       "insightsAttempted": true
     },
     {
+      "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
+      "summary": "arXiv:2612.25217v1 Announce Type: new \nAbstract: Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features that improve stretchability often compromise electrical performance. Here we present AIDE, an autonomous multi-agent framework in which large language models and vision-language models drive an end-to-end reasoning-simulation-optimization loop, coupling finite-element analysis with active-learning optimization to guide each design decision. An AIDE-designed serpentine interconnect for chest-mounted e-tattoos reaches a measured stretchability of 121.6%, eightfold that of the initial user-provided design and within 1% of the simulation prediction. For stretchable interconnects with motif design, AIDE identifies more than three times as many mechanical-electrical Pareto-optimal geometries as random sampling within the same 50-simulation budget. In a human benchmark on a buckling-dominated filamentary serpentine network, AIDE completes inverse design 93-fold faster than novices and 35-fold faster than a domain expert, with the highest score in blinded expert evaluation. These results demonstrate autonomous, efficient and simulation-grounded inverse design of stretchable electronic structures and suggest a scalable route to structural design under coupled mechanical and electrical constraints.",
+      "url": "https://arxiv.org/abs/2612.25217",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "AI Agents",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3e189194fb45",
+      "relevanceScore": 27,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "These results demonstrate autonomous, efficient and simulation-grounded inverse design of stretchable electronic structures and suggest a scalable route to structural design under coupled mechanical and electrical constraints. For stretchable interconnects with motif design, AIDE identifies more than three times as many mechanical-electrical Pareto-optimal geometries as random sampling within the same 50-simulation budget. Here we present AIDE, an autonomous multi-agent framework in which large language models and vision-language models drive an end-to-end reasoning-simulation-optimization loop, coupling finite-element analysis with active-learning optimization to guide each design decision. In a human benchmark on a buckling-dominated filamentary serpentine network, AIDE completes inverse design 93-fold faster than novices and 35-fold faster than a domain expert, with the highest score in blinded expert evaluation.",
+        "engineerSummary": [
+          "These results demonstrate autonomous, efficient and simulation-grounded inverse design of stretchable electronic structures and suggest a scalable route to structural design under coupled mechanical and electrical constraints.",
+          "For stretchable interconnects with motif design, AIDE identifies more than three times as many mechanical-electrical Pareto-optimal geometries as random sampling within the same 50-simulation budget.",
+          "Here we present AIDE, an autonomous multi-agent framework in which large language models and vision-language models drive an end-to-end reasoning-simulation-optimization loop, coupling finite-element analysis with active-learning optimization to guide each design decision. In a human benchmark on a buckling-dominated filamentary serpentine network, AIDE completes inverse design 93-fold faster than novices and 35-fold faster than a domain expert, with the highest score in blinded expert evaluation."
+        ],
+        "founderSummary": [
+          "These results demonstrate autonomous, efficient and simulation-grounded inverse design of stretchable electronic structures and suggest a scalable route to structural design under coupled mechanical and electrical constraints.",
+          "For stretchable interconnects with motif design, AIDE identifies more than three times as many mechanical-electrical Pareto-optimal geometries as random sampling within the same 50-simulation budget.",
+          "Here we present AIDE, an autonomous multi-agent framework in which large language models and vision-language models drive an end-to-end reasoning-simulation-optimization loop, coupling finite-element analysis with active-learning optimization to guide each design decision. In a human benchmark on a buckling-dominated filamentary serpentine network, AIDE completes inverse design 93-fold faster than novices and 35-fold faster than a domain expert, with the highest score in blinded expert evaluation."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Fast Decisions Like Jev: Dissecting System One Modeling for Multimodal Medical Reasoning",
       "summary": "arXiv:2612.23041v1 Announce Type: new \nAbstract: Many medical decisions are naturally bounded: selecting among diagnostic alternatives, answering structured clinical questions, or choosing among predefined findings does not require generating arbitrary text. Yet modern vision-language models (VLMs) typically approach these problems through autoregressive (AR) generation, producing an answer token by token before mapping it back to a decision. The emerging System One paradigm like Typesafe's Jev offers a different approach: when the possible outcomes are known, models can make the decision directly. However, these design choices have not been systematically disentangled for multimodal medical decision making under shared backbones, tasks, and evaluation conditions. We present Medical SysOne, a controlled empirical study of this design space across seven medical QA and VQA benchmarks. Rather than treating generation and direct decision models as two endpoints, we progressively examine what is gained by removing autoregressive decoding, learning specifically for decision making, adapting the underlying model, and ultimately moving from autoregressive to non-autoregressive (NAR) decision models. We further investigate how model confidence can support selective answering and abstention at inference time. Our study reveals that moving from generation to direct medical decisions is not a single-step improvement: choices that benefit efficiency do not necessarily produce the best predictions, and choices that improve accuracy do not always yield more reliable confidence. The resulting trade-offs also change across text and vision tasks and between AR and NAR models. These findings challenge the assumption that there is a single best route to System One medical reasoning and instead expose a set of design choices governing when generation can be removed, when decision-specific learning helps, and when a model should answer at all.",
       "url": "https://arxiv.org/abs/2612.23041",
@@ -261,6 +406,64 @@
           "Rather than treating generation and direct decision models as two endpoints, we progressively examine what is gained by removing autoregressive decoding, learning specifically for decision making, adapting the underlying model, and ultimately moving from autoregressive to non-autoregressive (NAR) decision models.",
           "However, these design choices have not been systematically disentangled for multimodal medical decision making under shared backbones, tasks, and evaluation conditions.",
           "These findings challenge the assumption that there is a single best route to System One medical reasoning and instead expose a set of design choices governing when generation can be removed, when decision-specific learning helps, and when a model should answer at all. Yet modern vision-language models (VLMs) typically approach these problems through autoregressive (AR) generation, producing an answer token by token before mapping it back to a decision."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction",
+      "summary": "arXiv:2612.25198v1 Announce Type: new \nAbstract: Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress. PaperBench provides such criteria for machine learning paper reproduction through expert-written hierarchical rubrics, but creating them is expensive and difficult to scale. A rubric-generation agent could automate this process, yet its quality would ordinarily depend on a manually designed prompt and workflow. We ask whether such an agent can instead improve itself from experience. Starting from a minimal single-pass generator, an editor proposes revisions to its shared generation policy while keeping model weights fixed. A validation gate accepts only candidates that improve an objective combining Code Development projected score calibration, full rubric paper-derived requirement coverage, and Code Development matched-leaf agreement. The selected agent is frozen before evaluation on papers held out from optimization. On a fixed split of 20 PaperBench papers, optimization accepts four updates within 30 rounds. We additionally compare against a substantially more detailed author-designed policy, created with AI assistance but without access to development metrics, optimization outcomes, or held-out results. Across 330 held-out submissions, the final agent reduces MAE from $0.1276$ to $0.0943$, raises Spearman correlation from $0.8269$ to $0.8950$, and raises hierarchical coverage from $0.6868$ to $0.7627$. These results show that validation-gated self-improvement can improve a reusable rubric-generation policy that transfers to papers held out from optimization.",
+      "url": "https://arxiv.org/abs/2612.25198",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac5cfef85c2de",
+      "relevanceScore": 26,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "The selected agent is frozen before evaluation on papers held out from optimization. 0943$, raises Spearman correlation from $0. 8950$, and raises hierarchical coverage from $0. We ask whether such an agent can instead improve itself from experience.",
+        "engineerSummary": [
+          "The selected agent is frozen before evaluation on papers held out from optimization.",
+          "0943$, raises Spearman correlation from $0.",
+          "8950$, and raises hierarchical coverage from $0. We ask whether such an agent can instead improve itself from experience."
+        ],
+        "founderSummary": [
+          "The selected agent is frozen before evaluation on papers held out from optimization.",
+          "0943$, raises Spearman correlation from $0.",
+          "8950$, and raises hierarchical coverage from $0. We ask whether such an agent can instead improve itself from experience."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
+      "summary": "arXiv:2612.25436v1 Announce Type: new \nAbstract: Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step. However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively. To address this, we propose the Hindsight Process Reward Model (HPRM), which resolves this mismatch efficiently by letting the scoring token at each step read the entire trajectory as the labeler does within a single forward pass via a modified attention mask. Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization.",
+      "url": "https://arxiv.org/abs/2612.25436",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "AI Agents",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a760ad4c4271e",
+      "relevanceScore": 26,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization. However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively. 25436v1 Announce Type: new \nAbstract: Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step.",
+        "engineerSummary": [
+          "Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization.",
+          "However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively.",
+          "25436v1 Announce Type: new Abstract: Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step."
+        ],
+        "founderSummary": [
+          "Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization.",
+          "However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively.",
+          "25436v1 Announce Type: new Abstract: Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step."
         ]
       },
       "insightsAttempted": true
@@ -377,6 +580,93 @@
           "We train LoRA adapters to label statements about invented people True or False, then switch each adapter on only at chosen tokens.",
           "This transfer passes its pre-registered criteria only narrowly. arXiv:2612.",
           "15723v1 Announce Type: new Abstract: Reward models, guards and verifiers emit one verdict token and never reproduce the text they judge."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Template-Guided General-Purpose Agent for Closed-Loop TCAD Device Optimization",
+      "summary": "arXiv:2612.25247v1 Announce Type: new \nAbstract: Conventional technology computer-aided design (TCAD) automation faces challenges arising from complex scripting syntax and demanding debugging requirements. Although existing TCAD agents have established an initial paradigm for natural-language-driven device optimization using large language models, their heavy reliance on domain-specific fine-tuning and fixed prompting workflows makes preliminary data preparation laborious. With the rapid development of harness-style coding agents, it has become increasingly feasible to use brief initial instructions to drive task decomposition, code editing, command execution, and iterative refinement. We present a template-driven general-purpose coding-agent paradigm as an alternative to the conventional route based on specialized fine-tuned models. Executable device templates provide structural priors, while the coding agent autonomously performs code editing, simulation execution, error recovery, and iterative parameter optimization based on physical feedback. Given only an initial prompt, a template, and optimization objectives, the proposed agent workflow completes closed-loop optimization without human intervention, successfully optimizing nanosheet and SiGe fin field-effect transistor devices. These results point to a shift in TCAD automation from fine-tuning specialized models and constructing fixed prompting workflows toward building closed-loop agent workflows based on templates, tool calls, and physical feedback.",
+      "url": "https://arxiv.org/abs/2612.25247",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a247c41a7c0ab",
+      "relevanceScore": 24,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "These results point to a shift in TCAD automation from fine-tuning specialized models and constructing fixed prompting workflows toward building closed-loop agent workflows based on templates, tool calls, and physical feedback. Executable device templates provide structural priors, while the coding agent autonomously performs code editing, simulation execution, error recovery, and iterative parameter optimization based on physical feedback. Although existing TCAD agents have established an initial paradigm for natural-language-driven device optimization using large language models, their heavy reliance on domain-specific fine-tuning and fixed prompting workflows makes preliminary data preparation laborious. We present a template-driven general-purpose coding-agent paradigm as an alternative to the conventional route based on specialized fine-tuned models.",
+        "engineerSummary": [
+          "These results point to a shift in TCAD automation from fine-tuning specialized models and constructing fixed prompting workflows toward building closed-loop agent workflows based on templates, tool calls, and physical feedback.",
+          "Executable device templates provide structural priors, while the coding agent autonomously performs code editing, simulation execution, error recovery, and iterative parameter optimization based on physical feedback.",
+          "Although existing TCAD agents have established an initial paradigm for natural-language-driven device optimization using large language models, their heavy reliance on domain-specific fine-tuning and fixed prompting workflows makes preliminary data preparation laborious. We present a template-driven general-purpose coding-agent paradigm as an alternative to the conventional route based on specialized fine-tuned models."
+        ],
+        "founderSummary": [
+          "These results point to a shift in TCAD automation from fine-tuning specialized models and constructing fixed prompting workflows toward building closed-loop agent workflows based on templates, tool calls, and physical feedback.",
+          "Executable device templates provide structural priors, while the coding agent autonomously performs code editing, simulation execution, error recovery, and iterative parameter optimization based on physical feedback.",
+          "Although existing TCAD agents have established an initial paradigm for natural-language-driven device optimization using large language models, their heavy reliance on domain-specific fine-tuning and fixed prompting workflows makes preliminary data preparation laborious. We present a template-driven general-purpose coding-agent paradigm as an alternative to the conventional route based on specialized fine-tuned models."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "A Laboratory Model for Studying a Simplified Transformer",
+      "summary": "arXiv:2612.25429v1 Announce Type: new \nAbstract: A Transformer used in practice is a complex model with many interacting components. This makes it difficult to understand what each component does and how the model learns to solve a task. To study these questions, we propose a laboratory model: a simplified Transformer applied to a test problem that is simple enough to examine in detail. The simplified Transformer used here has neither softmax in the attention mechanism nor normalization layers. The problem is to find a prescribed motif in a cyclic binary text and mark all positions at which it occurs. In this setting, we construct an explicit solution and show how positional attention and a feed-forward network work together. We also study conditions on the positional coefficients, extend the construction to several motifs, and examine what can happen during learning.\n The extension of this construction to texts over a finite alphabet with more than two letters will be presented in a subsequent paper.",
+      "url": "https://arxiv.org/abs/2612.25429",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5dfb1ef45bc4",
+      "relevanceScore": 24,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "The simplified Transformer used here has neither softmax in the attention mechanism nor normalization layers. arXiv:2612. 25429v1 Announce Type: new \nAbstract: A Transformer used in practice is a complex model with many interacting components. We also study conditions on the positional coefficients, extend the construction to several motifs, and examine what can happen during learning.",
+        "engineerSummary": [
+          "The simplified Transformer used here has neither softmax in the attention mechanism nor normalization layers. arXiv:2612.",
+          "25429v1 Announce Type: new",
+          "Abstract: A Transformer used in practice is a complex model with many interacting components. We also study conditions on the positional coefficients, extend the construction to several motifs, and examine what can happen during learning."
+        ],
+        "founderSummary": [
+          "The simplified Transformer used here has neither softmax in the attention mechanism nor normalization layers. arXiv:2612.",
+          "25429v1 Announce Type: new",
+          "Abstract: A Transformer used in practice is a complex model with many interacting components. We also study conditions on the positional coefficients, extend the construction to several motifs, and examine what can happen during learning."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "ISACMoE: Modality-Specific Expert Adaptation with CSI-Anchored Selective Fusion for Multimodal Wireless Inference",
+      "summary": "arXiv:2612.25446v1 Announce Type: new \nAbstract: Reliable connectivity for connected vehicles and autonomous robots depends on understanding how surrounding geometry and motion affect wireless propagation. Radar and LiDAR provide complementary observations of these conditions, yet incorporating their information into wireless inference remains challenging: independently pretrained communication and sensing encoders produce representations with different physical meanings, spatial structures, and feature statistics. We propose ISACMoE, a multimodal architecture that integrates these heterogeneous pretrained models through a compact trainable interface while keeping their backbones frozen. The central contribution is to separate modality-specific adaptation from communication- directed fusion. Dedicated residual experts adapt each modality before interaction, while channel state information (CSI) serves as the reference for selectively retrieving and incorporating sensing evidence. This design preserves modality-specific processing and produces a common communication representation for channel estimation, direction-sector prediction, and angular inference. We evaluate ISACMoE on Multimodal-Wireless, which couples synchronized sensing observations with ray-traced wireless channels in simulated vehicular environments. Using CSI, temporal Radar observations, and LiDAR point clouds, the proposed interface improves in-distribution channel and direction-sector inference over shared adaptation, with the clearest benefits in LiDAR- containing configurations. Frozen-representation probes further demonstrate its utility for angular estimation. Our experimental results establish a practical foundation for reusing pretrained sensing and wireless models in communication-aware perception, opening a path toward environment-assisted beam management and channel inference for connected vehicles, autonomous robots, and industrial wireless networks.",
+      "url": "https://arxiv.org/abs/2612.25446",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ae7b31bb8366a",
+      "relevanceScore": 24,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "We evaluate ISACMoE on Multimodal-Wireless, which couples synchronized sensing observations with ray-traced wireless channels in simulated vehicular environments. Radar and LiDAR provide complementary observations of these conditions, yet incorporating their information into wireless inference remains challenging: independently pretrained communication and sensing encoders produce representations with different physical meanings, spatial structures, and feature statistics. This design preserves modality-specific processing and produces a common communication representation for channel estimation, direction-sector prediction, and angular inference. Our experimental results establish a practical foundation for reusing pretrained sensing and wireless models in communication-aware perception, opening a path toward environment-assisted beam management and channel inference for connected vehicles, autonomous robots, and industrial wireless networks.",
+        "engineerSummary": [
+          "We evaluate ISACMoE on Multimodal-Wireless, which couples synchronized sensing observations with ray-traced wireless channels in simulated vehicular environments.",
+          "Radar and LiDAR provide complementary observations of these conditions, yet incorporating their information into wireless inference remains challenging: independently pretrained communication and sensing encoders produce representations with different physical meanings, spatial structures, and feature statistics.",
+          "This design preserves modality-specific processing and produces a common communication representation for channel estimation, direction-sector prediction, and angular inference. Our experimental results establish a practical foundation for reusing pretrained sensing and wireless models in communication-aware perception, opening a path toward environment-assisted beam management and channel inference for connected vehicles, autonomous robots, and industrial wireless networks."
+        ],
+        "founderSummary": [
+          "We evaluate ISACMoE on Multimodal-Wireless, which couples synchronized sensing observations with ray-traced wireless channels in simulated vehicular environments.",
+          "Radar and LiDAR provide complementary observations of these conditions, yet incorporating their information into wireless inference remains challenging: independently pretrained communication and sensing encoders produce representations with different physical meanings, spatial structures, and feature statistics.",
+          "This design preserves modality-specific processing and produces a common communication representation for channel estimation, direction-sector prediction, and angular inference. Our experimental results establish a practical foundation for reusing pretrained sensing and wireless models in communication-aware perception, opening a path toward environment-assisted beam management and channel inference for connected vehicles, autonomous robots, and industrial wireless networks."
         ]
       },
       "insightsAttempted": true
@@ -643,6 +933,35 @@
       "insightsAttempted": true
     },
     {
+      "title": "Zero Entropy Speculative Decoding",
+      "summary": "arXiv:2612.25280v1 Announce Type: new \nAbstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. A key challenge of speculative decoding is the entropy of the target model can be large, the distribution is unpredictable, and therefore speculation is statistically challenging. However, by fixing the random bits used for stochastic sampling, the target rollout becomes deterministic. In this work we investigate Zero Entropy Speculative Decoding, a natural class of inference algorithms that exploits this fixed randomness to accelerate speculation. Our first algorithm, Zero Entropy Speculation (ZE), is an exact decoding algorithm that conditions on the fixed randomness to construct its draft tree. On the ten benchmarks of the DFlash-2 model release for Muse Glimmer 30B on a single H100 GPU, ZE achieves $1.15\\times$ the decoding throughput of DFlash-2. Our second algorithm, Monotone Zero Entropy Speculation (MZE), relaxes exactness while providing a certifiable counterfactual guarantee: at every prefix of the returned sequence, the next committed token is at least as likely under the target model as the token the target would draw at that prefix using the fixed randomness. Across 2,111 prompts from ten modern benchmarks, MZE achieves a $1.32\\times$ end-to-end decoding speedup over DFlash-2, whilst remaining within 1% of exact decoding in aggregate benchmark accuracy.",
+      "url": "https://arxiv.org/abs/2612.25280",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aece598ac484c",
+      "relevanceScore": 20,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "Our first algorithm, Zero Entropy Speculation (ZE), is an exact decoding algorithm that conditions on the fixed randomness to construct its draft tree. 15\\times$ the decoding throughput of DFlash-2. 25280v1 Announce Type: new \nAbstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. 32\\times$ end-to-end decoding speedup over DFlash-2, whilst remaining within 1% of exact decoding in aggregate benchmark accuracy.",
+        "engineerSummary": [
+          "Our first algorithm, Zero Entropy Speculation (ZE), is an exact decoding algorithm that conditions on the fixed randomness to construct its draft tree.",
+          "15\\times$ the decoding throughput of DFlash-2.",
+          "25280v1 Announce Type: new Abstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. 32\\times$ end-to-end decoding speedup over DFlash-2, whilst remaining within 1% of exact decoding in aggregate benchmark accuracy."
+        ],
+        "founderSummary": [
+          "Our first algorithm, Zero Entropy Speculation (ZE), is an exact decoding algorithm that conditions on the fixed randomness to construct its draft tree.",
+          "15\\times$ the decoding throughput of DFlash-2.",
+          "25280v1 Announce Type: new Abstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. 32\\times$ end-to-end decoding speedup over DFlash-2, whilst remaining within 1% of exact decoding in aggregate benchmark accuracy."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis",
       "summary": "arXiv:2612.17495v1 Announce Type: new \nAbstract: Training tool-use agents built on large language models (LLMs) requires executable environments. Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment. As a result, these environments are far simpler than the real services they imitate. To close this gap, we propose scaling world complexity, which raises two challenges. First, source documentation such as API references describes a service's interface rather than its world. Second, complex worlds call for a synthesis pipeline tailored to each service. To address them, we present MetaEnv, in which a meta-agent (1) infers the state and rules the source documentation leaves implicit and (2) designs and orchestrates a pipeline of LLM subagents tailored to each service. With MetaEnv, we build 779 environments that keep as much state as the largest prior environments and enforce 3.6 times more rules and 8.2 times more rules that depend on other types of records than prior work on average. Across three LLM backbones, agents trained with MetaEnv outperform those trained on the strongest prior synthesis method by at least 11.4 points on average across four stateful tool-use benchmarks. Analyses show that both components of MetaEnv raise world complexity and that higher complexity yields stronger agents, identifying it as an overlooked axis for scaling environment synthesis.",
       "url": "https://arxiv.org/abs/2612.17495",
@@ -696,6 +1015,35 @@
           "We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification.",
           "Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse.",
           "10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0. For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+      "summary": "arXiv:2612.25352v1 Announce Type: new \nAbstract: Language agents manage two categories of context: Memory holds what the agent knows (Park et al., 2023; Packer et al., 2023), and Skills hold how it works (Wang et al., 2023; Anthropic, 2025). Both decide what enters the prompt, but neither governs what the prompt costs. For long-running agents, input cost is dominated by the provider's prompt cache. Across 206,753 model calls and 14,022 sessions recorded in a single developer's production workspace on an agent harness for coding and productivity work between July and November 2026, 89.9% of prompt tokens were served from cache. Cache writes were only 9.3% of prompt tokens, yet they accounted for 54-68% of input spend. A hit-rate dashboard reports such an agent as healthy while most of its input budget goes to rewrites.\n We propose Frames as a third category of agent context. A Frame is a named, versioned, byte-stable prompt prefix paired with a sharing and lifetime policy, a per-call cost and reset ledger, and a replay evaluation that prices policy changes on recorded traffic before deployment. Like a skill, a Frame is a declarative file (FRAME.md) owned and versioned by the user.",
+      "url": "https://arxiv.org/abs/2612.25352",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "MLOps",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "abf83c384384f",
+      "relevanceScore": 19,
+      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "9% of prompt tokens were served from cache. Both decide what enters the prompt, but neither governs what the prompt costs. , 2023; Anthropic, 2025). For long-running agents, input cost is dominated by the provider's prompt cache.",
+        "engineerSummary": [
+          "9% of prompt tokens were served from cache.",
+          "Both decide what enters the prompt, but neither governs what the prompt costs. , 2023; Anthropic, 2025).",
+          "For long-running agents, input cost is dominated by the provider's prompt cache."
+        ],
+        "founderSummary": [
+          "9% of prompt tokens were served from cache.",
+          "Both decide what enters the prompt, but neither governs what the prompt costs. , 2023; Anthropic, 2025).",
+          "For long-running agents, input cost is dominated by the provider's prompt cache."
         ]
       },
       "insightsAttempted": true
@@ -962,6 +1310,64 @@
       "insightsAttempted": true
     },
     {
+      "title": "RSIGraph: A Recursively Self-Improving Planner for Scalable Graph Reasoning",
+      "summary": "arXiv:2612.25152v1 Announce Type: new \nAbstract: Large language models (LLMs) have demonstrated strong capabilities in mathematical reasoning, yet graph algorithmic tasks remain challenging, particularly as graph size and topological complexity increase. A natural approach is to partition a graph into subgraphs and distribute the resulting reasoning subtasks across a multi-agent system. However, the effectiveness of this divide-and-conquer strategy depends critically on graph partitioning and task decomposition. The structural information needed for reasoning varies with both the graph topology and the query, making a single fixed decomposition strategy poorly suited to diverse tasks. To address this challenge, we propose RSIGraph, a recursively self-improving planner that refines explicit agent skills for graph partitioning through execution feedback. Specifically, the planner produces task-aware partitions, decomposes the original problem into subgraph-specific questions, and assigns these questions to specialized agents for local reasoning. A master agent then combines their outputs with inter-subgraph information to reconstruct the final solution. Through successive rounds of skill evolution, RSIGraph improves how reasoning is organized, reducing the burden on individual agents while preserving the structural relationships required for global inference. Extensive experiments show that RSIGraph consistently outperforms existing methods across diverse tasks and scales, especially on larger instances where direct end-to-end reasoning is less reliable.",
+      "url": "https://arxiv.org/abs/2612.25152",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3da19c99a488",
+      "relevanceScore": 18,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "25152v1 Announce Type: new \nAbstract: Large language models (LLMs) have demonstrated strong capabilities in mathematical reasoning, yet graph algorithmic tasks remain challenging, particularly as graph size and topological complexity increase. The structural information needed for reasoning varies with both the graph topology and the query, making a single fixed decomposition strategy poorly suited to diverse tasks. A natural approach is to partition a graph into subgraphs and distribute the resulting reasoning subtasks across a multi-agent system. Extensive experiments show that RSIGraph consistently outperforms existing methods across diverse tasks and scales, especially on larger instances where direct end-to-end reasoning is less reliable.",
+        "engineerSummary": [
+          "25152v1 Announce Type: new",
+          "Abstract: Large language models (LLMs) have demonstrated strong capabilities in mathematical reasoning, yet graph algorithmic tasks remain challenging, particularly as graph size and topological complexity increase.",
+          "The structural information needed for reasoning varies with both the graph topology and the query, making a single fixed decomposition strategy poorly suited to diverse tasks. A natural approach is to partition a graph into subgraphs and distribute the resulting reasoning subtasks across a multi-agent system. Extensive experiments show that RSIGraph consistently outperforms existing methods across diverse tasks and scales, especially on larger instances where direct end-to-end reasoning is less reliable."
+        ],
+        "founderSummary": [
+          "25152v1 Announce Type: new",
+          "Abstract: Large language models (LLMs) have demonstrated strong capabilities in mathematical reasoning, yet graph algorithmic tasks remain challenging, particularly as graph size and topological complexity increase.",
+          "The structural information needed for reasoning varies with both the graph topology and the query, making a single fixed decomposition strategy poorly suited to diverse tasks. A natural approach is to partition a graph into subgraphs and distribute the resulting reasoning subtasks across a multi-agent system. Extensive experiments show that RSIGraph consistently outperforms existing methods across diverse tasks and scales, especially on larger instances where direct end-to-end reasoning is less reliable."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+      "summary": "arXiv:2612.25282v1 Announce Type: new \nAbstract: Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality feedback for such ongoing evolution can require costly human review or specialized evaluation infrastructure. A more natural choice is to leverage feedback that is generated through everyday user and system interactions and can reflect the evolving needs and conditions of the deployment environment. Yet these readily available signals are often noisy, e.g., incomplete, inconsistent, or incorrect. Although many RSI methods have demonstrated gains by repeatedly optimizing agents against reliable feedback on fixed task sets, applying the same process to noisy feedback can reward a modification for reproducing an error in the feedback that motivated it, even when it does not help on subsequent tasks. To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement. RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection. Evidence accumulated across these tasks guides merging, while continued verification of merged changes supports their retention, revision, or removal. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision. Experiments on an internal industrial dataset and a public continual-learning benchmark show that \\roversi can evolve incrementally as new batches of noisy feedback arrive, achieving higher held-out performance than the evaluated RSI baselines while preserving most of its clean-feedback gains.",
+      "url": "https://arxiv.org/abs/2612.25282",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a131518bea8fe",
+      "relevanceScore": 18,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection. To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement. 25282v1 Announce Type: new \nAbstract: Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision.",
+        "engineerSummary": [
+          "RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection.",
+          "To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement.",
+          "25282v1 Announce Type: new Abstract: Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision."
+        ],
+        "founderSummary": [
+          "RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection.",
+          "To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement.",
+          "25282v1 Announce Type: new Abstract: Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
       "title": "Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin",
       "summary": "arXiv:2612.23081v1 Announce Type: new \nAbstract: Standard autoregressive models tie context reading and target computation in one uniform stack, forcing memory/compute to scale symmetrically over long histories and prediction frontiers. Homogeneous looped Transformers relax fixed depth via weight reuse but repeat full-sequence passes and overwrite shared residual workspace. We introduce Asymmetric Two-Sweep Architecture (ATSA), a backbone-agnostic paradigm separating linear-time reading and exclusive prefix maintenance from target-selective latent refinement. Pass 1 processes all N tokens once via a linear-time recurrent encoder, a dense latent sweep over a shared procedure library, and exclusive FP32 prefix memory; Pass 2 gathers only M<<N targets and re-executes same procedure weights conditioned on prefix memory plus Pass-2-only sparse Mixture-of-Experts bank. We prove a bfloat16 stagnation bound requiring FP32 prefix-memory accumulation, and show convexly pooled shared-weight multi-workspace branches incur collinear terminal gradients; a collapse confirmed empirically (W=3 cosine similarity 0.99895). In matched 124M from-scratch study (1.0B FineWeb-Edu tokens), ATSA outperforms modernized Transformer by 1.67 FineWeb-Edu PPL, 2.74 WikiText-103 PPL, 4.31 PPL on 2x length extrapolation, and +2.4 pp on LAMBADA while tracking identical 3:1 single-pass hybrid within 0.19 PPL at fewer parameters (Sweep 2 contributing -9.62 PPL). At 0.88B scale, Sweep-2-only MoE shows growing causal reliance under Experts-Off interventions; post-RL verifiable accuracy doubles (6.0% to 13.4%) with 75.0% unseen-harness agentic transfer; Two-Sweep Jacobian Lens demonstrates 93.5%-100.0% cross-sweep causal edit survival (vs. 18.7% in homogeneous loops) while diagnosing why memory gain alpha=0.1 caps prefix-slot amplitude. Exact streaming primitives sustain zero-offload 256K-token training and 5.44x-5.67x faster margin-verified decoding on one 16 GiB GPU.",
       "url": "https://arxiv.org/abs/2612.23081",
@@ -1047,6 +1453,36 @@
         ]
       },
       "insightsAttempted": true
+    },
+    {
+      "title": "Does Performance on Educational Tasks Depend on LLMs' Math Ability?",
+      "summary": "arXiv:2612.25177v1 Announce Type: new \nAbstract: Large language models (LLMs) increasingly serve as base models for math educational tasks, yet the role of their math ability in downstream educational task performance remains unclear. We introduce GradeDescent, which directly studies this relationship by progressively removing grade-level math ability from a pre-trained model, producing a series of grade-level models that have shared architecture and pretraining. Across three downstream student-facing tasks, knowledge tracing, answer scoring and student simulation, math ability generally correlates with zero-shot performance but matters primarily when task data is scarce: lower math ability models require 2.5\\times more data to match higher math ability models. With sufficient finetuning, all grade-level models converge without recovering the removed math ability. These results show that student-facing tasks require a different set of skills than solving math problems, so an LLM's math ability matters only when task data for these tasks is scarce.",
+      "url": "https://arxiv.org/abs/2612.25177",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a56b35180d09a",
+      "relevanceScore": 17,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Towards Pretraining and Scaling Pure Boolean Language Models",
+      "summary": "arXiv:2612.25444v1 Announce Type: new \nAbstract: Language models normally store real-valued weight matrices in every layer and update them by gradient descent. Training a Boolean logic circuit instead requires choosing the input wires and truth table of each gate while earlier layers are also changing. We ask whether next-token prediction can guide these discrete choices directly, without keeping a floating-point copy of the gate parameters. We introduce BoolGPT, an autoregressive language model whose Transformer trunk replaces all dense linear layers with four-input Boolean gates (LUT-4) and runs with multiplier-free integer and bitwise operations. During training, one backward pass propagates approximate gradients across layer activations, while each layer accumulates evidence across token chunks to rewire gates and update truth tables in place and the trunk itself contains zero trainable floating-point parameters. Pretraining from scratch on FineWeb up to 20M tokens and 155M gates, BoolGPT scales consistently with both data and circuit size, with learned gates substantially outperforming frozen-circuit baselines, especially at larger scales. Compared to floating-point training, BoolGPT surpasses standard SGD entirely and Adam in early stages, while cutting peak training memory by 72.5% to 4.18 GiB at 155M gates. Together, these results take a step toward pretraining and scaling pure Boolean language models directly in discrete logic, without floating-point weights.",
+      "url": "https://arxiv.org/abs/2612.25444",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a29e00cc08d4f",
+      "relevanceScore": 17,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
     },
     {
       "title": "Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act",
@@ -1369,6 +1805,21 @@
       "insightsAttempted": true
     },
     {
+      "title": "Neural Posterior Inference by Bayesian-Informed Losses",
+      "summary": "arXiv:2612.25367v1 Announce Type: new \nAbstract: Bayesian inverse problems provide principled image reconstruction together with posterior uncertainty estimates, but accurate inference often requires computationally expensive iterative solvers. We introduce a deterministic deeplearning framework that uses Bayesian-Informed losses during training and does not require precomputed reconstruction targets (ground truth). In the linear-Gaussian setting, our models learn both the Wiener posterior mean and posterior covariance vector actions. We further extend this principle beyond linear-Gaussian inference to MAP estimation for generic nonlinear inverse problems. Experiments on masking, convolutional responses, and lognormal signals show close agreement with conventional state-of-the-art reference solutions, achieving reconstruction peak signal-to-noise ratios (PSNRs) of approximately 60 dB, strong Fourier-domain agreement, and over 95% agreement for covariance-vector products. At 1024 x 1024 resolution, the learned inference operators provide speedups of up to 1000 compared with iterative reference inference. These results demonstrate that objective-driven neural networks can provide fast approximations of both Bayesian reconstruction and uncertainty while retaining the structure of the underlying inference problem.",
+      "url": "https://arxiv.org/abs/2612.25367",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a563a7c888860",
+      "relevanceScore": 15,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
       "title": "Can a weight editor still identify its target after quantization?",
       "summary": "arXiv:2612.23086v1 Announce Type: new \nAbstract: A language model can keep every tested answer after compression while losing the information a particular editor needs to decide whom to update. We study corrections that identify an employee by a previous assignment. A valid move requires exactly one holder. We encode site counts in a single existing projection and prove that, under a span condition, a rank-one perturbation can change the inferred counts while preserving every logit along fixed transcripts. We derive an integer uniqueness test and a sharp worst-case bound for concentrating the count response into one column during storage. On 48 new panels, a direct readout restores all decision triples for Qwen2.5-3B-Instruct after four-bit rounding. On SmolLM2-135M-Instruct, the same readout passes no panel with a dense probe and all 48 with a coordinate probe. The model also answers correctly for both movers on 29 panels. In a separate 32-panel SmolLM2 experiment, a storage-only reflection preserves all outward and return decisions on every panel, compared with none for an angle-matched random reflection. Stochastic rounding also preserves every decision cycle. Only ten aligned panels recover all four mover answers, and none recovers every person's answers across the cycle. These results separate the information required to authorize an edit from the information required to generate its consequences.",
       "url": "https://arxiv.org/abs/2612.23086",
@@ -1488,6 +1939,66 @@
       "addedAt": "2026-12-11T14:00:26.117Z"
     },
     {
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "summary": "",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "publishedAt": "2026-12-17T22:51:03.000Z",
+      "source": "Hugging Face",
+      "category": "AI Agents",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a2a314de7e867",
+      "relevanceScore": 14,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Toposes as Bridges for Verifying Semantic Interoperability Across Lifecycle Bill-of-Materials Views",
+      "summary": "arXiv:2612.25357v1 Announce Type: new \nAbstract: This paper introduces a symbolic AI workflow that combines knowledge representation (geometric theories, bridge morphisms) with automated reasoning (SMT solving) to verify semantic correspondences between heterogeneous data models and to diagnose why they fail. It targets interoperability between engineering, manufacturing and service Bill-of-Materials views in product lifecycle management, where data exchanged between platforms may be structurally correct yet semantically wrong. Schema-matching, ontology-alignment and model-transformation approaches help build correspondences, but rarely give formal evidence that a transferred fragment keeps its meaning. The method encodes schemas as geometric theories and correspondences as bridge morphisms, following Caramello's \"Toposes as Bridges\" program, and uses SMT solving to decide whether a fragment preserves meaning under stated applicability conditions or, if not, to localize the obstruction. Three layers are evaluated: a pedagogical Part-Material example; a curated aerospace-style eBOM/mBOM/sBOM case with 16 entity sorts, 77 function symbols and 33 axioms; and a public NIST benchmark used as a reproducible coverage study. Over 31 solver-backed checks, median runtimes range from 2.8 ms to 204.9 ms, all below 1 s. On the NIST data, the method supports exact manufacturing-to-inspection correspondence for 56 of 60 runs (93.3%) and traces the four unmatched runs to identifier-level obstructions. Symbolic AI can thus deliver verifiable semantic-assurance evidence on bounded lifecycle-integration corridors.",
+      "url": "https://arxiv.org/abs/2612.25357",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a90cbaa6d53f3",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Learning Latent Specifications from Structural Peers",
+      "summary": "arXiv:2612.25449v1 Announce Type: new \nAbstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. We propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e. bugs). We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task. On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope.",
+      "url": "https://arxiv.org/abs/2612.25449",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "abdba044907bb",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Entity J-Space Is an Output Interface, Not the Consumer-Independent Code at the Memory Position",
+      "summary": "arXiv:2612.25419v1 Announce Type: new \nAbstract: Recent work proposes that the directions found by the Jacobian lens, called J-space, form a global workspace in language models: a shared representation that many downstream computations read. Because J-space is defined by its effect on future token logits, it may instead be a vocabulary-specific readout of a deeper shared representation. We test this with a held-out consumer: a shared representation should causally control a reader whose output space played no part in defining it. In LateBind, a transformer stores an entity before it is told whether it must name it or act on it through a separate, non-vocabulary head whose mapping is re-randomized every episode, and an attention mask makes the stored state the only path to either output. In models trained with both outputs, patching the fitted J component changes 0/1,024 counterfactual actions while patching its complement matches a full-state patch. A compact subspace fitted from natural variation in the stored state, with no output gradients, redirects both outputs, so a consumer-independent code does exist; it is specific to its concept set. Two preregistered replications on 53 further checkpoints of OLMo-3-7B and OLMo-3.1-32B cross vocabulary and non-vocabulary outputs with direct and table-lookup reads: for all four consumers the J component is equivalent to an equal-rank random subspace within 5 points. In ordinary prose on frozen Qwen2.5-72B, J is readable but inert at the token where the item is stored and sufficient only at the token where the name is produced. The tested J-space therefore redirects behavior only near its own output and, at the memory position, transfers no more than an equal-rank random subspace. All main tests are single-step retrievals; a preregistered four-step extension agrees, but only one of eight models passed its gate, so longer reasoning chains are outside our claims.",
+      "url": "https://arxiv.org/abs/2612.25419",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a9c81ab87965f",
+      "relevanceScore": 14,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
       "title": "H2MTP: Hierarchical Hyperbolic Learning with Predictive Route Contrast for Trajectory Prediction",
       "summary": "arXiv:2612.23073v1 Announce Type: new \nAbstract: Predicting future trajectories from GPS traces underpins intelligent routing, fleet dispatch, and traffic control. Real-world urban mobility observations, however, are highly unevenly distributed in space: major arterials are densely sampled, whereas residential streets and infrequent turns have few observations. Single-resolution encoders face a granularity tradeoff: fine grids capture street-level detail but yield unreliable estimates under sparsity, while coarse grids stabilize estimation at the cost of obscuring local route distinctions. Existing multi-scale methods process resolutions in parallel or merge them via flat concatenation, overlooking strict parent-child containment among regional, neighborhood, and local grids and struggling to separate trajectories that share a corridor before diverging. We propose Hierarchical Hyperbolic Learning for Multi-Scale Trajectory Prediction (H2MTP), a dual-geometry framework aligning each modality with its native manifold. Continuous kinematics and road topology stay in Euclidean space, while nested three-scale grids are embedded in a Poincare ball ($\\kappa=-1$) whose exponential volume growth accommodates hierarchical branching. Hierarchical Scale Transmission (HST) cascades dense parent states downward via learned gates to reinforce sparse local cells without erasing local dynamics, while training-only Hyperbolic Multi-Scale Predictive Contrast (HMPC) aligns observed states with recorded continuations and repels feasible Dijkstra route alternatives across all three scales with zero inference overhead. Across six real-world datasets, H2MTP ranks first on 23 of 24 prediction metrics (reducing MAE by up to 21.9%) and all 12 masked recovery metrics, with the largest gains under sparse observations and winding routes. Code is available at https://github.com/csjywu1/H2MTP.",
       "url": "https://arxiv.org/abs/2612.23073",
@@ -1563,19 +2074,49 @@
       "addedAt": "2026-12-11T14:00:26.117Z"
     },
     {
-      "title": "Training the next Olmo with Google Cloud TPUs",
-      "summary": "",
-      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-      "publishedAt": "2026-12-10T15:05:52.000Z",
-      "source": "Hugging Face",
-      "category": "Model Training",
+      "title": "Capturing High-Frequency Features Using HF-Boost Based Spectrally Adaptive Physics-Informed Neural Networks",
+      "summary": "arXiv:2612.25426v1 Announce Type: new \nAbstract: Neural networks are known to exhibit spectral bias, often learning low-frequency components faster than high-frequency components. This limitation is especially important in scientific machine learning, where sharp gradients, boundary layers, shocks, and oscillatory solutions may carry substantial high-frequency content. We propose HF-Boost, a spectrally adaptive physics-informed neural network (PINN) training strategy that monitors the PDE residual in Fourier bands and increases the PDE-loss weight when high-frequency residual energy is prominent. On Burgers' equation and additional benchmark PDEs, the method improves high-frequency-region accuracy relative to fixed-weight PINN baselines.",
+      "url": "https://arxiv.org/abs/2612.25426",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
       "trusted": true,
       "image": null,
       "audience": "ai_engineer",
-      "id": "a33270ab39ee3",
-      "relevanceScore": 14,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-11T14:00:26.117Z"
+      "id": "acee83d6b6c99",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+      "summary": "arXiv:2612.25545v1 Announce Type: new \nAbstract: Language models have well-known scaling laws, popularized as \"Chinchilla-optimal scaling\": grow the model with the data, at about 20 tokens per parameter. We test the rule on ISLA, a transformer for boundary-driven PDEs, trained at 1.3M to 1.05B parameters on 7 to 2,011 simulation cases, AeroZoo's 3D flow problems. Counting each case's millions of volume mesh points (interior points) as tokens, the rule predicts a 640M-parameter model that grows with the data. Instead, we find that parameters added by width stop helping early: at 12 layers and fixed steps, the error stops improving beyond noise near 38M parameters at every training-set size. This plateau holds with three seeds, retuned learning rates, stronger weight decay, a second architecture, and a second dataset, DrivAerML (surface pressure). Parameters added by depth help modestly: at width 384, 48 layers instead of 12 lower the error 7 to 9% at fixed steps at 489 and 2,011 cases, and 7% at fixed compute at full data. Ensembling is another scaling axis: an ensemble of three seeds lowers the error a further 7% at fixed steps. Counting points overstates the data, because the unit of data is the case. If a dataset is a library, its cases are the books and their points the words. With every boundary face kept, cutting each case to 20,000 interior points costs nothing measurable, while removing the same number of points by dropping cases multiplies the error about 10 times. A fitted scaling law extrapolates to four times the data, but not to twice the steps or to new points in its range. We also build an exploratory model of the best use of a fixed budget for an accurate neural PDE surrogate: at 12 layers, solving cases should take most of it until a dataset serves about 115 to 290 training runs; at 20 runs, USD 10M buys 84,400 to 182,000 cases.",
+      "url": "https://arxiv.org/abs/2612.25545",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3923256ea9f0",
+      "relevanceScore": 12,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Motor Imagery EEG Signal Classification Using Machine Learning for Brain-Computer Interfaces: A Comparative Analysis",
+      "summary": "arXiv:2612.25547v1 Announce Type: new \nAbstract: This paper focuses on the classification of motor imagery for EEG-based brain-computer interface (BCI) applications using machine learning. This technology will assist patients with motor disabilities, support rehabilitation and diagnosis, and open the path to future human-computer interactions. This paper presents a comprehensive comparative analysis of six different models with the combination of deep learning and traditional machine learning models within a unified processing framework, covering CNN, LSTM, EEGNet, hybrid CNN-LSTM, Random Forest, and SVM models. Extensive experiments on motor-imagery EEG data demonstrate that the hybrid CNN-LSTM achieves superior performance, outperforming all other models in terms of all evaluation metrics. A detailed quantitative and qualitative analysis is performed based on confusion matrices, class-wise error rates, misclassification trends, calibration curves, feature-importance analysis, and model interpretability, providing a robust understanding of model behavior and reliability. This paper also demonstrates a rigorous evaluation pipeline and interpretability-driven insights. Finally, we deploy a FastAPI pipeline to observe reproducibility and compare the testing results of the API with those obtained without the API for all six models used.",
+      "url": "https://arxiv.org/abs/2612.25547",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "MLOps",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a2c70733b30fd",
+      "relevanceScore": 12,
+      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
     },
     {
       "title": "Forecasting AI Adoption Across U.S. States",
@@ -1743,6 +2284,66 @@
       "addedAt": "2026-12-12T13:57:55.957Z"
     },
     {
+      "title": "Predicting Next-Year Wildfire Burn Probability Across Canada from Real-world Observations",
+      "summary": "arXiv:2612.25373v1 Announce Type: new \nAbstract: Canadian wildfires pose a growing threat to ecosystems, communities, and infrastructure, highlighting the need for reliable spatial predictions of wildfire risk. While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity. In this work, we develop a national-scale, 100~m resolution data-driven AI model, trained on observed burned areas rather than simulator outputs, that predicts next-year wildfire burn probability from forest structure, fire history, human influence, and pre-season weather. We evaluate the model against process-based simulators in two out-of-sample settings: spatial holdout testing on the 2023 and 2025 fire seasons against the national BurnP3 map, and a retrospective forecast on the 2026 fire season against the latest BurnP3+ map. In both, the data-driven model concentrates more of the observed burned area in its highest-ranked pixels than the simulator, achieving a mean AUC-PR lift (over a random baseline) of 2.07 versus 1.44 in geographically held-out regions for 2023 and 2025, and 5.2 versus 3.4 across $544$ million pixels nationally for 2026. However, predictive skill drops in held-out regions relative to training regions and varies substantially across provinces. Moreover, both approaches underestimate total burned area in 2026. These findings demonstrate the potential of training data-driven models for annual wildfire risk prediction while highlighting their complementary role alongside process-based simulators for long-term hazard assessment.",
+      "url": "https://arxiv.org/abs/2612.25373",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4d7a3e412313",
+      "relevanceScore": 10,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "A Closed-Form Per-Frequency Variance Term for the Ancestral Sampler of Blurring Diffusion",
+      "summary": "arXiv:2612.25401v1 Announce Type: new \nAbstract: The ancestral sampler of a diffusion model draws each reverse step from the posterior of the forward process, with the network's estimate in the place of the clean image. Even with the exact denoiser, this step has the right mean and too little variance. By the law of total variance it drops the uncertainty that remains about the clean image, and the loss adds up when the steps are few. Existing corrections obtain that uncertainty from the network with extra training or extra evaluations. They do not cover blurring diffusion, whose forward process treats each frequency differently. We show that for blurring diffusion the dropped variance has a closed form per frequency when the data are modelled as independent Gaussian frequencies with the measured spectrum. Adding this term makes every step draw from the exact reverse transition of that model with the exact denoiser. A chain that starts from the forward marginal then keeps it for any number of steps and any time grid. The term costs no extra network evaluation, no training and no tuned parameter. For any data, the term is an upper bound of the average dropped variance of each frequency.",
+      "url": "https://arxiv.org/abs/2612.25401",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a47a95ccd3544",
+      "relevanceScore": 10,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Induced Correlation Mixture-of-Experts in Federated Fusion",
+      "summary": "arXiv:2612.25509v1 Announce Type: new \nAbstract: Ensemble methods, including Mixture-of-Experts (MoE), are widely used in modern fusion systems. When experts produce highly correlated outputs, however, redundancy reduces diversity and degrades prediction quality. Existing methods for promoting diversity rely on co-training the experts and are thus limited in privacy-constrained environments such as federated learning. The proposed MoE method works in the post-training phase, exclusively with expert scores, discovering the relation between experts through induced correlation. While induced correlation has been studied in hard-label fusion, its extension to soft-label fusion frameworks such as MoE has remained largely unexplored. We address this gap by introducing a correlation-aware regularization term into the MoE gating network's loss function, penalizing the simultaneous selection of highly correlated experts and encouraging more diverse and informative predictions. We evaluate the framework in experiments of increasing complexity: synthetic benchmarks with global and regionally varying correlation, where a KNN-local penalty adapts gating per sample; a horizontal federated learning (HFL) setting with four non-IID clients federating gate updates via FedAvg; the UCI Adult Census Income task under a vertical feature split (VFL); and PAMAP2 physical activity recognition under a subject-based VFL partition. Across Monte Carlo seeds, the proposed method consistently outperforms standard MoE and classical fusion rules (sum, product, median, and entropy-weighted averaging), and in the HFL setting it matches the centralized upper bound while preserving client privacy. Against non-linear stacking with a Random Forest, stacking is competitive only when all expert predictions can be centralized, an assumption incompatible with federated privacy; on PAMAP2 the stacker collapses to AUC = 0.653 while the proposed method reaches 0.938.",
+      "url": "https://arxiv.org/abs/2612.25509",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a16e751ca693f",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
+      "title": "Interpretable Models for Reinforcement Learning in Constrained Control",
+      "summary": "arXiv:2612.25553v1 Announce Type: new \nAbstract: Model-based reinforcement learning for constrained control requires interpretable models of how actions and physical mechanisms determine state evolution. We study model-based reinforcement learning for systems with known convex state constraints, nonsmooth dissipative interactions, and actions held between observations. We make structural interpretability a primary modeling requirement: the dynamics distinguish applied forcing, stochastic disturbances, interior resistance, and boundary reactions. We introduce differential-form stochastic variational inequalities (SVIs) with nonsmooth interior interactions and convex state constraints as an interpretable dynamics framework for model-based reinforcement learning. A feedback policy selects the actions. We develop joint proximal SVI (Joint) and splitting SVI (Split) planners that turn this structure into held-action transition models and accumulated costs for feedback policy construction at prescribed observation times. A fixed-clock dynamic programming principle establishes policy construction in arbitrary finite dimension, and a conditional error bound relates model approximation to policy loss. A remapping identity identifies artificial covariance introduced by interpolation. Numerical experiments assess the computational usefulness of this interpretable model: in a strong-noise benchmark, Joint and Split construct policies 3.82 and 3.28 times faster than finite-volume dynamic programming while meeting a $\\pm1\\%$ mean-cost equivalence criterion at two rollout resolutions. Simulated control using an electromechanical positioning model calibrated from real data gives 2.38-2.97-fold speedups. The contribution is a physically interpretable transition model with practical planning methods.",
+      "url": "https://arxiv.org/abs/2612.25553",
+      "publishedAt": "2026-12-17T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4b49e43ef690",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
       "title": "Subliminal Priming: Models Trained on Mixture Preference Data are More Susceptible to Subliminal Transfer",
       "summary": "arXiv:2612.23123v1 Announce Type: new \nAbstract: Subliminal learning transfers a behavioral trait from a teacher model to a student model through semantically unrelated data, such as number sequences, but the transfer typically requires more than 10k unique rows of data. We ask whether this data cost is paid separately for each trait or is shared across traits and can be paid in advance. We study this with \\emph{subliminal priming}: a model is first finetuned on pooled number data from 50 teachers, each prompted to prefer a different item, none of which is the target trait, and then on data from a teacher that prefers the target. On Llama-3.1-8B and Qwen2.5-7B, priming with animal-preferring teachers lowers the number of unique rows needed for transfer by $\\gtrsim 10$ times. Priming with teachers that prefer generic nouns from unrelated categories lowers it by $\\gtrsim 3$ times, while priming with unbiased teachers raises it. A single primed model lowers the thresholds for several target traits, so most of the data cost is shared, and a generic preference in the teachers is sufficient. In activation space, the shift vectors of all biased teachers align with a shared preference direction; priming slowly builds a component along it, which the installing stage then grows quickly. How susceptible a model is to subliminal transfer therefore depends on its finetuning history, not only on subliminal data associated with the trait.",
       "url": "https://arxiv.org/abs/2612.23123",
@@ -1908,6 +2509,21 @@
       "addedAt": "2026-12-11T14:00:26.117Z"
     },
     {
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "summary": "",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "publishedAt": "2026-12-17T19:24:18.000Z",
+      "source": "Hugging Face",
+      "category": "Inference",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a26040c66e29c",
+      "relevanceScore": 9,
+      "whyItMatters": "Affects serving cost, throughput, and latency.",
+      "addedAt": "2026-12-18T04:21:46.274Z"
+    },
+    {
       "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
       "summary": "",
       "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
@@ -2047,53 +2663,60 @@
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188535,
-      "forks": 45782,
+      "stars": 188590,
+      "forks": 45773,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 180136,
-      "forks": 22870,
+      "stars": 180246,
+      "forks": 22872,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 123073,
-      "forks": 10789,
+      "stars": 123258,
+      "forks": 10821,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 110045,
-      "forks": 17018,
+      "stars": 110136,
+      "forks": 17040,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99581,
-      "forks": 14590,
+      "stars": 99632,
+      "forks": 14599,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 95662,
-      "forks": 12850,
+      "stars": 95795,
+      "forks": 12880,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
   ],
   "jobs": [
+    {
+      "title": "Staff Engineer AI Native Commerce",
+      "company": "Reign",
+      "location": "U.S.",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-staff-engineer-ai-native-commerce-reign-1139015"
+    },
     {
       "title": "Staff Product Designer, AI Agents",
       "company": "Oscilar",
@@ -2102,25 +2725,11 @@
       "url": "https://remoteOK.com/remote-jobs/remote-staff-product-designer-ai-agents-oscilar-1138976"
     },
     {
-      "title": "Engineering - Internal AI Transformation",
-      "company": "ElevenLabs",
-      "location": "UK Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-engineering-internal-ai-transformation-elevenlabs-1138974"
-    },
-    {
       "title": "AI Software Engineer",
       "company": "Ensono",
       "location": "Europe",
       "salary": "Competitive",
       "url": "https://remoteOK.com/remote-jobs/remote-ai-software-engineer-ensono-1138911"
-    },
-    {
-      "title": "Senior Security AI Solutions Engineer",
-      "company": "The Nielsen Company",
-      "location": "US Only",
-      "salary": "95k - 159k",
-      "url": "https://remoteOK.com/remote-jobs/remote-senior-security-ai-solutions-engineer-the-nielsen-company-1138844"
     }
   ]
 }
