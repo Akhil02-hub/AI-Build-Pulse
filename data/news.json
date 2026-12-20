@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T09:46:28.555+05:30",
+  "generatedAt": "2026-12-20T09:28:24.559+05:30",
   "retentionDays": 7,
-  "totalStories": 121,
-  "newToday": 60,
+  "totalStories": 120,
+  "newToday": 30,
   "articles": [
     {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
@@ -1757,7 +1757,21 @@
       "id": "a88f5bfc0a828",
       "relevanceScore": 16,
       "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+        "engineerSummary": [
+          "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Robust Class-Incremental Learning from Noisy Data",
@@ -1772,7 +1786,21 @@
       "id": "a2bc366d12489",
       "relevanceScore": 16,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "Existing PTM-CIL methods assume that the training labels are clean and correct. We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures. RLT scores the reliability of each sample from its neighbors in feature space. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task.",
+        "engineerSummary": [
+          "Existing PTM-CIL methods assume that the training labels are clean and correct.",
+          "We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures.",
+          "RLT scores the reliability of each sample from its neighbors in feature space. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task."
+        ],
+        "founderSummary": [
+          "Existing PTM-CIL methods assume that the training labels are clean and correct.",
+          "We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures.",
+          "RLT scores the reliability of each sample from its neighbors in feature space. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Let Solvers Reason and Models Understand: Proof-Obligation-Guided Bridging",
@@ -1787,7 +1815,21 @@
       "id": "a600b5819d24a",
       "relevanceScore": 16,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "By letting solvers reason and models understand, POGB leverages their complementary strengths to advance neuro-symbolic integration. During autoformalization, POGB maintains a grounding table that records the NL semantic grounding for each formal element. When the solver encounters an unresolved proof obligation, POGB identifies candidate semantic bridges and uses an LLM to evaluate them against the recorded grounding information, thereby recovering semantic relations missing from the formal representations. These approaches typically use a large language model (LLM) to translate the problem expressed in natural language (NL) into formal representations and a symbolic solver to reason over these representations.",
+        "engineerSummary": [
+          "By letting solvers reason and models understand, POGB leverages their complementary strengths to advance neuro-symbolic integration.",
+          "During autoformalization, POGB maintains a grounding table that records the NL semantic grounding for each formal element.",
+          "When the solver encounters an unresolved proof obligation, POGB identifies candidate semantic bridges and uses an LLM to evaluate them against the recorded grounding information, thereby recovering semantic relations missing from the formal representations. These approaches typically use a large language model (LLM) to translate the problem expressed in natural language (NL) into formal representations and a symbolic solver to reason over these representations."
+        ],
+        "founderSummary": [
+          "By letting solvers reason and models understand, POGB leverages their complementary strengths to advance neuro-symbolic integration.",
+          "During autoformalization, POGB maintains a grounding table that records the NL semantic grounding for each formal element.",
+          "When the solver encounters an unresolved proof obligation, POGB identifies candidate semantic bridges and uses an LLM to evaluate them against the recorded grounding information, thereby recovering semantic relations missing from the formal representations. These approaches typically use a large language model (LLM) to translate the problem expressed in natural language (NL) into formal representations and a symbolic solver to reason over these representations."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Chain-of-Thought Reliance does not Guarantee Monitorability",
@@ -1802,7 +1844,21 @@
       "id": "a91200c677670",
       "relevanceScore": 16,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "There, increased CoT reliance eliminates a model's ability to complete the side task without verbalization. Increased CoT reliance proves more helpful in secret-side-task evaluations, which adversarially prompt the model to complete a side task without the monitor noticing. Overall, while increased CoT reliance can improve the narrow class of monitor errors caused by non-verbalization, it alone does not guarantee CoT monitorability. Simply increasing task difficulty increases a model's reliance on its CoT, which in turn makes the CoT more monitorable because it cannot be used for post-hoc rationalization.",
+        "engineerSummary": [
+          "There, increased CoT reliance eliminates a model's ability to complete the side task without verbalization.",
+          "Increased CoT reliance proves more helpful in secret-side-task evaluations, which adversarially prompt the model to complete a side task without the monitor noticing.",
+          "Overall, while increased CoT reliance can improve the narrow class of monitor errors caused by non-verbalization, it alone does not guarantee CoT monitorability. Simply increasing task difficulty increases a model's reliance on its CoT, which in turn makes the CoT more monitorable because it cannot be used for post-hoc rationalization."
+        ],
+        "founderSummary": [
+          "There, increased CoT reliance eliminates a model's ability to complete the side task without verbalization.",
+          "Increased CoT reliance proves more helpful in secret-side-task evaluations, which adversarially prompt the model to complete a side task without the monitor noticing.",
+          "Overall, while increased CoT reliance can improve the narrow class of monitor errors caused by non-verbalization, it alone does not guarantee CoT monitorability. Simply increasing task difficulty increases a model's reliance on its CoT, which in turn makes the CoT more monitorable because it cannot be used for post-hoc rationalization."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Neural Posterior Inference by Bayesian-Informed Losses",
@@ -1817,7 +1873,21 @@
       "id": "a563a7c888860",
       "relevanceScore": 15,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "25367v1 Announce Type: new \nAbstract: Bayesian inverse problems provide principled image reconstruction together with posterior uncertainty estimates, but accurate inference often requires computationally expensive iterative solvers. At 1024 x 1024 resolution, the learned inference operators provide speedups of up to 1000 compared with iterative reference inference. In the linear-Gaussian setting, our models learn both the Wiener posterior mean and posterior covariance vector actions. These results demonstrate that objective-driven neural networks can provide fast approximations of both Bayesian reconstruction and uncertainty while retaining the structure of the underlying inference problem.",
+        "engineerSummary": [
+          "25367v1 Announce Type: new",
+          "Abstract: Bayesian inverse problems provide principled image reconstruction together with posterior uncertainty estimates, but accurate inference often requires computationally expensive iterative solvers.",
+          "At 1024 x 1024 resolution, the learned inference operators provide speedups of up to 1000 compared with iterative reference inference. In the linear-Gaussian setting, our models learn both the Wiener posterior mean and posterior covariance vector actions. These results demonstrate that objective-driven neural networks can provide fast approximations of both Bayesian reconstruction and uncertainty while retaining the structure of the underlying inference problem."
+        ],
+        "founderSummary": [
+          "25367v1 Announce Type: new",
+          "Abstract: Bayesian inverse problems provide principled image reconstruction together with posterior uncertainty estimates, but accurate inference often requires computationally expensive iterative solvers.",
+          "At 1024 x 1024 resolution, the learned inference operators provide speedups of up to 1000 compared with iterative reference inference. In the linear-Gaussian setting, our models learn both the Wiener posterior mean and posterior covariance vector actions. These results demonstrate that objective-driven neural networks can provide fast approximations of both Bayesian reconstruction and uncertainty while retaining the structure of the underlying inference problem."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Can a weight editor still identify its target after quantization?",
@@ -1832,7 +1902,21 @@
       "id": "a2bc90b9e2788",
       "relevanceScore": 15,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "Stochastic rounding also preserves every decision cycle. Only ten aligned panels recover all four mover answers, and none recovers every person's answers across the cycle. In a separate 32-panel SmolLM2 experiment, a storage-only reflection preserves all outward and return decisions on every panel, compared with none for an angle-matched random reflection. On 48 new panels, a direct readout restores all decision triples for Qwen2.",
+        "engineerSummary": [
+          "Stochastic rounding also preserves every decision cycle.",
+          "Only ten aligned panels recover all four mover answers, and none recovers every person's answers across the cycle.",
+          "In a separate 32-panel SmolLM2 experiment, a storage-only reflection preserves all outward and return decisions on every panel, compared with none for an angle-matched random reflection. On 48 new panels, a direct readout restores all decision triples for Qwen2."
+        ],
+        "founderSummary": [
+          "Stochastic rounding also preserves every decision cycle.",
+          "Only ten aligned panels recover all four mover answers, and none recovers every person's answers across the cycle.",
+          "In a separate 32-panel SmolLM2 experiment, a storage-only reflection preserves all outward and return decisions on every panel, compared with none for an angle-matched random reflection. On 48 new panels, a direct readout restores all decision triples for Qwen2."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Prompt Optimization for Decision Models",
@@ -1847,7 +1931,21 @@
       "id": "a583fa862f2f8",
       "relevanceScore": 15,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "com/BjBodner/decision-model-prompt-optimizers. Writing one sentence per option gains +3. The two agentic optimizers, which may rewrite every description, gain most; the library optimizers, run with two options editable per step, add +1. Each option description becomes its own optimizable field, the decision model becomes the metric, feedback names the chosen and the correct option, text rules are checked in code, and all methods share the same data, splits and decision-model budget.",
+        "engineerSummary": [
+          "com/BjBodner/decision-model-prompt-optimizers.",
+          "Writing one sentence per option gains +3.",
+          "The two agentic optimizers, which may rewrite every description, gain most; the library optimizers, run with two options editable per step, add +1. Each option description becomes its own optimizable field, the decision model becomes the metric, feedback names the chosen and the correct option, text rules are checked in code, and all methods share the same data, splits and decision-model budget."
+        ],
+        "founderSummary": [
+          "com/BjBodner/decision-model-prompt-optimizers.",
+          "Writing one sentence per option gains +3.",
+          "The two agentic optimizers, which may rewrite every description, gain most; the library optimizers, run with two options editable per step, add +1. Each option description becomes its own optimizable field, the decision model becomes the metric, feedback names the chosen and the correct option, text rules are checked in code, and all methods share the same data, splits and decision-model budget."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning Reusable Partial-Order Skills from Agent Traces",
@@ -1862,7 +1960,21 @@
       "id": "a44d180b5ee48",
       "relevanceScore": 15,
       "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
+      "addedAt": "2026-12-14T12:55:59.166Z",
+      "insights": {
+        "whatHappened": "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces. On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent. The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph.",
+        "engineerSummary": [
+          "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces.",
+          "On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent.",
+          "The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph."
+        ],
+        "founderSummary": [
+          "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces.",
+          "On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent.",
+          "The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Who Said What? Decomposing Modality Information in Multimodal Chain of Thought",
@@ -1877,7 +1989,21 @@
       "id": "afcaa2bff0a6e",
       "relevanceScore": 15,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
+      "addedAt": "2026-12-14T12:55:59.166Z",
+      "insights": {
+        "whatHappened": "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence. Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning. To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics.",
+        "engineerSummary": [
+          "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence.",
+          "Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning.",
+          "To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics."
+        ],
+        "founderSummary": [
+          "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence.",
+          "Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning.",
+          "To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation",
@@ -1892,7 +2018,21 @@
       "id": "af19dc9584d04",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them. Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts. 7% more parameters. Sparsemax gates let a task opt out of the shared experts exactly.",
+        "engineerSummary": [
+          "Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them.",
+          "Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts.",
+          "7% more parameters. Sparsemax gates let a task opt out of the shared experts exactly."
+        ],
+        "founderSummary": [
+          "Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them.",
+          "Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts.",
+          "7% more parameters. Sparsemax gates let a task opt out of the shared experts exactly."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
@@ -1907,7 +2047,21 @@
       "id": "a2a314de7e867",
       "relevanceScore": 14,
       "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "No details available.",
+        "engineerSummary": [
+          "No details available.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "No details available.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Toposes as Bridges for Verifying Semantic Interoperability Across Lifecycle Bill-of-Materials Views",
@@ -1922,7 +2076,21 @@
       "id": "a90cbaa6d53f3",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "25357v1 Announce Type: new \nAbstract: This paper introduces a symbolic AI workflow that combines knowledge representation (geometric theories, bridge morphisms) with automated reasoning (SMT solving) to verify semantic correspondences between heterogeneous data models and to diagnose why they fail. Symbolic AI can thus deliver verifiable semantic-assurance evidence on bounded lifecycle-integration corridors. It targets interoperability between engineering, manufacturing and service Bill-of-Materials views in product lifecycle management, where data exchanged between platforms may be structurally correct yet semantically wrong. Schema-matching, ontology-alignment and model-transformation approaches help build correspondences, but rarely give formal evidence that a transferred fragment keeps its meaning.",
+        "engineerSummary": [
+          "25357v1 Announce Type: new",
+          "Abstract: This paper introduces a symbolic AI workflow that combines knowledge representation (geometric theories, bridge morphisms) with automated reasoning (SMT solving) to verify semantic correspondences between heterogeneous data models and to diagnose why they fail.",
+          "Symbolic AI can thus deliver verifiable semantic-assurance evidence on bounded lifecycle-integration corridors. It targets interoperability between engineering, manufacturing and service Bill-of-Materials views in product lifecycle management, where data exchanged between platforms may be structurally correct yet semantically wrong. Schema-matching, ontology-alignment and model-transformation approaches help build correspondences, but rarely give formal evidence that a transferred fragment keeps its meaning."
+        ],
+        "founderSummary": [
+          "25357v1 Announce Type: new",
+          "Abstract: This paper introduces a symbolic AI workflow that combines knowledge representation (geometric theories, bridge morphisms) with automated reasoning (SMT solving) to verify semantic correspondences between heterogeneous data models and to diagnose why they fail.",
+          "Symbolic AI can thus deliver verifiable semantic-assurance evidence on bounded lifecycle-integration corridors. It targets interoperability between engineering, manufacturing and service Bill-of-Materials views in product lifecycle management, where data exchanged between platforms may be structurally correct yet semantically wrong. Schema-matching, ontology-alignment and model-transformation approaches help build correspondences, but rarely give formal evidence that a transferred fragment keeps its meaning."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning Latent Specifications from Structural Peers",
@@ -1937,7 +2105,21 @@
       "id": "abdba044907bb",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "bugs). Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. 25449v1 Announce Type: new \nAbstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior.",
+        "engineerSummary": [
+          "bugs).",
+          "Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified.",
+          "General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. 25449v1 Announce Type: new Abstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior."
+        ],
+        "founderSummary": [
+          "bugs).",
+          "Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified.",
+          "General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. 25449v1 Announce Type: new Abstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Entity J-Space Is an Output Interface, Not the Consumer-Independent Code at the Memory Position",
@@ -1952,7 +2134,21 @@
       "id": "a9c81ab87965f",
       "relevanceScore": 14,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "The tested J-space therefore redirects behavior only near its own output and, at the memory position, transfers no more than an equal-rank random subspace. Because J-space is defined by its effect on future token logits, it may instead be a vocabulary-specific readout of a deeper shared representation. A compact subspace fitted from natural variation in the stored state, with no output gradients, redirects both outputs, so a consumer-independent code does exist; it is specific to its concept set. In models trained with both outputs, patching the fitted J component changes 0/1,024 counterfactual actions while patching its complement matches a full-state patch.",
+        "engineerSummary": [
+          "The tested J-space therefore redirects behavior only near its own output and, at the memory position, transfers no more than an equal-rank random subspace.",
+          "Because J-space is defined by its effect on future token logits, it may instead be a vocabulary-specific readout of a deeper shared representation.",
+          "A compact subspace fitted from natural variation in the stored state, with no output gradients, redirects both outputs, so a consumer-independent code does exist; it is specific to its concept set. In models trained with both outputs, patching the fitted J component changes 0/1,024 counterfactual actions while patching its complement matches a full-state patch."
+        ],
+        "founderSummary": [
+          "The tested J-space therefore redirects behavior only near its own output and, at the memory position, transfers no more than an equal-rank random subspace.",
+          "Because J-space is defined by its effect on future token logits, it may instead be a vocabulary-specific readout of a deeper shared representation.",
+          "A compact subspace fitted from natural variation in the stored state, with no output gradients, redirects both outputs, so a consumer-independent code does exist; it is specific to its concept set. In models trained with both outputs, patching the fitted J component changes 0/1,024 counterfactual actions while patching its complement matches a full-state patch."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "H2MTP: Hierarchical Hyperbolic Learning with Predictive Route Contrast for Trajectory Prediction",
@@ -1967,7 +2163,21 @@
       "id": "aa2ff44fc807c",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "com/csjywu1/H2MTP. Hierarchical Scale Transmission (HST) cascades dense parent states downward via learned gates to reinforce sparse local cells without erasing local dynamics, while training-only Hyperbolic Multi-Scale Predictive Contrast (HMPC) aligns observed states with recorded continuations and repels feasible Dijkstra route alternatives across all three scales with zero inference overhead. We propose Hierarchical Hyperbolic Learning for Multi-Scale Trajectory Prediction (H2MTP), a dual-geometry framework aligning each modality with its native manifold. Single-resolution encoders face a granularity tradeoff: fine grids capture street-level detail but yield unreliable estimates under sparsity, while coarse grids stabilize estimation at the cost of obscuring local route distinctions.",
+        "engineerSummary": [
+          "com/csjywu1/H2MTP.",
+          "Hierarchical Scale Transmission (HST) cascades dense parent states downward via learned gates to reinforce sparse local cells without erasing local dynamics, while training-only Hyperbolic Multi-Scale Predictive Contrast (HMPC) aligns observed states with recorded continuations and repels feasible Dijkstra route alternatives across all three scales with zero inference overhead.",
+          "We propose Hierarchical Hyperbolic Learning for Multi-Scale Trajectory Prediction (H2MTP), a dual-geometry framework aligning each modality with its native manifold. Single-resolution encoders face a granularity tradeoff: fine grids capture street-level detail but yield unreliable estimates under sparsity, while coarse grids stabilize estimation at the cost of obscuring local route distinctions."
+        ],
+        "founderSummary": [
+          "com/csjywu1/H2MTP.",
+          "Hierarchical Scale Transmission (HST) cascades dense parent states downward via learned gates to reinforce sparse local cells without erasing local dynamics, while training-only Hyperbolic Multi-Scale Predictive Contrast (HMPC) aligns observed states with recorded continuations and repels feasible Dijkstra route alternatives across all three scales with zero inference overhead.",
+          "We propose Hierarchical Hyperbolic Learning for Multi-Scale Trajectory Prediction (H2MTP), a dual-geometry framework aligning each modality with its native manifold. Single-resolution encoders face a granularity tradeoff: fine grids capture street-level detail but yield unreliable estimates under sparsity, while coarse grids stabilize estimation at the cost of obscuring local route distinctions."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "How Gemini 4 is helping scientists accelerate their research",
@@ -2629,21 +2839,6 @@
       "addedAt": "2026-12-14T12:55:59.166Z"
     },
     {
-      "title": "Finding Your Mastery Frontier: Prerequisite Graphs for Shorter Cold-Start Placement on Generated Course Ontologies",
-      "summary": "arXiv:2612.15994v1 Announce Type: new \nAbstract: Adaptive learning systems need to place learners at useful starting points without making them repeat material they already know or advancing them beyond unmet prerequisites. We study cold-start placement on generated prerequisite graphs, where the goal is to identify the set of skills currently available for study, the learner's mastery frontier, and estimate it without prior response history. Our uncertainty-minimization question selection (UMQS) method selects each question according to its expected effect on uncertainty over this entire set, allowing one answer to clarify several possible next skills. In paired simulations on three course graphs containing 25, 72, and 34 skills, UMQS reduced average questions by 35.3%, 24.1%, and 29.1% relative to selecting among skills independently, with changes below 0.1 percentage point in prerequisite-valid release precision and frontier recall. The accompanying course-generation protocol uses a bounded evidence-driven navigator that maintains revisable structural hypotheses over source documents, chooses low-cost inspections, and supports map-reduce ontology generation for corpora beyond a single model context. Verification combines programmatic structural checks with human review. The results support UMQS as a promising operating point for efficient initial placement, though our diagnostic findings are synthetic and corpus-dependent. The prototype, source, and walkthrough are available at https://quizvid.vercel.app, https://github.com/davidcagoh/adaptive-learner, and https://youtu.be/F2JhBMiRQqU.",
-      "url": "https://arxiv.org/abs/2612.15994",
-      "publishedAt": "2026-12-12T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a4a78a4154222",
-      "relevanceScore": 8,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-12T13:57:55.957Z"
-    },
-    {
       "title": "Putting Out-of-Distribution Detection into Clinical Practice: Safeguarding ADFICE_IT Fall Risk Predictions for Underrepresented Patients",
       "summary": "arXiv:2612.17669v1 Announce Type: new \nAbstract: Purpose: To demonstrate how out-of-distribution (OOD) detection can be used in clinical practice to identify patients who differ from those represented in the development of the ADFICE_IT fall prediction model and for whom the model may provide unreliable predictions, supporting safer clinical decision-making.\n Methods: The ADFICE_IT model was originally developed using data from community-dwelling older adults and implemented in a clinical decision support system being evaluated in an ongoing clinical trial. We applied an autoencoder-based OOD detection approach to a prospectively collected external dataset of geriatric outpatients to identify patients whose characteristics differed from those of the model's development population. We then compared model discrimination, calibration, and prediction error between patients identified as underrepresented and the remaining patients. We also examined the patient characteristics associated with underrepresentation.\n Results: The model's ability to distinguish between patients who did and did not experience a fall was lower among underrepresented patients (AUC 0.55, 95% CI 0.51-0.58) than among the remaining patients (AUC 0.64, 95% CI 0.62-0.66), with poorer calibration. Prediction error increased as patients differed more from the model's development population, with the Brier score increasing from 0.18 (95% CI 0.15-0.22) to 0.26 (95% CI 0.23-0.30). Underrepresentation was associated with several patient characteristics, including incontinence medication and antiepileptic drug use, highlighting the diversity of these patients.\n Conclusion: This clinical application demonstrates how OOD detection can help identify patients who differ substantially from the development population and for whom predictions may be less reliable. By identifying these patients, OOD detection could provide an additional safeguard in clinical practice.",
       "url": "https://arxiv.org/abs/2612.17669",
@@ -2663,53 +2858,67 @@
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188610,
-      "forks": 45774,
+      "stars": 188629,
+      "forks": 45773,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 180338,
-      "forks": 22875,
+      "stars": 180393,
+      "forks": 22883,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 123371,
-      "forks": 10839,
+      "stars": 123486,
+      "forks": 10865,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 110180,
-      "forks": 17048,
+      "stars": 110217,
+      "forks": 17057,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99654,
-      "forks": 14600,
+      "stars": 99673,
+      "forks": 14605,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 95851,
-      "forks": 12891,
+      "stars": 95907,
+      "forks": 12906,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
   ],
   "jobs": [
+    {
+      "title": "Director of AI Operations",
+      "company": "AppGate Cybersecurity, Inc.",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-director-of-ai-operations-appgate-cybersecurity-inc-1139215"
+    },
+    {
+      "title": "Senior Manager, AI-Enabled Operations",
+      "company": "Tilt",
+      "location": "US Only",
+      "salary": "160k - 190k",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-ai-enabled-operations-tilt-1139157"
+    },
     {
       "title": "Senior Backend Engineer (Python), AI Platform: AI Model Services",
       "company": "GitLab",
@@ -2730,20 +2939,6 @@
       "location": "US Only",
       "salary": "Competitive",
       "url": "https://remoteOK.com/remote-jobs/remote-senior-product-manager-ai-services-cdw-1139108"
-    },
-    {
-      "title": "AI Business Architect -Global Performance Solutions",
-      "company": "Guidewire",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-ai-business-architect-global-performance-solutions-guidewire-1139100"
-    },
-    {
-      "title": "Staff Engineer AI Native Commerce",
-      "company": "Reign",
-      "location": "U.S.",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-staff-engineer-ai-native-commerce-reign-1139015"
     }
   ]
 }
