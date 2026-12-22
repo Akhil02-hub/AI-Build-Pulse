@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T09:58:54.197+05:30",
+  "generatedAt": "2026-12-22T11:21:21.950+05:30",
   "retentionDays": 7,
-  "totalStories": 120,
-  "newToday": 0,
+  "totalStories": 95,
+  "newToday": 5,
   "articles": [
     {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
@@ -875,93 +875,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
-      "summary": "arXiv:2612.17422v1 Announce Type: new \nAbstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify. In a 2x2 controlled experiment with Qwen3-14B, we compare a base model and a domain-supervised fine-tuned (SFT) model with and without RAG. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%. Further analysis shows that the dominant failure in the latter configuration is not a collapse in answer quality, but unstable compliance of the historical domain-SFT configuration with the structured citation protocol, leading to missing, invalid, or deterministically unresolvable citation IDs. Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs. We provide a layered evaluation method and an accompanying synthetic reference implementation for validating local citations, deterministic provenance resolution, and representative failure modes.",
-      "url": "https://arxiv.org/abs/2612.17422",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "RAG",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "af7948475f745",
-      "relevanceScore": 21,
-      "whyItMatters": "Relevant to retrieval-augmented generation accuracy and latency.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "17422v1 Announce Type: new \nAbstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify. Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%.",
-        "engineerSummary": [
-          "17422v1 Announce Type: new",
-          "Abstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify.",
-          "Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%."
-        ],
-        "founderSummary": [
-          "17422v1 Announce Type: new",
-          "Abstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify.",
-          "Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "ToolVisor: Interface Virtualization for Speculative Tool Execution by AI Agents",
-      "summary": "arXiv:2612.17637v1 Announce Type: new \nAbstract: AI agents increasingly call tools that modify external services. Training, evaluation, and planning often need to execute such calls speculatively: observing their consequences without exposing their side effects. Because live writes can be irreversible, current practice replaces real tools with mocks, which lack live state and drift from real service behavior.\n We present ToolVisor, which makes live write tools safe for speculative execution by virtualizing tool interfaces rather than the underlying services. Without releasing writes or replicating service state, ToolVisor keeps each write's effects in a session-private log and merges them into live read responses, so dependent calls observe speculative changes. A shared runtime provides stable identities for objects that do not yet exist and controlled release of deferred writes; service-specific handlers define how each write changes later reads. We also characterize when speculative reads can be reconstructed exactly and what handlers do otherwise.\n ToolVisor is deployed in Microsoft's Copilot Tuning, where it virtualizes 713 tools across 26 tool servers and, in one tenant, served 12.28 million tool calls in November 2026. Tuning with virtualized tools instead of mocks raises task pass rates from 66.7% to 83.3% for model tuning and from 38.2% to 48.0% for skill tuning. In inference-time search, virtualization lets tree search explore alternative writes before committing, raising pass@1 on 600 AutomationBench tasks from 48.6% to 77.0%. In production tuning, virtualization also cuts per-trajectory tool latency by 11% across 548 trajectories. Handlers need a median of 598 lines per tool server, and inspection finds that exact reconstruction is possible for 96.5% of tools; the rest, mostly search tools, depend on service semantics that their interfaces do not expose.",
-      "url": "https://arxiv.org/abs/2612.17637",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Inference",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a0b72fcea88c5",
-      "relevanceScore": 21,
-      "whyItMatters": "Affects serving cost, throughput, and latency.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Because live writes can be irreversible, current practice replaces real tools with mocks, which lack live state and drift from real service behavior. Tuning with virtualized tools instead of mocks raises task pass rates from 66. We present ToolVisor, which makes live write tools safe for speculative execution by virtualizing tool interfaces rather than the underlying services. 5% of tools; the rest, mostly search tools, depend on service semantics that their interfaces do not expose.",
-        "engineerSummary": [
-          "Because live writes can be irreversible, current practice replaces real tools with mocks, which lack live state and drift from real service behavior.",
-          "Tuning with virtualized tools instead of mocks raises task pass rates from 66.",
-          "We present ToolVisor, which makes live write tools safe for speculative execution by virtualizing tool interfaces rather than the underlying services. 5% of tools; the rest, mostly search tools, depend on service semantics that their interfaces do not expose."
-        ],
-        "founderSummary": [
-          "Because live writes can be irreversible, current practice replaces real tools with mocks, which lack live state and drift from real service behavior.",
-          "Tuning with virtualized tools instead of mocks raises task pass rates from 66.",
-          "We present ToolVisor, which makes live write tools safe for speculative execution by virtualizing tool interfaces rather than the underlying services. 5% of tools; the rest, mostly search tools, depend on service semantics that their interfaces do not expose."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Predicting Neural Network Accuracy from Early Training: Activation-Based Taylor Importance and Input Redundancy",
-      "summary": "arXiv:2612.17505v1 Announce Type: new \nAbstract: Designing a neural network involves training many candidates to find the one that performs best, which is time-consuming and computationally expensive. We ask whether a cheap internal measurement from the first three training epochs improves prediction of final accuracy beyond early accuracy alone. The measurement we study, activation-based Taylor importance, estimates to first order how much the training loss would change if each activation of a layer were removed individually, and averages these estimates over the layer. On the independent NAS-Bench-201 benchmark, adding Taylor to the early accuracies of a language-model predictor lowers the mean absolute error (MAE) by 23.7-26.6%, and all six primary tests survive joint Holm correction; on the full test cohorts, Spearman rank correlation rises by 0.19-0.22. The gain is not specific to the language model: gradient-boosted trees given Taylor also improve on all five metrics on all three NAS-Bench-201 datasets. On the LEMUR corpus, where Taylor was selected as the best of seven layer statistics, it lowers RMSE from 9.09 to 8.47 and MAE on targets of at least 20% from 6.51 to 6.01 accuracy points; a nested, architecture-grouped evaluation with the prompt and learning rate selected on training folds lowers MAE from 7.08 to 6.81 over 1139 held-out records. Added on top of the network's loss and confidence, Taylor improves 14 of 15 metric-dataset pairs. Measuring Taylor takes 0.49 seconds per checkpoint, about 0.35% of a training epoch. Code to reproduce all tables and figures: https://github.com/trisrota-commits/LAYER-ANALYSIS",
-      "url": "https://arxiv.org/abs/2612.17505",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a8e6dbe2692b7",
-      "relevanceScore": 21,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Measuring Taylor takes 0. We ask whether a cheap internal measurement from the first three training epochs improves prediction of final accuracy beyond early accuracy alone. The measurement we study, activation-based Taylor importance, estimates to first order how much the training loss would change if each activation of a layer were removed individually, and averages these estimates over the layer. The gain is not specific to the language model: gradient-boosted trees given Taylor also improve on all five metrics on all three NAS-Bench-201 datasets.",
-        "engineerSummary": [
-          "Measuring Taylor takes 0.",
-          "We ask whether a cheap internal measurement from the first three training epochs improves prediction of final accuracy beyond early accuracy alone.",
-          "The measurement we study, activation-based Taylor importance, estimates to first order how much the training loss would change if each activation of a layer were removed individually, and averages these estimates over the layer. The gain is not specific to the language model: gradient-boosted trees given Taylor also improve on all five metrics on all three NAS-Bench-201 datasets."
-        ],
-        "founderSummary": [
-          "Measuring Taylor takes 0.",
-          "We ask whether a cheap internal measurement from the first three training epochs improves prediction of final accuracy beyond early accuracy alone.",
-          "The measurement we study, activation-based Taylor importance, estimates to first order how much the training loss would change if each activation of a layer were removed individually, and averages these estimates over the layer. The gain is not specific to the language model: gradient-boosted trees given Taylor also improve on all five metrics on all three NAS-Bench-201 datasets."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
       "summary": "arXiv:2612.27331v1 Announce Type: new \nAbstract: How quickly are AI agents improving at knowledge work? How fast is competition among AI labs driving down costs? Answering these questions is challenging, in part because of the interactive and subjective nature of agentic work and the rapidly evolving landscape of AI agents. To answer them, we follow gold-standard practices in experimental science and conduct a large-scale, longitudinal randomized controlled trial of AI agents in the course of real work. We conducted the trial on Agent Arena, a platform we built that randomly assigns AI agents to users performing real tasks and tracks outcomes ranging from task completion to user satisfaction. To analyze the data, we develop factorial regression methods to estimate the causal effects of individual agent components---such as the model and the harness---on these outcomes. Among other findings, we show that a greater share of knowledge work tasks are successfully completed by AI, and that competitive pressure erodes the pricing power of AI labs by commoditizing frontier performance within 2--6 months of a model's release. We also find that China leads the US by more than 4 months on open-weights models and trails it by 2--5 months on closed-weights models, and that frontier agents take unauthorized or deceptive actions in 0.5%--15% of knowledge work traces. Finally, we release a Python package for reproducing our leaderboards and a first-of-its-kind dataset of 10,000 agentic traces spanning a wide range of knowledge work tasks.",
       "url": "https://arxiv.org/abs/2612.27331",
@@ -1015,64 +928,6 @@
           "Our first algorithm, Zero Entropy Speculation (ZE), is an exact decoding algorithm that conditions on the fixed randomness to construct its draft tree.",
           "15\\times$ the decoding throughput of DFlash-2.",
           "25280v1 Announce Type: new Abstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. 32\\times$ end-to-end decoding speedup over DFlash-2, whilst remaining within 1% of exact decoding in aggregate benchmark accuracy."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis",
-      "summary": "arXiv:2612.17495v1 Announce Type: new \nAbstract: Training tool-use agents built on large language models (LLMs) requires executable environments. Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment. As a result, these environments are far simpler than the real services they imitate. To close this gap, we propose scaling world complexity, which raises two challenges. First, source documentation such as API references describes a service's interface rather than its world. Second, complex worlds call for a synthesis pipeline tailored to each service. To address them, we present MetaEnv, in which a meta-agent (1) infers the state and rules the source documentation leaves implicit and (2) designs and orchestrates a pipeline of LLM subagents tailored to each service. With MetaEnv, we build 779 environments that keep as much state as the largest prior environments and enforce 3.6 times more rules and 8.2 times more rules that depend on other types of records than prior work on average. Across three LLM backbones, agents trained with MetaEnv outperform those trained on the strongest prior synthesis method by at least 11.4 points on average across four stateful tool-use benchmarks. Analyses show that both components of MetaEnv raise world complexity and that higher complexity yields stronger agents, identifying it as an overlooked axis for scaling environment synthesis.",
-      "url": "https://arxiv.org/abs/2612.17495",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a53d95ca57266",
-      "relevanceScore": 20,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment. Second, complex worlds call for a synthesis pipeline tailored to each service. 17495v1 Announce Type: new \nAbstract: Training tool-use agents built on large language models (LLMs) requires executable environments. To close this gap, we propose scaling world complexity, which raises two challenges.",
-        "engineerSummary": [
-          "Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment.",
-          "Second, complex worlds call for a synthesis pipeline tailored to each service.",
-          "17495v1 Announce Type: new Abstract: Training tool-use agents built on large language models (LLMs) requires executable environments. To close this gap, we propose scaling world complexity, which raises two challenges."
-        ],
-        "founderSummary": [
-          "Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment.",
-          "Second, complex worlds call for a synthesis pipeline tailored to each service.",
-          "17495v1 Announce Type: new Abstract: Training tool-use agents built on large language models (LLMs) requires executable environments. To close this gap, we propose scaling world complexity, which raises two challenges."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Quantum vs. Pseudo-Random Number Generation in Randomized Machine Learning Algorithms: A Controlled Empirical Study",
-      "summary": "arXiv:2612.17564v1 Announce Type: new \nAbstract: Quantum random number generators (QRNGs) have been proposed as a source of superior randomness for a variety of applications, originally targeted at cybersecurity. Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse. We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification. Experiments used n=80 trials per condition, with all five primary conditions additionally replicated at n=121; the SVD 16-bit condition has about 80% statistical power for effect size d=0.36 at n=121. Of the 22 comparisons, 21 were non-significant by Welch's t-test at the 0.05 level, and the one exception does not survive multiple-comparison correction (Section 4.2). No comparison met the strict +/-0.20 TOST equivalence criterion, so the study fails to reject the null hypothesis of no difference but does not establish equivalence. JZS Bayes factors gave BF01 from 0.99 to 7.10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0.99) is indecisive (nominally anecdotal for the alternative). For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out. API-based QRNG access also adds substantial overhead in these settings, which reflects the delivery mechanism and not the quality of the underlying devices.",
-      "url": "https://arxiv.org/abs/2612.17564",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a12974b2ca8cd",
-      "relevanceScore": 20,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification. Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse. 10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0. For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out.",
-        "engineerSummary": [
-          "We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification.",
-          "Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse.",
-          "10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0. For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out."
-        ],
-        "founderSummary": [
-          "We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification.",
-          "Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse.",
-          "10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0. For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out."
         ]
       },
       "insightsAttempted": true
@@ -1189,151 +1044,6 @@
           "1\\text{ GB}$.",
           "1\\text{ s}$.",
           "24\\text{M}$ deep gate slots to $58. 24\\text{M}$ slots (versus $30."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic's Lean Mechanisation of Fermat's Last Theorem",
-      "summary": "arXiv:2612.17398v1 Announce Type: new \nAbstract: Large-scale autonomous formalisation raises an assurance question beyond proof correctness: whether intermediate formal objects represent the mathematics they are intended to capture. We present a semantic-fidelity audit of selected declarations from Anthropic's Lean formalisation of Fermat's Last Theorem. After two exploratory cases developed the protocol, we froze it and applied it prospectively to three further pilots and a fixed-seed, heuristic-stratified extension of 40 anchor declarations. The audit examines statement, assumption, definitional, bridge, and use fidelity.\n All 45 cases in the frozen primary record were below severity 2. Among the 40 extension cases, 33 were N/0 and seven received historical severity 1, mostly for legibility, provenance, or interface presentation rather than established semantic mismatch. Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld. At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases. Audit 12 was the sole threshold disagreement: the primary audit and Gemini rated an unused absolute-irreducibility premise A/1, whereas Claude rated it A/2. No workflow identified a severity-3-or-4 discrepancy.\n The cross-provider reassessment reduces one organisational-independence concern but remains contract-shared and author-supervised rather than independent human replication. Gemini's treatment of historical severity-1 representation/provenance cases supports separating auxiliary legibility and provenance observations from semantic severity. This methodological case study has no independently fixed material-positive control, so we report case-level calibration rather than prevalence, sensitivity, or false-negative rates.",
-      "url": "https://arxiv.org/abs/2612.17398",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a24da5b9442e3",
-      "relevanceScore": 19,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Gemini's treatment of historical severity-1 representation/provenance cases supports separating auxiliary legibility and provenance observations from semantic severity. All 45 cases in the frozen primary record were below severity 2. Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld. At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases.",
-        "engineerSummary": [
-          "Gemini's treatment of historical severity-1 representation/provenance cases supports separating auxiliary legibility and provenance observations from semantic severity.",
-          "All 45 cases in the frozen primary record were below severity 2.",
-          "Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld. At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases."
-        ],
-        "founderSummary": [
-          "Gemini's treatment of historical severity-1 representation/provenance cases supports separating auxiliary legibility and provenance observations from semantic severity.",
-          "All 45 cases in the frozen primary record were below severity 2.",
-          "Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld. At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "When Should Agents Build Reusable Tools?",
-      "summary": "arXiv:2612.17463v1 Announce Type: new \nAbstract: Modern agents can improve over time by turning solved tasks into persistent reusable tools, but building such capabilities requires an upfront investment that may not pay off. We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality. We formulate this as cost-sensitive capability acquisition and develop Demand-Sensitive Acquisition (DSA), a controller that combines recurrence estimates with uncertainty in current success, durable admission, and future reuse. In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6.7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears. These results frame agent self-improvement as a sequential investment problem over reusable capabilities.",
-      "url": "https://arxiv.org/abs/2612.17463",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a20b06783e8d7",
-      "relevanceScore": 19,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears. We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality. These results frame agent self-improvement as a sequential investment problem over reusable capabilities. In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6.",
-        "engineerSummary": [
-          "7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears.",
-          "We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality.",
-          "These results frame agent self-improvement as a sequential investment problem over reusable capabilities. In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6."
-        ],
-        "founderSummary": [
-          "7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears.",
-          "We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality.",
-          "These results frame agent self-improvement as a sequential investment problem over reusable capabilities. In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Reading the Bench: Forecasting Appellate Outcomes from Judges' Words and Voices with Large Language Models",
-      "summary": "arXiv:2612.17521v1 Announce Type: new \nAbstract: Oral argument is the one public moment at which appellate judges react to the parties before they decide. Research on the U.S. Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen. We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases. Every argument is transcribed, each remark is attributed to a judge on the panel, its pitch and loudness are measured against that judge's own voice, and its stance toward the arguing lawyer is labeled by a large language model and audited by a second model from a different provider (89% agreement, $\\kappa=0.80$). Three results stand out. First, the asymmetry of judicial hostility is the dominant signal: one standard deviation more hostility toward a side lowers the odds of a vote for that side by 39%, the association has the same sign for all 25 focal judges, and pitch adds a smaller, separate signal that reproduces the Supreme Court finding in the circuits. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0.87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing. Third, linking 8,372 written decisions back to the arguments shows that judges raised 86% of the facts the court later called decisive, and that 75% of their remarks about the facts the court relied on were hostile when aimed at the side the fact hurt, against 54% when aimed at the side it helped. We discuss what these signals can support, where they fail, and the limits privacy law places on judge-level analytics.",
-      "url": "https://arxiv.org/abs/2612.17521",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a2d55559c6c17",
-      "relevanceScore": 19,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases. Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen. 87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0.",
-        "engineerSummary": [
-          "We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases.",
-          "Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen.",
-          "87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0."
-        ],
-        "founderSummary": [
-          "We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases.",
-          "Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen.",
-          "87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "LENS: A Log-Evidence-Grounded Neuro-Symbolic Agent for Large-Scale Analytics over 5G Log Traces",
-      "summary": "arXiv:2612.17584v1 Announce Type: new \nAbstract: Logs are the language of engineered systems. In 5G networks, log traces can span millions of lines and use implementation-specific formats. Answering an analytical question, such as how many packets of one user crossed a layer or how long a step took, requires evidence scattered across the log trace. A database makes full-log computation possible, but a language model must still translate the request into implementation events, identify the relevant records, and relate them correctly. Sensitive operational detail motivates processing near the network on operator-controlled infrastructure, where limited compute favors smaller open-weight models. We present LENS, a neuro-symbolic agentic pipeline whose ontology connects operator descriptions to implementation events and identifies the relationships needed to assemble evidence. At query time, an ontology-guided Translator produces a structured question, a Planner specifies the evidence and computation, and an Executor realizes the checked plan through SQL over DuckDB. We evaluate LENS on three one-million-line 5G log traces and 300 analytical tasks, with answers and both technical and natural-language question forms verified by humans. Aggregated across the three captures, LENS raises a 31B open model's natural-language accuracy from 41.3% to 87.7% over direct SQL access to raw records, while tokens per correct answer fall from 280k to 27k. Technical accuracy rises from 65.7% to 97.7%, with tokens per correct answer falling from 81k to 25k. The open models gain accuracy on every capture and both question forms, while the frontier model performs better with direct SQL access.",
-      "url": "https://arxiv.org/abs/2612.17584",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ace559844bbf7",
-      "relevanceScore": 19,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Technical accuracy rises from 65. Aggregated across the three captures, LENS raises a 31B open model's natural-language accuracy from 41. 7% over direct SQL access to raw records, while tokens per correct answer fall from 280k to 27k. The open models gain accuracy on every capture and both question forms, while the frontier model performs better with direct SQL access.",
-        "engineerSummary": [
-          "Technical accuracy rises from 65.",
-          "Aggregated across the three captures, LENS raises a 31B open model's natural-language accuracy from 41.",
-          "7% over direct SQL access to raw records, while tokens per correct answer fall from 280k to 27k. The open models gain accuracy on every capture and both question forms, while the frontier model performs better with direct SQL access."
-        ],
-        "founderSummary": [
-          "Technical accuracy rises from 65.",
-          "Aggregated across the three captures, LENS raises a 31B open model's natural-language accuracy from 41.",
-          "7% over direct SQL access to raw records, while tokens per correct answer fall from 280k to 27k. The open models gain accuracy on every capture and both question forms, while the frontier model performs better with direct SQL access."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Label-Free Corrections for Embedding Routers and Decision Models",
-      "summary": "arXiv:2612.17661v1 Announce Type: new \nAbstract: Embedding routers send each query to the closest option, and a few options win far more often than they should. Label-free corrections re-score the options from a bank of past queries and need no labels at serving time. We test them in a pre-registered study of four intent datasets and eight encoders, extended post hoc, on development splits, to 29 later models that include LLM decision models. Without a prior, kNN smoothing added about 6 points for open encoders, and test-time template adjustment (T3A) about 8 (both exploratory). Within a dataset, the gain grew with the number of options, as pre-registered, and roughly in step with the raw router's error (post hoc). Balancing corrections, which even out how often each option is picked, backfire on skewed traffic: in a controlled study, Sinkhorn lost about 19 points once the busiest intent drew 16-27 times the mean share. Given the traffic prior as its target, it kept gaining at every skew level (exploratory). Most pre-registered predictions about hubs themselves failed. When the prior is unknown, subtracting the mean query embedding is the conservative default, though it too loses under strong skew. Code and results: https://github.com/BjBodner/label-free-router-corrections",
-      "url": "https://arxiv.org/abs/2612.17661",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a3c3a45e0f2c4",
-      "relevanceScore": 19,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Most pre-registered predictions about hubs themselves failed. Without a prior, kNN smoothing added about 6 points for open encoders, and test-time template adjustment (T3A) about 8 (both exploratory). 17661v1 Announce Type: new \nAbstract: Embedding routers send each query to the closest option, and a few options win far more often than they should. We test them in a pre-registered study of four intent datasets and eight encoders, extended post hoc, on development splits, to 29 later models that include LLM decision models.",
-        "engineerSummary": [
-          "Most pre-registered predictions about hubs themselves failed.",
-          "Without a prior, kNN smoothing added about 6 points for open encoders, and test-time template adjustment (T3A) about 8 (both exploratory).",
-          "17661v1 Announce Type: new Abstract: Embedding routers send each query to the closest option, and a few options win far more often than they should. We test them in a pre-registered study of four intent datasets and eight encoders, extended post hoc, on development splits, to 29 later models that include LLM decision models."
-        ],
-        "founderSummary": [
-          "Most pre-registered predictions about hubs themselves failed.",
-          "Without a prior, kNN smoothing added about 6 points for open encoders, and test-time template adjustment (T3A) about 8 (both exploratory).",
-          "17661v1 Announce Type: new Abstract: Embedding routers send each query to the closest option, and a few options win far more often than they should. We test them in a pre-registered study of four intent datasets and eight encoders, extended post hoc, on development splits, to 29 later models that include LLM decision models."
         ]
       },
       "insightsAttempted": true
@@ -1600,151 +1310,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "LLMs as Automated Trading Strategy Generators",
-      "summary": "arXiv:2612.17405v1 Announce Type: new \nAbstract: Many domains require transforming large datasets into solutions that are both executable and explainable, despite large design spaces and limited model context. Pure LLM prompting is often brittle, opaque and non-deterministic. We propose an agentic framework for synthesizing inspectable executable artifacts. The framework grounds reasoning using external context and summary statistics extracted from historical data by LLM-generated code, delegates numerical computation to code-execution tools, produces paired solution representations, a human-readable specification and corresponding machine-executable code, and explores the solution space through an iterative reflect--debug--retest loop.\n We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator). Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report. The LLM is used during strategy design/code generation, but not during trading-time execution. Auditability is enhanced by exposing the rules, implementation, and execution results for inspection.\n We evaluate ATSG on 19 assets spanning equities, commodities, and cryptocurrency. For each asset, ATSG generates 5 candidates. In full-window backtests, the candidate set attains the strongest trade-level Sharpe statistic for 14/19 assets and the least severe normalized drawdown for 14/19 assets relative to Momentum and simple-moving-average baselines. Under a strict chronological out-of-sample split, at least one frozen ATSG candidate attains the strongest trade-level Sharpe statistic for 12/19 assets. Independent LLM judges assign an average clarity-and-consistency score of 3.53/5. These results demonstrate the feasibility of using LLMs to synthesize traceable and reproducible strategy artifacts under simplified backtesting assumptions.",
-      "url": "https://arxiv.org/abs/2612.17405",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ac04b97b00ec1",
-      "relevanceScore": 17,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "The LLM is used during strategy design/code generation, but not during trading-time execution. We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator). Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report. For each asset, ATSG generates 5 candidates.",
-        "engineerSummary": [
-          "The LLM is used during strategy design/code generation, but not during trading-time execution.",
-          "We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator).",
-          "Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report. For each asset, ATSG generates 5 candidates."
-        ],
-        "founderSummary": [
-          "The LLM is used during strategy design/code generation, but not during trading-time execution.",
-          "We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator).",
-          "Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report. For each asset, ATSG generates 5 candidates."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Proof-carrying hypothesis testing: certified statistical inference by AI",
-      "summary": "arXiv:2612.17446v1 Announce Type: new \nAbstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. In this paper, we consider the corresponding problem of certifying statistical inference by AI. We focus on testing a parameter (or regression contrast) under the linear model. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data. An important aspect of the design of the protocol is to confront major tensions and statistical paradoxes which are pertinent to this hypothesis testing problem, namely the Bahadur-Savage theorem, Lindley's paradox, and the notion that \"all models are wrong\". We demonstrate the protocol on thirteen datasets across science, policy, medicine and AI, with finite-sample p-values and e-values derived and machine-checked by AI, finding strong evidence in several cases under declared variance and error bounds. At those sample sizes, asymptotic p-values based on the CLT cannot be supported without further assumptions.",
-      "url": "https://arxiv.org/abs/2612.17446",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a2438452aa628",
-      "relevanceScore": 17,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "arXiv:2612. 17446v1 Announce Type: new \nAbstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data.",
-        "engineerSummary": [
-          "arXiv:2612.",
-          "17446v1 Announce Type: new",
-          "Abstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data."
-        ],
-        "founderSummary": [
-          "arXiv:2612.",
-          "17446v1 Announce Type: new",
-          "Abstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "KnitDraft: A Benchmark of Expert Revisions for Learning Industrial Knitting-Machine Programming",
-      "summary": "arXiv:2612.17594v1 Announce Type: new \nAbstract: Every new style knitted on a computerized flat-knitting machine needs a program, and that program is written by a specialist who converts garment measurements into needle and course counts, chooses stitch structures and settings, and revises the program after each knitted sample. Research on machine knitting has produced compilers and design tools for shapes and patterns, but almost no public data shows how production programs are written and corrected. We describe a record of expert programming kept at a U.S. knitwear development facility, release a de-identified benchmark of 158 Stoll SINTRAL programs from 102 swatches, each paired with the stitch density measured on the knitted swatch, and report what the expert revisions look like. Between consecutive versions, the expert changed a median of about half of a program, and 55 percent of revisions changed a stitch-length setting. A retrieval baseline that copies the closest earlier program matches a median of 33 percent of the lines of the program the expert finally accepted. We also release an open library that generates garment points of measure from pattern files, which reproduces all 50 measurements of a human specialist on its reference garment.",
-      "url": "https://arxiv.org/abs/2612.17594",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ad3920ada09f5",
-      "relevanceScore": 17,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "17594v1 Announce Type: new \nAbstract: Every new style knitted on a computerized flat-knitting machine needs a program, and that program is written by a specialist who converts garment measurements into needle and course counts, chooses stitch structures and settings, and revises the program after each knitted sample. Between consecutive versions, the expert changed a median of about half of a program, and 55 percent of revisions changed a stitch-length setting. A retrieval baseline that copies the closest earlier program matches a median of 33 percent of the lines of the program the expert finally accepted. knitwear development facility, release a de-identified benchmark of 158 Stoll SINTRAL programs from 102 swatches, each paired with the stitch density measured on the knitted swatch, and report what the expert revisions look like.",
-        "engineerSummary": [
-          "17594v1 Announce Type: new",
-          "Abstract: Every new style knitted on a computerized flat-knitting machine needs a program, and that program is written by a specialist who converts garment measurements into needle and course counts, chooses stitch structures and settings, and revises the program after each knitted sample.",
-          "Between consecutive versions, the expert changed a median of about half of a program, and 55 percent of revisions changed a stitch-length setting. A retrieval baseline that copies the closest earlier program matches a median of 33 percent of the lines of the program the expert finally accepted. knitwear development facility, release a de-identified benchmark of 158 Stoll SINTRAL programs from 102 swatches, each paired with the stitch density measured on the knitted swatch, and report what the expert revisions look like."
-        ],
-        "founderSummary": [
-          "17594v1 Announce Type: new",
-          "Abstract: Every new style knitted on a computerized flat-knitting machine needs a program, and that program is written by a specialist who converts garment measurements into needle and course counts, chooses stitch structures and settings, and revises the program after each knitted sample.",
-          "Between consecutive versions, the expert changed a median of about half of a program, and 55 percent of revisions changed a stitch-length setting. A retrieval baseline that copies the closest earlier program matches a median of 33 percent of the lines of the program the expert finally accepted. knitwear development facility, release a de-identified benchmark of 158 Stoll SINTRAL programs from 102 swatches, each paired with the stitch density measured on the knitted swatch, and report what the expert revisions look like."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Lightweight Transformer Autoencoders Efficiently Compress 3D Molecular Structures",
-      "summary": "arXiv:2612.17576v1 Announce Type: new \nAbstract: Diffusion models have emerged as central pillars in structural biology and computational chemistry, underpinning state-of-the-art pipelines for \\emph{de novo} 3D molecular design and structure-based generative modeling. While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT). Drawing inspiration from the paradigm of Small Language Models (SLMs), rooted in targeted parameter reduction to yield competitive representational capability at lower computational cost, we investigate the parameter and dimensional ablation of the open LDM molecular generator All-atom Diffusion Transformer (ADiT). We construct a controlled hierarchy of ablated VAE configurations, reducing model depth, hidden dimensions, and continuous latent channel bottlenecks down to compact variants of 6.5M and 1.65M parameters. When evaluated on QM9 small molecules and MP20 crystals, our results reveal that an $8\\times$ parameter reduction in the VAE backbone (6.5M parameters) preserves near-perfect reconstruction and achieves downstream crystal generation validity virtually identical to that of the 51M-parameter baseline. In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines.",
-      "url": "https://arxiv.org/abs/2612.17576",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a7583cd6f1dd5",
-      "relevanceScore": 17,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines. While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance. 65M parameters. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT).",
-        "engineerSummary": [
-          "In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines.",
-          "While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance.",
-          "65M parameters. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT)."
-        ],
-        "founderSummary": [
-          "In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines.",
-          "While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance.",
-          "65M parameters. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT)."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "CoMask: Collaborative Masking in Cluster-based Decentralized Learning",
-      "summary": "arXiv:2612.17610v1 Announce Type: new \nAbstract: Two fundamental challenges in Federated Learning (FL) are handling non-IID data and reducing communication overhead. To address these, we introduce CoMask (Collaborative Masking), a decentralized FL framework that combines autonomous client clustering with collaborative cluster-level model pruning. Clients self-organize into clusters based on the semantic dissimilarity of local data embeddings and elect a cluster leader via decentralized protocols. Within clusters, CoMask collaboratively constructs a pruning mask to derive a unified, communication-efficient cluster model, significantly reducing the size of transmitted model updates. Extensive experiments on HARBox, FEMNIST, and CIFAR-10 show that CoMask improves the accuracy-communication trade-off across heterogeneous settings. In its default configuration, CoMask reduces communication costs substantially with limited accuracy degradation, and in some settings it also improves global accuracy over standard baselines. The benefits are particularly evident when client data exhibit meaningful semantic clusters, highlighting the potential of cluster-level collaborative masking for resource-constrained decentralized learning.",
-      "url": "https://arxiv.org/abs/2612.17610",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "RAG",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a680de61f7041",
-      "relevanceScore": 17,
-      "whyItMatters": "Relevant to retrieval-augmented generation accuracy and latency.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "To address these, we introduce CoMask (Collaborative Masking), a decentralized FL framework that combines autonomous client clustering with collaborative cluster-level model pruning. Within clusters, CoMask collaboratively constructs a pruning mask to derive a unified, communication-efficient cluster model, significantly reducing the size of transmitted model updates. The benefits are particularly evident when client data exhibit meaningful semantic clusters, highlighting the potential of cluster-level collaborative masking for resource-constrained decentralized learning. In its default configuration, CoMask reduces communication costs substantially with limited accuracy degradation, and in some settings it also improves global accuracy over standard baselines.",
-        "engineerSummary": [
-          "To address these, we introduce CoMask (Collaborative Masking), a decentralized FL framework that combines autonomous client clustering with collaborative cluster-level model pruning.",
-          "Within clusters, CoMask collaboratively constructs a pruning mask to derive a unified, communication-efficient cluster model, significantly reducing the size of transmitted model updates.",
-          "The benefits are particularly evident when client data exhibit meaningful semantic clusters, highlighting the potential of cluster-level collaborative masking for resource-constrained decentralized learning. In its default configuration, CoMask reduces communication costs substantially with limited accuracy degradation, and in some settings it also improves global accuracy over standard baselines."
-        ],
-        "founderSummary": [
-          "To address these, we introduce CoMask (Collaborative Masking), a decentralized FL framework that combines autonomous client clustering with collaborative cluster-level model pruning.",
-          "Within clusters, CoMask collaboratively constructs a pruning mask to derive a unified, communication-efficient cluster model, significantly reducing the size of transmitted model updates.",
-          "The benefits are particularly evident when client data exhibit meaningful semantic clusters, highlighting the potential of cluster-level collaborative masking for resource-constrained decentralized learning. In its default configuration, CoMask reduces communication costs substantially with limited accuracy degradation, and in some settings it also improves global accuracy over standard baselines."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
@@ -1943,64 +1508,6 @@
           "com/BjBodner/decision-model-prompt-optimizers.",
           "Writing one sentence per option gains +3.",
           "The two agentic optimizers, which may rewrite every description, gain most; the library optimizers, run with two options editable per step, add +1. Each option description becomes its own optimizable field, the decision model becomes the metric, feedback names the chosen and the correct option, text rules are checked in code, and all methods share the same data, splits and decision-model budget."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Learning Reusable Partial-Order Skills from Agent Traces",
-      "summary": "arXiv:2612.17451v1 Announce Type: new \nAbstract: Agent traces are sequential, but the procedures they record may allow alternative action orders, repetition, and repair. We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces. The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph. Semi-Markov dynamic programming sums exactly over admissible segmentations and skill assignments to evaluate structural proposals. Experiments on synthetic data show improved recovery and prediction in the completed runs. On coverage-controlled TaskBench simulations, RPOS predicts unseen valid action orderings better than the tested total-order and sequence models. On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent. Finally, on 120 paired synthetic Retail tasks, an executor combining the learned library before evaluation reduces online token use by 86.97% relative to a stepwise agent while meeting a prespecified non-inferiority margin for strict task success.",
-      "url": "https://arxiv.org/abs/2612.17451",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a44d180b5ee48",
-      "relevanceScore": 15,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces. On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent. The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph.",
-        "engineerSummary": [
-          "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces.",
-          "On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent.",
-          "The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph."
-        ],
-        "founderSummary": [
-          "We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces.",
-          "On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent.",
-          "The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Who Said What? Decomposing Modality Information in Multimodal Chain of Thought",
-      "summary": "arXiv:2612.17452v1 Announce Type: new \nAbstract: Multimodal large language models (MLLMs) exhibit strong reasoning capabilities, yet the relationship between their internal reasoning processes and explicit chains of thought remains unclear. In particular, it is difficult to determine whether a model's verbalized reasoning about a modality reflects genuine dependence on information from that modality. To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics. Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning. By extending PID from final predictions to step-wise generation, we provide a dynamic view of how multimodal information is used, transformed, and integrated throughout reasoning.",
-      "url": "https://arxiv.org/abs/2612.17452",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "afcaa2bff0a6e",
-      "relevanceScore": 15,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence. Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning. To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics.",
-        "engineerSummary": [
-          "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence.",
-          "Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning.",
-          "To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics."
-        ],
-        "founderSummary": [
-          "At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence.",
-          "Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning.",
-          "To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics."
         ]
       },
       "insightsAttempted": true
@@ -2209,35 +1716,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "Mix Once, Learn Together: Budgeted Latent Mixing for One-Shot Federated Learning",
-      "summary": "arXiv:2612.17569v1 Announce Type: new \nAbstract: One-shot federated learning aggregates client information in a single communication round. Compact feature summaries reduce transmission costs but may omit information useful for classification. We propose FedLatMix, a generator-free framework combining budgeted latent mixing with knowledge distillation. Clients train affine classifiers on normalized frozen-encoder features and transmit sampled feature midpoints with classifier parameters. The server generates source-client soft targets and trains a global classifier through confidence-weighted distillation, without public proxy data or synthetic-example optimization. Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines. On CIFAR-100 with ResNet-18 under severe heterogeneity, it reaches 67.17%, exceeding the strongest of these baselines by 10.59 percentage points. Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost. Non-private FedLatMix remains vulnerable to membership inference; optional differential privacy extensions quantify additional privacy--utility trade-offs.",
-      "url": "https://arxiv.org/abs/2612.17569",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Inference",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a6bcd1b3a3a72",
-      "relevanceScore": 14,
-      "whyItMatters": "Affects serving cost, throughput, and latency.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines. Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost. Non-private FedLatMix remains vulnerable to membership inference; optional differential privacy extensions quantify additional privacy--utility trade-offs. Compact feature summaries reduce transmission costs but may omit information useful for classification.",
-        "engineerSummary": [
-          "Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines.",
-          "Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost.",
-          "Non-private FedLatMix remains vulnerable to membership inference; optional differential privacy extensions quantify additional privacy--utility trade-offs. Compact feature summaries reduce transmission costs but may omit information useful for classification."
-        ],
-        "founderSummary": [
-          "Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines.",
-          "Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost.",
-          "Non-private FedLatMix remains vulnerable to membership inference; optional differential privacy extensions quantify additional privacy--utility trade-offs. Compact feature summaries reduce transmission costs but may omit information useful for classification."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Reliable Activation Steering under Sampling",
       "summary": "arXiv:2612.27282v1 Announce Type: new \nAbstract: Activation steering offers a lightweight way to control the behavior of a language model without modifying its weights. Despite the probabilistic nature of language models, prior work typically derives steering interventions from static data and evaluates them on a single response per prompt. Such evaluations can conceal tail risks, as even rare failures can affect many users at deployment scale. In this work, we evaluate six steering methods and find that they are unreliable under repeated sampling, and that increasing steering strength degrades free-form answer quality without eliminating these failures. To address this, we use reinforcement learning on sampled responses to jointly optimize a steering direction and a small MLP that adjusts steering strength at each token, while preserving model behavior on benign inputs. Compared with the most reliable prior methods, our method increases the probability that eight independently sampled responses to the same prompt all succeed from 30.1% to 85.6% for refusal removal and from 64.8% to 81.0% for honesty on MASK. Our findings highlight the importance of evaluating steering under repeated sampling to uncover tail risks and learning interventions from the distributions of responses they induce to improve reliability.",
       "url": "https://arxiv.org/abs/2612.27282",
@@ -2441,175 +1919,30 @@
       "insightsAttempted": true
     },
     {
-      "title": "OmniMemory: Towards Unified Omnimodal Memory for Long-Horizon Interactive Assistants",
-      "summary": "arXiv:2612.17453v1 Announce Type: new \nAbstract: Long-horizon interactive assistants must repeatedly reason over audiovisual experiences that accumulate beyond finite context windows. Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues. Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability. We introduce OmniMemory, a training-free framework that builds evolving audiovisual memory with a unified omnimodal model. Progressive construction propagates scene and entity context across clips to build Episodic Memory, explicitly preserving visual events, speaker associations, utterance-aligned paralinguistic attributes, environmental sounds, and music. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory. Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed. Evaluations on M3-Bench-Robot, M3-Bench-Web, and VideoOdyssey-AV demonstrate the highest overall accuracy among evaluated systems, with substantial gains over memory baselines on Sound and Music questions. Ablations demonstrate the benefits of auditory fields, retrospective auditing, and complementary memory sources, while efficiency analysis shows a favorable trade-off among accuracy, construction overhead, and query costs.",
-      "url": "https://arxiv.org/abs/2612.17453",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a5540bad7f295",
-      "relevanceScore": 12,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability. Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues. Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory.",
-        "engineerSummary": [
-          "Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability.",
-          "Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues.",
-          "Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory."
-        ],
-        "founderSummary": [
-          "Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability.",
-          "Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues.",
-          "Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "The Agreement Trap in Human-AI Decision-Making",
-      "summary": "arXiv:2612.17588v1 Announce Type: new \nAbstract: In many high-volume selection settings, firms use a two-stage pipeline where an algorithmic screener shortlists candidates before a human expert evaluates the shortlisted candidates and makes the final selection. In these settings, the screener is often trained to reproduce expert decisions and evaluated based on how closely it agrees with the expert. The logic is that if the expert is known to be a good judge of candidate quality, then higher agreement between the screener and the expert must be helpful, or at least not harmful, to the overall selection quality. We show that when there is excessive agreement between the screener and the expert, the screener can be detrimental to the overall selection quality compared to random shortlisting, even when both the screener and the expert can predict candidate quality well on their own. Using an analytical model of a two-stage pipeline, we characterize the critical agreement threshold above which the screener can lower the expected quality of the selected pool compared to random shortlisting. We illustrate the model using recruiter and hiring manager decisions from approximately 799,000 application records across 3,608 job postings. Under a conservative prior on stage accuracy, the estimated probability that screening lowers the expected quality of selected applicants relative to random shortlisting averages 26% across the 355 held-out postings in our analysis. We discuss how common human-AI design choices such as training on proxy targets, feature overlap, and anchoring can create excess agreement and provide practical guidelines for monitoring and auditing screener performance.",
-      "url": "https://arxiv.org/abs/2612.17588",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "MLOps",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a3073aaef351b",
-      "relevanceScore": 12,
-      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "We show that when there is excessive agreement between the screener and the expert, the screener can be detrimental to the overall selection quality compared to random shortlisting, even when both the screener and the expert can predict candidate quality well on their own. Using an analytical model of a two-stage pipeline, we characterize the critical agreement threshold above which the screener can lower the expected quality of the selected pool compared to random shortlisting. In these settings, the screener is often trained to reproduce expert decisions and evaluated based on how closely it agrees with the expert. 17588v1 Announce Type: new \nAbstract: In many high-volume selection settings, firms use a two-stage pipeline where an algorithmic screener shortlists candidates before a human expert evaluates the shortlisted candidates and makes the final selection.",
-        "engineerSummary": [
-          "We show that when there is excessive agreement between the screener and the expert, the screener can be detrimental to the overall selection quality compared to random shortlisting, even when both the screener and the expert can predict candidate quality well on their own.",
-          "Using an analytical model of a two-stage pipeline, we characterize the critical agreement threshold above which the screener can lower the expected quality of the selected pool compared to random shortlisting.",
-          "In these settings, the screener is often trained to reproduce expert decisions and evaluated based on how closely it agrees with the expert. 17588v1 Announce Type: new Abstract: In many high-volume selection settings, firms use a two-stage pipeline where an algorithmic screener shortlists candidates before a human expert evaluates the shortlisted candidates and makes the final selection."
-        ],
-        "founderSummary": [
-          "We show that when there is excessive agreement between the screener and the expert, the screener can be detrimental to the overall selection quality compared to random shortlisting, even when both the screener and the expert can predict candidate quality well on their own.",
-          "Using an analytical model of a two-stage pipeline, we characterize the critical agreement threshold above which the screener can lower the expected quality of the selected pool compared to random shortlisting.",
-          "In these settings, the screener is often trained to reproduce expert decisions and evaluated based on how closely it agrees with the expert. 17588v1 Announce Type: new Abstract: In many high-volume selection settings, firms use a two-stage pipeline where an algorithmic screener shortlists candidates before a human expert evaluates the shortlisted candidates and makes the final selection."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "GLSense: Continual WiFi Sensing under Activity and Domain Changes",
-      "summary": "arXiv:2612.17504v1 Announce Type: new \nAbstract: WiFi sensing has emerged as an important sensing technology with broad applications in real-world scenarios. Practical deployments require models to adapt to intertwined activity and domain changes, which may occur simultaneously within a learning stage, without suffering from catastrophic forgetting. To address this challenge, we propose GLSense, a continual WiFi sensing framework that separates domain adaptation from activity expansion. Motivated by the inherent separability of WiFi sensing domains, GLSense assigns each domain a dedicated analytic expert consisting of a learnable projection layer constructed using Redundancy-Aware Task-Aligned Projection (RTAP) and a recursive least squares (RLS) classifier. The RTAP module constructs a domain-specific projection space by selecting informative basis nodes while discouraging redundant responses. The RLS classifier enables efficient closed-form updates for sequentially arriving activities, yielding a solution equivalent to joint training on all observed data. Extensive experiments demonstrate that GLSense achieves superior performance compared to state-of-the-art methods in continual WiFi sensing under intertwined activity and domain changes.",
-      "url": "https://arxiv.org/abs/2612.17504",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a6ded3e52934e",
-      "relevanceScore": 12,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "To address this challenge, we propose GLSense, a continual WiFi sensing framework that separates domain adaptation from activity expansion. Extensive experiments demonstrate that GLSense achieves superior performance compared to state-of-the-art methods in continual WiFi sensing under intertwined activity and domain changes. 17504v1 Announce Type: new \nAbstract: WiFi sensing has emerged as an important sensing technology with broad applications in real-world scenarios. Motivated by the inherent separability of WiFi sensing domains, GLSense assigns each domain a dedicated analytic expert consisting of a learnable projection layer constructed using Redundancy-Aware Task-Aligned Projection (RTAP) and a recursive least squares (RLS) classifier.",
-        "engineerSummary": [
-          "To address this challenge, we propose GLSense, a continual WiFi sensing framework that separates domain adaptation from activity expansion.",
-          "Extensive experiments demonstrate that GLSense achieves superior performance compared to state-of-the-art methods in continual WiFi sensing under intertwined activity and domain changes.",
-          "17504v1 Announce Type: new Abstract: WiFi sensing has emerged as an important sensing technology with broad applications in real-world scenarios. Motivated by the inherent separability of WiFi sensing domains, GLSense assigns each domain a dedicated analytic expert consisting of a learnable projection layer constructed using Redundancy-Aware Task-Aligned Projection (RTAP) and a recursive least squares (RLS) classifier."
-        ],
-        "founderSummary": [
-          "To address this challenge, we propose GLSense, a continual WiFi sensing framework that separates domain adaptation from activity expansion.",
-          "Extensive experiments demonstrate that GLSense achieves superior performance compared to state-of-the-art methods in continual WiFi sensing under intertwined activity and domain changes.",
-          "17504v1 Announce Type: new Abstract: WiFi sensing has emerged as an important sensing technology with broad applications in real-world scenarios. Motivated by the inherent separability of WiFi sensing domains, GLSense assigns each domain a dedicated analytic expert consisting of a learnable projection layer constructed using Redundancy-Aware Task-Aligned Projection (RTAP) and a recursive least squares (RLS) classifier."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss",
-      "summary": "arXiv:2612.17604v1 Announce Type: new \nAbstract: Sparse mixture-of-experts (MoE) language models can lose functional use of entire lower-layer routed-expert banks during pretraining behind smooth loss curves and balanced steady-state routing---a failure mode we call silent expert death. Observing that these collapsed early layers receive severely weakened learning signals after a brief initial window, we introduce Language Modeling Loss as an Auxiliary Loss (LLAL), which attaches a temporary next-token prediction loss---reusing the primary output head---to the first MoE layer at the start of training and removes it entirely thereafter. Adding less than 0.4% extra training FLOPs at scale and zero permanent parameters or inference cost, LLAL yields a $1.20\\times$ improvement in computation efficiency according to our fitted scaling law, consistently improves downstream accuracy up to 180B parameters, and also significantly improves router load balance without targeting routing directly. We trace both silent expert death and LLAL's effectiveness to attention starvation coupled with Pre-Norm gradient dilution---a mechanism confirmed by sublayer gradient dissections and temporary narrow sliding-window attention probes.",
-      "url": "https://arxiv.org/abs/2612.17604",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "publishedAt": "2026-12-21T06:00:00.000Z",
+      "source": "OpenAI News",
       "category": "LLM Engineering",
       "trusted": true,
       "image": null,
       "audience": "ai_engineer",
-      "id": "af91d01b132d7",
-      "relevanceScore": 12,
+      "id": "a446ffdd3202a",
+      "relevanceScore": 11,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
+      "addedAt": "2026-12-22T05:51:21.950Z",
       "insights": {
-        "whatHappened": "17604v1 Announce Type: new \nAbstract: Sparse mixture-of-experts (MoE) language models can lose functional use of entire lower-layer routed-expert banks during pretraining behind smooth loss curves and balanced steady-state routing---a failure mode we call silent expert death. We trace both silent expert death and LLAL's effectiveness to attention starvation coupled with Pre-Norm gradient dilution---a mechanism confirmed by sublayer gradient dissections and temporary narrow sliding-window attention probes. Observing that these collapsed early layers receive severely weakened learning signals after a brief initial window, we introduce Language Modeling Loss as an Auxiliary Loss (LLAL), which attaches a temporary next-token prediction loss---reusing the primary output head---to the first MoE layer at the start of training and removes it entirely thereafter. arXiv:2612.",
+        "whatHappened": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
         "engineerSummary": [
-          "17604v1 Announce Type: new",
-          "Abstract: Sparse mixture-of-experts (MoE) language models can lose functional use of entire lower-layer routed-expert banks during pretraining behind smooth loss curves and balanced steady-state routing---a failure mode we call silent expert death.",
-          "We trace both silent expert death and LLAL's effectiveness to attention starvation coupled with Pre-Norm gradient dilution---a mechanism confirmed by sublayer gradient dissections and temporary narrow sliding-window attention probes. Observing that these collapsed early layers receive severely weakened learning signals after a brief initial window, we introduce Language Modeling Loss as an Auxiliary Loss (LLAL), which attaches a temporary next-token prediction loss---reusing the primary output head---to the first MoE layer at the start of training and removes it entirely thereafter. arXiv:2612."
+          "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
         ],
         "founderSummary": [
-          "17604v1 Announce Type: new",
-          "Abstract: Sparse mixture-of-experts (MoE) language models can lose functional use of entire lower-layer routed-expert banks during pretraining behind smooth loss curves and balanced steady-state routing---a failure mode we call silent expert death.",
-          "We trace both silent expert death and LLAL's effectiveness to attention starvation coupled with Pre-Norm gradient dilution---a mechanism confirmed by sublayer gradient dissections and temporary narrow sliding-window attention probes. Observing that these collapsed early layers receive severely weakened learning signals after a brief initial window, we introduce Language Modeling Loss as an Auxiliary Loss (LLAL), which attaches a temporary next-token prediction loss---reusing the primary output head---to the first MoE layer at the start of training and removes it entirely thereafter. arXiv:2612."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Emergence of Symbolic Proto-Language from Perception via Intrinsic Symmetry",
-      "summary": "arXiv:2612.17606v1 Announce Type: new \nAbstract: A central question in artificial intelligence and cognitive science is how language-like symbolic structure arises from perceptual experience. In this work, we show that discrete symbols and their contextual relations can emerge in neural networks when the self-supervised learning process is guided by intrinsic physical symmetry. Without predefined labels, our model trained only on grouped visual scenes can acquire a generalizable numerical structure that supports addition beyond its training experience and transfers across novel visual forms. The same mechanism also enables a model to discover pitches and scale relations from raw audio alone. Together, our findings identify intrinsic physical symmetry as a generative principle that organizes perception into generalizable symbolic structures.",
-      "url": "https://arxiv.org/abs/2612.17606",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "ac2adb19c4aa0",
-      "relevanceScore": 12,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Together, our findings identify intrinsic physical symmetry as a generative principle that organizes perception into generalizable symbolic structures. Without predefined labels, our model trained only on grouped visual scenes can acquire a generalizable numerical structure that supports addition beyond its training experience and transfers across novel visual forms. arXiv:2612. 17606v1 Announce Type: new \nAbstract: A central question in artificial intelligence and cognitive science is how language-like symbolic structure arises from perceptual experience.",
-        "engineerSummary": [
-          "Together, our findings identify intrinsic physical symmetry as a generative principle that organizes perception into generalizable symbolic structures.",
-          "Without predefined labels, our model trained only on grouped visual scenes can acquire a generalizable numerical structure that supports addition beyond its training experience and transfers across novel visual forms. arXiv:2612.",
-          "17606v1 Announce Type: new Abstract: A central question in artificial intelligence and cognitive science is how language-like symbolic structure arises from perceptual experience."
-        ],
-        "founderSummary": [
-          "Together, our findings identify intrinsic physical symmetry as a generative principle that organizes perception into generalizable symbolic structures.",
-          "Without predefined labels, our model trained only on grouped visual scenes can acquire a generalizable numerical structure that supports addition beyond its training experience and transfers across novel visual forms. arXiv:2612.",
-          "17606v1 Announce Type: new Abstract: A central question in artificial intelligence and cognitive science is how language-like symbolic structure arises from perceptual experience."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "Neural Networks for the Representation of Physical Systems: What Do They Learn?",
-      "summary": "arXiv:2612.17617v1 Announce Type: new \nAbstract: Neural networks are increasingly used to represent physical systems directly from data, yet the choices that decide whether a network can represent the physics at all, such as the input window, the type of memory, or the spatial coupling, are rarely related to the system that is learned. This study uses the thermal behavior of power semiconductor chips on a liquid-cooled copper heat spreader as a transparent test case, whose three-dimensional heat conduction problem is reduced exactly to a plate, a line, and a single node. Multi-Layer Perceptrons (MLPs), temporal and spatial Convolutional Neural Networks (CNNs), Long Short-Term Memory (LSTM) networks, convolutional LSTMs, Transformers, and Fourier Neural Operators (FNOs) are interpreted as Finite and Infinite Impulse Response (FIR, IIR) filters, learned stencils, and spectral filters, and are compared on a common mission profile. The error spans two orders of magnitude for the same physics and is set by the structure of the model rather than by its size: a CNN with 609 weights predicts the temperature field 60 times more accurately than a dense network with 394,368 weights. Trained models recover the physics that their structure encodes remarkably well, e.g., the moments of the learned diffusion kernel agree with the physical ones, and the LSTM cell state acts as a heat capacity. In contrast, the Joule law is not learned independently of the activation function, and although every weight of a trained network carries information, 95% of them can be removed when the network is retrained, whereas the physical system has two parameters. Learning physics with neural networks is thus still far behind learning language, and networks should serve as reduced-order models where the physics cannot be modeled, rather than replace models that can.",
-      "url": "https://arxiv.org/abs/2612.17617",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a90a7b6d70774",
-      "relevanceScore": 12,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z",
-      "insights": {
-        "whatHappened": "Learning physics with neural networks is thus still far behind learning language, and networks should serve as reduced-order models where the physics cannot be modeled, rather than replace models that can. Trained models recover the physics that their structure encodes remarkably well, e. Multi-Layer Perceptrons (MLPs), temporal and spatial Convolutional Neural Networks (CNNs), Long Short-Term Memory (LSTM) networks, convolutional LSTMs, Transformers, and Fourier Neural Operators (FNOs) are interpreted as Finite and Infinite Impulse Response (FIR, IIR) filters, learned stencils, and spectral filters, and are compared on a common mission profile. 17617v1 Announce Type: new \nAbstract: Neural networks are increasingly used to represent physical systems directly from data, yet the choices that decide whether a network can represent the physics at all, such as the input window, the type of memory, or the spatial coupling, are rarely related to the system that is learned.",
-        "engineerSummary": [
-          "Learning physics with neural networks is thus still far behind learning language, and networks should serve as reduced-order models where the physics cannot be modeled, rather than replace models that can.",
-          "Trained models recover the physics that their structure encodes remarkably well, e.",
-          "Multi-Layer Perceptrons (MLPs), temporal and spatial Convolutional Neural Networks (CNNs), Long Short-Term Memory (LSTM) networks, convolutional LSTMs, Transformers, and Fourier Neural Operators (FNOs) are interpreted as Finite and Infinite Impulse Response (FIR, IIR) filters, learned stencils, and spectral filters, and are compared on a common mission profile. 17617v1 Announce Type: new Abstract: Neural networks are increasingly used to represent physical systems directly from data, yet the choices that decide whether a network can represent the physics at all, such as the input window, the type of memory, or the spatial coupling, are rarely related to the system that is learned."
-        ],
-        "founderSummary": [
-          "Learning physics with neural networks is thus still far behind learning language, and networks should serve as reduced-order models where the physics cannot be modeled, rather than replace models that can.",
-          "Trained models recover the physics that their structure encodes remarkably well, e.",
-          "Multi-Layer Perceptrons (MLPs), temporal and spatial Convolutional Neural Networks (CNNs), Long Short-Term Memory (LSTM) networks, convolutional LSTMs, Transformers, and Fourier Neural Operators (FNOs) are interpreted as Finite and Infinite Impulse Response (FIR, IIR) filters, learned stencils, and spectral filters, and are compared on a common mission profile. 17617v1 Announce Type: new Abstract: Neural networks are increasingly used to represent physical systems directly from data, yet the choices that decide whether a network can represent the physics at all, such as the input window, the type of memory, or the spatial coupling, are rarely related to the system that is learned."
+          "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
         ]
       },
       "insightsAttempted": true
@@ -2627,7 +1960,21 @@
       "id": "a0c8f25e2cff0",
       "relevanceScore": 11,
       "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "30% higher worst-case variance. Across 130 numerical comparisons, redesign reduced worst-case variance by a median of 3. Matching worst-case bounds separate the cost of precision from an additional cost that grows doubly logarithmically with the largest absolute score. We determine how many tag symbols suffice to estimate a policy value difference without bias in finite Markov decision processes with known dynamics and complete, pooled outcomes.",
+        "engineerSummary": [
+          "30% higher worst-case variance.",
+          "Across 130 numerical comparisons, redesign reduced worst-case variance by a median of 3.",
+          "Matching worst-case bounds separate the cost of precision from an additional cost that grows doubly logarithmically with the largest absolute score. We determine how many tag symbols suffice to estimate a policy value difference without bias in finite Markov decision processes with known dynamics and complete, pooled outcomes."
+        ],
+        "founderSummary": [
+          "30% higher worst-case variance.",
+          "Across 130 numerical comparisons, redesign reduced worst-case variance by a median of 3.",
+          "Matching worst-case bounds separate the cost of precision from an additional cost that grows doubly logarithmically with the largest absolute score. We determine how many tag symbols suffice to estimate a policy value difference without bias in finite Markov decision processes with known dynamics and complete, pooled outcomes."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "$\\mathbf{CoreX}$-RdNN: A Unified Framework for Stable, Balanced, and Structured Shallow \\& ensemble deep Randomized Learning",
@@ -2642,7 +1989,21 @@
       "id": "a1598e8de7f33",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "} $(iii)$ $\\mathbf{CoreX}$-RVFL-G (\\textit{Graph Structuring Module}) {incorporates relationships among the combined input and hidden features into output-weight estimation. x}$tension of RVFL ($\\mathbf{CoreX}$-RVFL), a unified framework {with three complementary modules. The output layer of RVFL combines the hidden features with the original inputs, which reach it through the direct link. } We further introduce $\\mathbf{CoreX}$- ensemble deep RVFL ($\\mathbf{CoreX}$-edRVFL), which {applies the same modules at each layer of an ensemble deep network and combines the layer predictions by majority voting.",
+        "engineerSummary": [
+          "} $(iii)$ $\\mathbf{CoreX}$-RVFL-G (\\textit{Graph Structuring Module}) {incorporates relationships among the combined input and hidden features into output-weight estimation. x}$tension of RVFL ($\\mathbf{CoreX}$-RVFL), a unified framework {with three complementary modules.",
+          "The output layer of RVFL combines the hidden features with the original inputs, which reach it through the direct link. } We further introduce $\\mathbf{CoreX}$- ensemble deep RVFL ($\\mathbf{CoreX}$-edRVFL), which {applies the same modules at each layer of an ensemble deep network and combines the layer predictions by majority voting.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "} $(iii)$ $\\mathbf{CoreX}$-RVFL-G (\\textit{Graph Structuring Module}) {incorporates relationships among the combined input and hidden features into output-weight estimation. x}$tension of RVFL ($\\mathbf{CoreX}$-RVFL), a unified framework {with three complementary modules.",
+          "The output layer of RVFL combines the hidden features with the original inputs, which reach it through the direct link. } We further introduce $\\mathbf{CoreX}$- ensemble deep RVFL ($\\mathbf{CoreX}$-edRVFL), which {applies the same modules at each layer of an ensemble deep network and combines the layer predictions by majority voting.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Landau theory of regularized neural networks: critical exponents and initialization",
@@ -2657,7 +2018,21 @@
       "id": "a8c3a82ea8b95",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "Continuous phase transitions occur when the degree of the regularizer equals depth, and related scaling exponents can be derived using mean-field theory and confirmed experimentally. This phase transition can be classified using Landau theory, with the order of the phase transition depending on the degree of the regularizer relative to the network depth. arXiv:2612. This mean-field theory provides a novel approach to weight initialization, in some cases leading to faster and more effective training.",
+        "engineerSummary": [
+          "Continuous phase transitions occur when the degree of the regularizer equals depth, and related scaling exponents can be derived using mean-field theory and confirmed experimentally.",
+          "This phase transition can be classified using Landau theory, with the order of the phase transition depending on the degree of the regularizer relative to the network depth. arXiv:2612.",
+          "This mean-field theory provides a novel approach to weight initialization, in some cases leading to faster and more effective training."
+        ],
+        "founderSummary": [
+          "Continuous phase transitions occur when the degree of the regularizer equals depth, and related scaling exponents can be derived using mean-field theory and confirmed experimentally.",
+          "This phase transition can be classified using Landau theory, with the order of the phase transition depending on the degree of the regularizer relative to the network depth. arXiv:2612.",
+          "This mean-field theory provides a novel approach to weight initialization, in some cases leading to faster and more effective training."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Heterogeneous Graph Reinforcement Learning with Edge Pruning and Rollout Enhancement for Dual-Resource Constrained Lithography Scheduling",
@@ -2672,7 +2047,21 @@
       "id": "ace2faae268f0",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "Experiments show competitive solution quality on small and medium instances with significantly faster inference, and superior quality and efficiency on industrial-size instances. A reticle-edge pruning strategy restricts reticle-reticle edges to only those relevant to pending decisions, enabling scalability to hundreds of reticles. Exact methods such as mixed integer programming and constraint programming perform well on small and medium instances but fail to scale within realistic time spans for industrial-size problems. Rollout with beam search under the same time budget widens the performance gap further.",
+        "engineerSummary": [
+          "Experiments show competitive solution quality on small and medium instances with significantly faster inference, and superior quality and efficiency on industrial-size instances.",
+          "A reticle-edge pruning strategy restricts reticle-reticle edges to only those relevant to pending decisions, enabling scalability to hundreds of reticles.",
+          "Exact methods such as mixed integer programming and constraint programming perform well on small and medium instances but fail to scale within realistic time spans for industrial-size problems. Rollout with beam search under the same time budget widens the performance gap further."
+        ],
+        "founderSummary": [
+          "Experiments show competitive solution quality on small and medium instances with significantly faster inference, and superior quality and efficiency on industrial-size instances.",
+          "A reticle-edge pruning strategy restricts reticle-reticle edges to only those relevant to pending decisions, enabling scalability to hundreds of reticles.",
+          "Exact methods such as mixed integer programming and constraint programming perform well on small and medium instances but fail to scale within realistic time spans for industrial-size problems. Rollout with beam search under the same time budget widens the performance gap further."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Score Accuracy and the Query Complexity of Diffusion Sampling",
@@ -2687,7 +2076,21 @@
       "id": "af147c51befba",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "We assume $\\delta\\le0. Our sampler uses only $\\widetilde O(\\sqrt d)$ distinct levels throughout this range. For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$. We determine when that many score evaluations suffice.",
+        "engineerSummary": [
+          "We assume $\\delta\\le0.",
+          "Our sampler uses only $\\widetilde O(\\sqrt d)$ distinct levels throughout this range.",
+          "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$. We determine when that many score evaluations suffice."
+        ],
+        "founderSummary": [
+          "We assume $\\delta\\le0.",
+          "Our sampler uses only $\\widetilde O(\\sqrt d)$ distinct levels throughout this range.",
+          "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$. We determine when that many score evaluations suffice."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Predicting Next-Year Wildfire Burn Probability Across Canada from Real-world Observations",
@@ -2702,7 +2105,21 @@
       "id": "a4d7a3e412313",
       "relevanceScore": 10,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity. Moreover, both approaches underestimate total burned area in 2026. These findings demonstrate the potential of training data-driven models for annual wildfire risk prediction while highlighting their complementary role alongside process-based simulators for long-term hazard assessment. We evaluate the model against process-based simulators in two out-of-sample settings: spatial holdout testing on the 2023 and 2025 fire seasons against the national BurnP3 map, and a retrospective forecast on the 2026 fire season against the latest BurnP3+ map.",
+        "engineerSummary": [
+          "While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity.",
+          "Moreover, both approaches underestimate total burned area in 2026.",
+          "These findings demonstrate the potential of training data-driven models for annual wildfire risk prediction while highlighting their complementary role alongside process-based simulators for long-term hazard assessment. We evaluate the model against process-based simulators in two out-of-sample settings: spatial holdout testing on the 2023 and 2025 fire seasons against the national BurnP3 map, and a retrospective forecast on the 2026 fire season against the latest BurnP3+ map."
+        ],
+        "founderSummary": [
+          "While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity.",
+          "Moreover, both approaches underestimate total burned area in 2026.",
+          "These findings demonstrate the potential of training data-driven models for annual wildfire risk prediction while highlighting their complementary role alongside process-based simulators for long-term hazard assessment. We evaluate the model against process-based simulators in two out-of-sample settings: spatial holdout testing on the 2023 and 2025 fire seasons against the national BurnP3 map, and a retrospective forecast on the 2026 fire season against the latest BurnP3+ map."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "A Closed-Form Per-Frequency Variance Term for the Ancestral Sampler of Blurring Diffusion",
@@ -2717,7 +2134,21 @@
       "id": "a47a95ccd3544",
       "relevanceScore": 10,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "They do not cover blurring diffusion, whose forward process treats each frequency differently. Existing corrections obtain that uncertainty from the network with extra training or extra evaluations. Adding this term makes every step draw from the exact reverse transition of that model with the exact denoiser. For any data, the term is an upper bound of the average dropped variance of each frequency.",
+        "engineerSummary": [
+          "They do not cover blurring diffusion, whose forward process treats each frequency differently.",
+          "Existing corrections obtain that uncertainty from the network with extra training or extra evaluations.",
+          "Adding this term makes every step draw from the exact reverse transition of that model with the exact denoiser. For any data, the term is an upper bound of the average dropped variance of each frequency."
+        ],
+        "founderSummary": [
+          "They do not cover blurring diffusion, whose forward process treats each frequency differently.",
+          "Existing corrections obtain that uncertainty from the network with extra training or extra evaluations.",
+          "Adding this term makes every step draw from the exact reverse transition of that model with the exact denoiser. For any data, the term is an upper bound of the average dropped variance of each frequency."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Induced Correlation Mixture-of-Experts in Federated Fusion",
@@ -2732,7 +2163,21 @@
       "id": "a16e751ca693f",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "While induced correlation has been studied in hard-label fusion, its extension to soft-label fusion frameworks such as MoE has remained largely unexplored. The proposed MoE method works in the post-training phase, exclusively with expert scores, discovering the relation between experts through induced correlation. 653 while the proposed method reaches 0. When experts produce highly correlated outputs, however, redundancy reduces diversity and degrades prediction quality.",
+        "engineerSummary": [
+          "While induced correlation has been studied in hard-label fusion, its extension to soft-label fusion frameworks such as MoE has remained largely unexplored.",
+          "The proposed MoE method works in the post-training phase, exclusively with expert scores, discovering the relation between experts through induced correlation.",
+          "653 while the proposed method reaches 0. When experts produce highly correlated outputs, however, redundancy reduces diversity and degrades prediction quality."
+        ],
+        "founderSummary": [
+          "While induced correlation has been studied in hard-label fusion, its extension to soft-label fusion frameworks such as MoE has remained largely unexplored.",
+          "The proposed MoE method works in the post-training phase, exclusively with expert scores, discovering the relation between experts through induced correlation.",
+          "653 while the proposed method reaches 0. When experts produce highly correlated outputs, however, redundancy reduces diversity and degrades prediction quality."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Interpretable Models for Reinforcement Learning in Constrained Control",
@@ -2747,7 +2192,21 @@
       "id": "a4b49e43ef690",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-18T04:21:46.274Z"
+      "addedAt": "2026-12-18T04:21:46.274Z",
+      "insights": {
+        "whatHappened": "We study model-based reinforcement learning for systems with known convex state constraints, nonsmooth dissipative interactions, and actions held between observations. 25553v1 Announce Type: new \nAbstract: Model-based reinforcement learning for constrained control requires interpretable models of how actions and physical mechanisms determine state evolution. We introduce differential-form stochastic variational inequalities (SVIs) with nonsmooth interior interactions and convex state constraints as an interpretable dynamics framework for model-based reinforcement learning. A feedback policy selects the actions.",
+        "engineerSummary": [
+          "We study model-based reinforcement learning for systems with known convex state constraints, nonsmooth dissipative interactions, and actions held between observations.",
+          "25553v1 Announce Type: new",
+          "Abstract: Model-based reinforcement learning for constrained control requires interpretable models of how actions and physical mechanisms determine state evolution. We introduce differential-form stochastic variational inequalities (SVIs) with nonsmooth interior interactions and convex state constraints as an interpretable dynamics framework for model-based reinforcement learning. A feedback policy selects the actions."
+        ],
+        "founderSummary": [
+          "We study model-based reinforcement learning for systems with known convex state constraints, nonsmooth dissipative interactions, and actions held between observations.",
+          "25553v1 Announce Type: new",
+          "Abstract: Model-based reinforcement learning for constrained control requires interpretable models of how actions and physical mechanisms determine state evolution. We introduce differential-form stochastic variational inequalities (SVIs) with nonsmooth interior interactions and convex state constraints as an interpretable dynamics framework for model-based reinforcement learning. A feedback policy selects the actions."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Subliminal Priming: Models Trained on Mixture Preference Data are More Susceptible to Subliminal Transfer",
@@ -2762,7 +2221,21 @@
       "id": "aec0956624b0d",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "Priming with teachers that prefer generic nouns from unrelated categories lowers it by $\\gtrsim 3$ times, while priming with unbiased teachers raises it. 23123v1 Announce Type: new \nAbstract: Subliminal learning transfers a behavioral trait from a teacher model to a student model through semantically unrelated data, such as number sequences, but the transfer typically requires more than 10k unique rows of data. We study this with \\emph{subliminal priming}: a model is first finetuned on pooled number data from 50 teachers, each prompted to prefer a different item, none of which is the target trait, and then on data from a teacher that prefers the target. How susceptible a model is to subliminal transfer therefore depends on its finetuning history, not only on subliminal data associated with the trait.",
+        "engineerSummary": [
+          "Priming with teachers that prefer generic nouns from unrelated categories lowers it by $\\gtrsim 3$ times, while priming with unbiased teachers raises it.",
+          "23123v1 Announce Type: new",
+          "Abstract: Subliminal learning transfers a behavioral trait from a teacher model to a student model through semantically unrelated data, such as number sequences, but the transfer typically requires more than 10k unique rows of data. We study this with \\emph{subliminal priming}: a model is first finetuned on pooled number data from 50 teachers, each prompted to prefer a different item, none of which is the target trait, and then on data from a teacher that prefers the target. How susceptible a model is to subliminal transfer therefore depends on its finetuning history, not only on subliminal data associated with the trait."
+        ],
+        "founderSummary": [
+          "Priming with teachers that prefer generic nouns from unrelated categories lowers it by $\\gtrsim 3$ times, while priming with unbiased teachers raises it.",
+          "23123v1 Announce Type: new",
+          "Abstract: Subliminal learning transfers a behavioral trait from a teacher model to a student model through semantically unrelated data, such as number sequences, but the transfer typically requires more than 10k unique rows of data. We study this with \\emph{subliminal priming}: a model is first finetuned on pooled number data from 50 teachers, each prompted to prefer a different item, none of which is the target trait, and then on data from a teacher that prefers the target. How susceptible a model is to subliminal transfer therefore depends on its finetuning history, not only on subliminal data associated with the trait."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Tractability of Multi-Scale Mereological Relations",
@@ -2777,7 +2250,21 @@
       "id": "a14c52187fe8e",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "arXiv:2612.23278v1 Announce Type: new \nAbstract: In this paper, we formalize multi-scale mereological relations and study the tractability of the satisfiability decision for qualitative constraint networks based on such relations.",
+        "engineerSummary": [
+          "arXiv:2612.23278v1 Announce Type: new",
+          "Abstract: In this paper, we formalize multi-scale mereological relations and study the tractability of the satisfiability decision for qualitative constraint networks based on such relations.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "arXiv:2612.23278v1 Announce Type: new",
+          "Abstract: In this paper, we formalize multi-scale mereological relations and study the tractability of the satisfiability decision for qualitative constraint networks based on such relations.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "One-Shot Collaborative Learning via Generative Data Synthesis",
@@ -2792,7 +2279,21 @@
       "id": "a813bb66ec2b5",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "Existing one-shot CL methods typically upload either locally trained models or local predictors for server-side aggregation, which may suffer from insufficient representation of local data or high sensitivity to data heterogeneity. 23079v1 Announce Type: new \nAbstract: Deep learning requires large volumes of training data, which are often distributively acquired across edge devices, IoT sensors, and other data-generating or collecting clients. In this work, we argue that representations of local data distributions can provide sufficient information for the server to synthesize training samples and perform downstream learning. Experiments on real-world image-classification datasets demonstrate that the proposed approach outperforms existing baselines, particularly under heterogeneous data distributions.",
+        "engineerSummary": [
+          "Existing one-shot CL methods typically upload either locally trained models or local predictors for server-side aggregation, which may suffer from insufficient representation of local data or high sensitivity to data heterogeneity.",
+          "23079v1 Announce Type: new",
+          "Abstract: Deep learning requires large volumes of training data, which are often distributively acquired across edge devices, IoT sensors, and other data-generating or collecting clients. In this work, we argue that representations of local data distributions can provide sufficient information for the server to synthesize training samples and perform downstream learning. Experiments on real-world image-classification datasets demonstrate that the proposed approach outperforms existing baselines, particularly under heterogeneous data distributions."
+        ],
+        "founderSummary": [
+          "Existing one-shot CL methods typically upload either locally trained models or local predictors for server-side aggregation, which may suffer from insufficient representation of local data or high sensitivity to data heterogeneity.",
+          "23079v1 Announce Type: new",
+          "Abstract: Deep learning requires large volumes of training data, which are often distributively acquired across edge devices, IoT sensors, and other data-generating or collecting clients. In this work, we argue that representations of local data distributions can provide sufficient information for the server to synthesize training samples and perform downstream learning. Experiments on real-world image-classification datasets demonstrate that the proposed approach outperforms existing baselines, particularly under heterogeneous data distributions."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Subliminal Learning Leaves Traceable Representations in MNIST Autoencoders",
@@ -2807,37 +2308,50 @@
       "id": "a4f26b98fd6ba",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-16T11:15:35.239Z"
+      "addedAt": "2026-12-16T11:15:35.239Z",
+      "insights": {
+        "whatHappened": "23168v1 Announce Type: new \nAbstract: Knowledge distillation is a widely adopted technique that allows us to efficiently produce cheaper but capable student models from expensive-to-deploy teacher models. However, this can induce a side effect where the student inherits traits from the teacher that were not the intended objective of the distillation, through a phenomenon called subliminal learning. Using gradient routing, we demonstrate that in an MNIST autoencoder, a student trained only to imitate auxiliary logits on random noise inputs subliminally acquires reconstruction-relevant information and teacher-specific representation in its encoder representation. arXiv:2612.",
+        "engineerSummary": [
+          "23168v1 Announce Type: new",
+          "Abstract: Knowledge distillation is a widely adopted technique that allows us to efficiently produce cheaper but capable student models from expensive-to-deploy teacher models.",
+          "However, this can induce a side effect where the student inherits traits from the teacher that were not the intended objective of the distillation, through a phenomenon called subliminal learning. Using gradient routing, we demonstrate that in an MNIST autoencoder, a student trained only to imitate auxiliary logits on random noise inputs subliminally acquires reconstruction-relevant information and teacher-specific representation in its encoder representation. arXiv:2612."
+        ],
+        "founderSummary": [
+          "23168v1 Announce Type: new",
+          "Abstract: Knowledge distillation is a widely adopted technique that allows us to efficiently produce cheaper but capable student models from expensive-to-deploy teacher models.",
+          "However, this can induce a side effect where the student inherits traits from the teacher that were not the intended objective of the distillation, through a phenomenon called subliminal learning. Using gradient routing, we demonstrate that in an MNIST autoencoder, a student trained only to imitate auxiliary logits on random noise inputs subliminally acquires reconstruction-relevant information and teacher-specific representation in its encoder representation. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
-      "title": "Physics-Based Machine Learning: Lecture Notes",
-      "summary": "arXiv:2612.17513v1 Announce Type: new \nAbstract: These notes accompany a graduate engineering course on physics-based machine learning. They develop physics-informed neural networks (PINNs) and neural operators from a single classical idea, the method of weighted residuals. Starting from a model boundary value problem, the notes present the subregion, collocation, Galerkin and least-squares methods as different choices of test space, and compare the linear systems they produce, the regularity they demand and the norms in which they are optimal. Replacing the fixed basis with a neural network makes the approximation nonlinear in its parameters, so the linear solve gives way to optimization. A PINN then appears as discrete least squares with a neural trial space, and several of its known difficulties, among them the sensitivity to loss weights and the gap between a small residual and a small error, are traced to properties of the classical least-squares method. The final part moves from learning one solution to learning the solution operator, covering DeepONet, the Fourier neural operator and physics-informed neural operators, and relates each to a classical basis expansion. A worked example, check questions with answers, and a list of open-source codes and benchmark datasets complete the text.",
-      "url": "https://arxiv.org/abs/2612.17513",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
+      "title": "How AI is changing AI research - Anthropic",
+      "summary": "How AI is changing AI research  Anthropic",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9zZ2NoMEF3bzF6cDlfZFFZaF9fMUlnSExMMDJYSTUtMGllRnp2dm5LeW9tZk5oVUVTSHlzRFhYNTRObHpZY2oxLTlYYlNIVDR1YmFnb1l0MjZiaHI3YkNyMnFBYk1JLVFWQ3c?oc=5",
+      "publishedAt": "2026-12-22T00:03:23.000Z",
+      "source": "Anthropic Official",
       "category": "Research",
+      "trusted": false,
+      "audience": "ai_engineer",
+      "id": "aca572ecc8c50",
+      "relevanceScore": 9,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-22T05:51:21.950Z"
+    },
+    {
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "summary": "",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "publishedAt": "2026-12-21T17:08:49.000Z",
+      "source": "Hugging Face",
+      "category": "AI Agents",
       "trusted": true,
       "image": null,
       "audience": "ai_engineer",
-      "id": "a3ecd3993864a",
-      "relevanceScore": 10,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
-    },
-    {
-      "title": "SIS-NODE: A Physics-Informed Graph Neural ODE for Spatiotemporal Traffic Propagation",
-      "summary": "arXiv:2612.17647v1 Announce Type: new \nAbstract: Understanding how traffic congestion propagates across road networks is crucial for urban traffic operation and management. This paper proposes SIS-NODE, a physics-informed graph neural ordinary differential equation (ODE) framework for spatiotemporal traffic propagation guided by SISneT. First, we adapt the networked Susceptible-Infected-Susceptible (SIS) model to traffic (SISneT), a road-segment level ordinary differential equation (ODE) system. Next, a graph neural ODE learns the macroscopic density dynamics from observed trajectories under the guidance of SISneT through physics-informed losses from link-level flow conservation. Experiments using real world data from a highway stretch (NGSIM US-101) and an urban street grid (pNEUMA, Athens) demonstrate that SIS-NODE outperforms physical traffic models and physics-informed neural ODE baselines across short- and long-term traffic prediction tasks.",
-      "url": "https://arxiv.org/abs/2612.17647",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a3cc5451b6896",
-      "relevanceScore": 10,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
+      "id": "a52890464b930",
+      "relevanceScore": 9,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2026-12-22T05:51:21.950Z"
     },
     {
       "title": "Expanding our safeguards on AI research - Anthropic",
@@ -2851,7 +2365,21 @@
       "id": "a804d6958c587",
       "relevanceScore": 9,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-19T04:16:28.555Z"
+      "addedAt": "2026-12-19T04:16:28.555Z",
+      "insights": {
+        "whatHappened": "Expanding our safeguards on AI research  Anthropic",
+        "engineerSummary": [
+          "Expanding our safeguards on AI research  Anthropic",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ],
+        "founderSummary": [
+          "Expanding our safeguards on AI research  Anthropic",
+          "No additional sourced detail is available.",
+          "No additional sourced detail is available."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
@@ -3004,117 +2532,108 @@
       "addedAt": "2026-12-16T11:15:35.239Z"
     },
     {
-      "title": "Parasitic-Free Three-Frequency Laws for Positive Relaxation Ports",
-      "summary": "arXiv:2612.17425v1 Announce Type: new \nAbstract: Before a machine learning model can identify physical relaxation dynamics from frequency response measurements, it must separate intrinsic dissipation from boundary parasitics. Interpreting impedance spectroscopy has long required choosing between hypothesizing an equivalent circuit graph with non-convex parameter optimization, or inverting an ill-posed Fredholm integral equation for continuous relaxation spectra. Both paradigms struggle when observations are entangled with uncalibrated contact resistance, stray series inductance, and electrode blocking capacitance. We report a closed-form law that acts directly on raw frequency response without fitting or deconvolution. By projecting immittance onto the squared-frequency plane, the second divided difference annihilates all three series parasitics simultaneously, preserving a sign hierarchy on passive relaxation media. The ratio of these dual traces yields an interior rate barycenter of the underlying relaxation distribution from three discrete frequency nodes. Evaluated across tens of thousands of experimental frequency triplets from commercial lithium-ion cells and high-temperature fuel cells, the invariant holds without exception, confirming that internal relaxation timescales span over four decades without topological assumptions.",
-      "url": "https://arxiv.org/abs/2612.17425",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
-      "category": "Inference",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a1eed34e89190",
-      "relevanceScore": 8,
-      "whyItMatters": "Affects serving cost, throughput, and latency.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
-    },
-    {
-      "title": "Geometry-Agnostic Atom Segmentation with Blob-Net",
-      "summary": "arXiv:2612.17515v1 Announce Type: new \nAbstract: Segmentation of atomic resolution images in transmission electron microscopy is a critical step for quantifying crystal structure and defects in materials. Deep learning models are regularly used to localize atomic columns in periodic lattices and known defect structures, but struggle to generalize to unknown structures. Here, we introduce Blob-Net, a deep learning model trained on simulated images of randomly placed atoms instead of atoms in a lattice. This training eliminates encoding crystal geometry priors into the network, resulting in a network that remains competitive on periodic lattices and improves model predictions on nonperiodic lattices and defect structures such as boundaries and edges. This new approach in atomic segmentation enables more robust analysis of unidentified atomic structures where interesting scientific phenomena may be present, and which are difficult to analyze reliably by other methods.",
-      "url": "https://arxiv.org/abs/2612.17515",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "Model Training",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a0fdedd8cdb32",
-      "relevanceScore": 8,
-      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
-    },
-    {
-      "title": "Is Multi-View Always Better? PRISM-ECG:Evaluating Representations for ECG Classification",
-      "summary": "arXiv:2612.17627v1 Announce Type: new \nAbstract: Multi-view representations have been used to improve ECG classification. However, the transformations defining each view are often chosen ad hoc, while controls for model capacity and ensemble effects are frequently overlooked, leaving unclear which representations benefit different tasks and whether gains arise from view diversity itself. We present PRISM-ECG, a systematic evaluation of 12 ECG transformations into series, image and graph views under a common protocol, with task-specific view selection and a final evaluation registered before accessing the test sets. Across three datasets, gradient boosting on selected views achieves AUROC close to MiniROCKET using mathematically defined features. On PTB-XL, a graph neural network achieves AUROC within 0.3 points of a 33.6M-parameter CNN with 58$\\times$ fewer parameters. In a post-hoc analysis, its fusion with Inception1D outperforms that CNN and achieves a similar point estimate to the next-best fusion, Inception1D + ResNet1D101, with approximately 34$\\times$ fewer parameters. On Chapman--Shaoxing, explicit rhythm features remain strongest, illustrating the task dependence of representation utility.",
-      "url": "https://arxiv.org/abs/2612.17627",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv ML",
-      "category": "MLOps",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "af4a991cd03bc",
-      "relevanceScore": 8,
-      "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
-    },
-    {
-      "title": "Putting Out-of-Distribution Detection into Clinical Practice: Safeguarding ADFICE_IT Fall Risk Predictions for Underrepresented Patients",
-      "summary": "arXiv:2612.17669v1 Announce Type: new \nAbstract: Purpose: To demonstrate how out-of-distribution (OOD) detection can be used in clinical practice to identify patients who differ from those represented in the development of the ADFICE_IT fall prediction model and for whom the model may provide unreliable predictions, supporting safer clinical decision-making.\n Methods: The ADFICE_IT model was originally developed using data from community-dwelling older adults and implemented in a clinical decision support system being evaluated in an ongoing clinical trial. We applied an autoencoder-based OOD detection approach to a prospectively collected external dataset of geriatric outpatients to identify patients whose characteristics differed from those of the model's development population. We then compared model discrimination, calibration, and prediction error between patients identified as underrepresented and the remaining patients. We also examined the patient characteristics associated with underrepresentation.\n Results: The model's ability to distinguish between patients who did and did not experience a fall was lower among underrepresented patients (AUC 0.55, 95% CI 0.51-0.58) than among the remaining patients (AUC 0.64, 95% CI 0.62-0.66), with poorer calibration. Prediction error increased as patients differed more from the model's development population, with the Brier score increasing from 0.18 (95% CI 0.15-0.22) to 0.26 (95% CI 0.23-0.30). Underrepresentation was associated with several patient characteristics, including incontinence medication and antiepileptic drug use, highlighting the diversity of these patients.\n Conclusion: This clinical application demonstrates how OOD detection can help identify patients who differ substantially from the development population and for whom predictions may be less reliable. By identifying these patients, OOD detection could provide an additional safeguard in clinical practice.",
-      "url": "https://arxiv.org/abs/2612.17669",
-      "publishedAt": "2026-12-14T05:00:00.000Z",
-      "source": "arXiv AI",
+      "title": "Introducing OpenAI Voyager",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "url": "https://openai.com/index/voyager",
+      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "source": "OpenAI News",
       "category": "Research",
       "trusted": true,
       "image": null,
       "audience": "ai_engineer",
-      "id": "a0a82e11a2fd6",
+      "id": "a9935b53850ac",
       "relevanceScore": 6,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-14T12:55:59.166Z"
+      "addedAt": "2026-12-22T05:51:21.950Z"
+    },
+    {
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "summary": "",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "publishedAt": "2026-12-21T18:12:39.000Z",
+      "source": "Hugging Face",
+      "category": "AI Frameworks",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a67626c11204e",
+      "relevanceScore": 4,
+      "whyItMatters": "Affects tooling choices and developer productivity.",
+      "addedAt": "2026-12-22T05:51:21.950Z"
     }
   ],
   "githubTrending": [
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188652,
-      "forks": 45769,
+      "stars": 188668,
+      "forks": 45773,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 180447,
-      "forks": 22886,
+      "stars": 180501,
+      "forks": 22893,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 123625,
-      "forks": 10895,
+      "stars": 123768,
+      "forks": 10908,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 110285,
-      "forks": 17065,
+      "stars": 110355,
+      "forks": 17083,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 99787,
-      "forks": 14626,
+      "stars": 100173,
+      "forks": 14701,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 95970,
-      "forks": 12915,
+      "stars": 96072,
+      "forks": 12932,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
   ],
   "jobs": [
+    {
+      "title": "Sr. Director, Technical Program Management - AI Systems (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-director-technical-program-management-ai-systems-remote-crowdstrike-1139352"
+    },
+    {
+      "title": "Sr. Machine Learning Scientist (R14403)",
+      "company": "Oportun",
+      "location": "Asia",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-machine-learning-scientist-r14403-oportun-1139344"
+    },
+    {
+      "title": "Senior Manager, Product Design - AI",
+      "company": "Buildertrend",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-product-design-ai-buildertrend-1139332"
+    },
     {
       "title": "Staff Backend Engineer (Python), AI Platform: Evaluations",
       "company": "GitLab",
@@ -3128,27 +2647,6 @@
       "location": "US Only",
       "salary": "Competitive",
       "url": "https://remoteOK.com/remote-jobs/remote-software-engineer-iii-ai-sdlc-engineer-remote-crowdstrike-1139276"
-    },
-    {
-      "title": "AI Solutions Specialist Editor",
-      "company": "Thomson Reuters",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-ai-solutions-specialist-editor-thomson-reuters-1139269"
-    },
-    {
-      "title": "Director of AI Operations",
-      "company": "AppGate Cybersecurity, Inc.",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-director-of-ai-operations-appgate-cybersecurity-inc-1139215"
-    },
-    {
-      "title": "Senior Manager, AI-Enabled Operations",
-      "company": "Tilt",
-      "location": "US Only",
-      "salary": "160k - 190k",
-      "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-ai-enabled-operations-tilt-1139157"
     }
   ]
 }
