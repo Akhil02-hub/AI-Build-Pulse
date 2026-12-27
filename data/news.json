@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T10:26:22.000+05:30",
+  "generatedAt": "2026-12-27T10:14:43.370+05:30",
   "retentionDays": 7,
   "totalStories": 82,
-  "newToday": 60,
+  "newToday": 30,
   "articles": [
     {
       "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
@@ -858,7 +858,21 @@
       "id": "a4d1f5dbdad84",
       "relevanceScore": 17,
       "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "39907v1 Announce Type: new \nAbstract: Geospatial agents can execute valid tool calls yet answer the wrong question. Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures.",
+        "engineerSummary": [
+          "39907v1 Announce Type: new",
+          "Abstract: Geospatial agents can execute valid tool calls yet answer the wrong question.",
+          "Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures."
+        ],
+        "founderSummary": [
+          "39907v1 Announce Type: new",
+          "Abstract: Geospatial agents can execute valid tool calls yet answer the wrong question.",
+          "Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "A Policy-Driven Automated Red-Teaming Framework for Large Language Models",
@@ -873,7 +887,21 @@
       "id": "af4a325a1a09b",
       "relevanceScore": 17,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "We introduce the Policy-driven Automated Red-teaming Framework (PARF), which defines automated red-teaming in four stages: objective generation, prompt generation, attack construction, and response assessment. We compare seven generation configurations and four interaction strategies (one single-turn and three multi-turn) on five safety policies and three target models. We measure attack success rate (ASR), prompt diversity, and attacker-side token cost, and report target-side tokens separately. The single-turn strategy TAP reaches 85-88% ASR on every target and exceeds the three multi-turn strategies on each, while the ASR of Petri varies 18x across targets, so a method ranking measured on one target does not transfer.",
+        "engineerSummary": [
+          "We introduce the Policy-driven Automated Red-teaming Framework (PARF), which defines automated red-teaming in four stages: objective generation, prompt generation, attack construction, and response assessment.",
+          "We compare seven generation configurations and four interaction strategies (one single-turn and three multi-turn) on five safety policies and three target models.",
+          "We measure attack success rate (ASR), prompt diversity, and attacker-side token cost, and report target-side tokens separately. The single-turn strategy TAP reaches 85-88% ASR on every target and exceeds the three multi-turn strategies on each, while the ASR of Petri varies 18x across targets, so a method ranking measured on one target does not transfer."
+        ],
+        "founderSummary": [
+          "We introduce the Policy-driven Automated Red-teaming Framework (PARF), which defines automated red-teaming in four stages: objective generation, prompt generation, attack construction, and response assessment.",
+          "We compare seven generation configurations and four interaction strategies (one single-turn and three multi-turn) on five safety policies and three target models.",
+          "We measure attack success rate (ASR), prompt diversity, and attacker-side token cost, and report target-side tokens separately. The single-turn strategy TAP reaches 85-88% ASR on every target and exceeds the three multi-turn strategies on each, while the ASR of Petri varies 18x across targets, so a method ranking measured on one target does not transfer."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Reveal Policies in Diffusion Language Models",
@@ -975,7 +1003,21 @@
       "id": "ae54dbea89503",
       "relevanceScore": 15,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Before the observed optimum, selected fits often remain increasing beyond the fitting window. Remarkably, three functional forms give near-best fits on all curves across ten fields. These traditions remain largely disconnected, particularly where an optimum is followed by declining performance. Letting their recommended sizes extend farther can increase performance loss.",
+        "engineerSummary": [
+          "Before the observed optimum, selected fits often remain increasing beyond the fitting window.",
+          "Remarkably, three functional forms give near-best fits on all curves across ten fields.",
+          "These traditions remain largely disconnected, particularly where an optimum is followed by declining performance. Letting their recommended sizes extend farther can increase performance loss."
+        ],
+        "founderSummary": [
+          "Before the observed optimum, selected fits often remain increasing beyond the fitting window.",
+          "Remarkably, three functional forms give near-best fits on all curves across ten fields.",
+          "These traditions remain largely disconnected, particularly where an optimum is followed by declining performance. Letting their recommended sizes extend farther can increase performance loss."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate",
@@ -1135,7 +1177,21 @@
       "id": "a5e0240a49340",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Thermodynamically, saving multiplications often requires larger cancelling weights, so standard $L_2$ decay favors schoolbook matrix multiplication, whereas deeper per-unit factorization favors fewer products beyond an exact crossover proved across all 7-product $2\\times 2$ schemes. In bilinear networks each hidden unit computes one product, making any zero-error network an explicit algorithm such as 8-product schoolbook or 7-product Strassen matrix multiplication. 2\\times$ on GH200 GPUs. 6\\times$ to $3.",
+        "engineerSummary": [
+          "Thermodynamically, saving multiplications often requires larger cancelling weights, so standard $L_2$ decay favors schoolbook matrix multiplication, whereas deeper per-unit factorization favors fewer products beyond an exact crossover proved across all 7-product $2\\times 2$ schemes.",
+          "In bilinear networks each hidden unit computes one product, making any zero-error network an explicit algorithm such as 8-product schoolbook or 7-product Strassen matrix multiplication.",
+          "2\\times$ on GH200 GPUs. 6\\times$ to $3."
+        ],
+        "founderSummary": [
+          "Thermodynamically, saving multiplications often requires larger cancelling weights, so standard $L_2$ decay favors schoolbook matrix multiplication, whereas deeper per-unit factorization favors fewer products beyond an exact crossover proved across all 7-product $2\\times 2$ schemes.",
+          "In bilinear networks each hidden unit computes one product, making any zero-error network an explicit algorithm such as 8-product schoolbook or 7-product Strassen matrix multiplication.",
+          "2\\times$ on GH200 GPUs. 6\\times$ to $3."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "(Why) Are AI Models Dishonest?",
@@ -1150,7 +1206,21 @@
       "id": "af3bc297e3678",
       "relevanceScore": 14,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "These findings locate the source of model dishonesty in how a model weighs its context against its prior, and imply that preventing it requires accountability from those who shape the model's context, not only from those who train it. Prior work attributes model dishonesty to training that rewards agreeable responses, but leaves open which contextual features lead a model to lie. We measure the model's uncertainty, code each pressure prompt into 13 categories of span by communicative function, measure the attention the model's response gives each category, and manipulate the model's reliance on the prompt by biasing its attention during generation. The more the model attends to the prompt, the more likely it is to lie, and reducing that attention modestly raises honesty.",
+        "engineerSummary": [
+          "These findings locate the source of model dishonesty in how a model weighs its context against its prior, and imply that preventing it requires accountability from those who shape the model's context, not only from those who train it.",
+          "Prior work attributes model dishonesty to training that rewards agreeable responses, but leaves open which contextual features lead a model to lie.",
+          "We measure the model's uncertainty, code each pressure prompt into 13 categories of span by communicative function, measure the attention the model's response gives each category, and manipulate the model's reliance on the prompt by biasing its attention during generation. The more the model attends to the prompt, the more likely it is to lie, and reducing that attention modestly raises honesty."
+        ],
+        "founderSummary": [
+          "These findings locate the source of model dishonesty in how a model weighs its context against its prior, and imply that preventing it requires accountability from those who shape the model's context, not only from those who train it.",
+          "Prior work attributes model dishonesty to training that rewards agreeable responses, but leaves open which contextual features lead a model to lie.",
+          "We measure the model's uncertainty, code each pressure prompt into 13 categories of span by communicative function, measure the attention the model's response gives each category, and manipulate the model's reliance on the prompt by biasing its attention during generation. The more the model attends to the prompt, the more likely it is to lie, and reducing that attention modestly raises honesty."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Motion Boundary Detection with Pooled Global Context: Early Exit and Continual Learning on CompMo",
@@ -1165,7 +1235,21 @@
       "id": "ae839000b42b4",
       "relevanceScore": 14,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "arXiv:2612. Neither the learned halt-continue head nor a confidence rule showed a clear F1 gain over one cycle in paired test-sequence resampling. In shared-output domain-incremental evaluation, the window midpoint alone achieved 0. On CompMo, a fixed one-cycle exit was fastest on the same multidepth-supervised backbone and nearly matched the best deployable test F1@5 in both full-sequence and final-stage continual evaluation.",
+        "engineerSummary": [
+          "arXiv:2612.",
+          "Neither the learned halt-continue head nor a confidence rule showed a clear F1 gain over one cycle in paired test-sequence resampling.",
+          "In shared-output domain-incremental evaluation, the window midpoint alone achieved 0. On CompMo, a fixed one-cycle exit was fastest on the same multidepth-supervised backbone and nearly matched the best deployable test F1@5 in both full-sequence and final-stage continual evaluation."
+        ],
+        "founderSummary": [
+          "arXiv:2612.",
+          "Neither the learned halt-continue head nor a confidence rule showed a clear F1 gain over one cycle in paired test-sequence resampling.",
+          "In shared-output domain-incremental evaluation, the window midpoint alone achieved 0. On CompMo, a fixed one-cycle exit was fastest on the same multidepth-supervised backbone and nearly matched the best deployable test F1@5 in both full-sequence and final-stage continual evaluation."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Is Human Mathematics Learnable Because It Is Compressible?",
@@ -1209,7 +1293,21 @@
       "id": "ada9a420aa430",
       "relevanceScore": 12,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Exploratory readout analyses and interventions, extended to two additional models, show reproducible readout alignment and model-dependent causal organization. Experiments with the covariance metric reveal contextual effects that final answers alone miss. Controlled arithmetic, word, and command experiments in three open-weight models show substantial variation in resistance; in the open-ended arithmetic task, abandoning a prior interpretation need not mean adopting its replacement. We study when such contextual examples override a prior and what hidden states reveal about that change.",
+        "engineerSummary": [
+          "Exploratory readout analyses and interventions, extended to two additional models, show reproducible readout alignment and model-dependent causal organization.",
+          "Experiments with the covariance metric reveal contextual effects that final answers alone miss.",
+          "Controlled arithmetic, word, and command experiments in three open-weight models show substantial variation in resistance; in the open-ended arithmetic task, abandoning a prior interpretation need not mean adopting its replacement. We study when such contextual examples override a prior and what hidden states reveal about that change."
+        ],
+        "founderSummary": [
+          "Exploratory readout analyses and interventions, extended to two additional models, show reproducible readout alignment and model-dependent causal organization.",
+          "Experiments with the covariance metric reveal contextual effects that final answers alone miss.",
+          "Controlled arithmetic, word, and command experiments in three open-weight models show substantial variation in resistance; in the open-ended arithmetic task, abandoning a prior interpretation need not mean adopting its replacement. We study when such contextual examples override a prior and what hidden states reveal about that change."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "When Decodable Grid States Fail to Compose",
@@ -1224,7 +1322,21 @@
       "id": "af769274279d2",
       "relevanceScore": 12,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "9%, close to what the model achieves when given the correct intermediate grid. We freeze the model and feed its intermediate prediction back through the original input encoder. Our findings reveal a gap between the information a model can decode from its intermediate states and its ability to use that information in subsequent computation. 37803v1 Announce Type: new \nAbstract: Can a model compute the right intermediate result and still fail to use it?",
+        "engineerSummary": [
+          "9%, close to what the model achieves when given the correct intermediate grid.",
+          "We freeze the model and feed its intermediate prediction back through the original input encoder.",
+          "Our findings reveal a gap between the information a model can decode from its intermediate states and its ability to use that information in subsequent computation. 37803v1 Announce Type: new Abstract: Can a model compute the right intermediate result and still fail to use it?"
+        ],
+        "founderSummary": [
+          "9%, close to what the model achieves when given the correct intermediate grid.",
+          "We freeze the model and feed its intermediate prediction back through the original input encoder.",
+          "Our findings reveal a gap between the information a model can decode from its intermediate states and its ability to use that information in subsequent computation. 37803v1 Announce Type: new Abstract: Can a model compute the right intermediate result and still fail to use it?"
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "DreamJEPA: Scaling Observation Fidelity from Traffic Maps to Cameras",
@@ -1239,7 +1351,21 @@
       "id": "a754f660e45f1",
       "relevanceScore": 12,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "On 15 CarDreamer driving tasks, DreamJEPA outperforms DreamerV3 on camera observations, with an interquartile mean success rate of 68. Such a representation encodes the information that downstream tasks need and can omit detail that these tasks do not need. 37926v1 Announce Type: new \nAbstract: Learning a sufficient representation is a key ingredient of successful world modelling. Joint-embedding predictive architectures (JEPAs) are a promising approach to learning such representations.",
+        "engineerSummary": [
+          "On 15 CarDreamer driving tasks, DreamJEPA outperforms DreamerV3 on camera observations, with an interquartile mean success rate of 68.",
+          "Such a representation encodes the information that downstream tasks need and can omit detail that these tasks do not need.",
+          "37926v1 Announce Type: new Abstract: Learning a sufficient representation is a key ingredient of successful world modelling. Joint-embedding predictive architectures (JEPAs) are a promising approach to learning such representations."
+        ],
+        "founderSummary": [
+          "On 15 CarDreamer driving tasks, DreamJEPA outperforms DreamerV3 on camera observations, with an interquartile mean success rate of 68.",
+          "Such a representation encodes the information that downstream tasks need and can omit detail that these tasks do not need.",
+          "37926v1 Announce Type: new Abstract: Learning a sufficient representation is a key ingredient of successful world modelling. Joint-embedding predictive architectures (JEPAs) are a promising approach to learning such representations."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "STODA: Structured Tiling via Orthogonal Design Adapters",
@@ -1254,7 +1380,21 @@
       "id": "a9871efe2087d",
       "relevanceScore": 12,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "We propose STODA: Structured Tiling via Orthogonal Design Adapters, a framework that partitions the global mapping space using algebraic structures derived from Orthogonal Designs. Sparse Mixture-of-Experts (MoE) architectures provide an efficient realization of this principle, but often suffer from expert collapse. Each expert follows a lightweight view-core-unview architecture: a fixed Hurwitz-Radon (HR) view transform, a learnable core module, and an inverse mapping. arXiv:2612.",
+        "engineerSummary": [
+          "We propose STODA: Structured Tiling via Orthogonal Design Adapters, a framework that partitions the global mapping space using algebraic structures derived from Orthogonal Designs.",
+          "Sparse Mixture-of-Experts (MoE) architectures provide an efficient realization of this principle, but often suffer from expert collapse.",
+          "Each expert follows a lightweight view-core-unview architecture: a fixed Hurwitz-Radon (HR) view transform, a learnable core module, and an inverse mapping. arXiv:2612."
+        ],
+        "founderSummary": [
+          "We propose STODA: Structured Tiling via Orthogonal Design Adapters, a framework that partitions the global mapping space using algebraic structures derived from Orthogonal Designs.",
+          "Sparse Mixture-of-Experts (MoE) architectures provide an efficient realization of this principle, but often suffer from expert collapse.",
+          "Each expert follows a lightweight view-core-unview architecture: a fixed Hurwitz-Radon (HR) view transform, a learnable core module, and an inverse mapping. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Higher-order Lie group solvers for protein backbone generative models",
@@ -1269,7 +1409,21 @@
       "id": "a73869fbaf2cb",
       "relevanceScore": 12,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Motivated by this, we study higher-order Lie group solvers for pretrained backbone models, namely Runge-Kutta-Munthe-Kaas methods, two new exponential versions of them, and Lie group Adams-Bashforth methods. In Euclidean diffusion and flow matching models, higher-order solvers are widely used to reduce the number of network evaluations. We measure the per-sample convergence of these solvers on five pretrained models. On the ODE as trained, the best of the Adams-Bashforth and exponential methods match converged samples in distribution with typically several times fewer evaluations than first-order Lie-Euler steps on the same ODE.",
+        "engineerSummary": [
+          "Motivated by this, we study higher-order Lie group solvers for pretrained backbone models, namely Runge-Kutta-Munthe-Kaas methods, two new exponential versions of them, and Lie group Adams-Bashforth methods.",
+          "In Euclidean diffusion and flow matching models, higher-order solvers are widely used to reduce the number of network evaluations.",
+          "We measure the per-sample convergence of these solvers on five pretrained models. On the ODE as trained, the best of the Adams-Bashforth and exponential methods match converged samples in distribution with typically several times fewer evaluations than first-order Lie-Euler steps on the same ODE."
+        ],
+        "founderSummary": [
+          "Motivated by this, we study higher-order Lie group solvers for pretrained backbone models, namely Runge-Kutta-Munthe-Kaas methods, two new exponential versions of them, and Lie group Adams-Bashforth methods.",
+          "In Euclidean diffusion and flow matching models, higher-order solvers are widely used to reduce the number of network evaluations.",
+          "We measure the per-sample convergence of these solvers on five pretrained models. On the ODE as trained, the best of the Adams-Bashforth and exponential methods match converged samples in distribution with typically several times fewer evaluations than first-order Lie-Euler steps on the same ODE."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "UniTra: Learning Unified Transition Representations for Latent World Models",
@@ -1400,7 +1554,21 @@
       "id": "ae84b1996c004",
       "relevanceScore": 10,
       "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "07\\% while maintaining identical candidate opportunities. This letter develops dependency-aware incremental maintenance (DAIM) for geometric visibility windows and request-constrained execution envelopes. Pair-specific dependency signatures identify visibility states requiring recomputation, while compatible pairs reuse cached evaluations at shared absolute timestamps. Under consistent deterministic prediction, propagation, sampling, and refinement, DAIM produces the same opportunities as full recomputation within the discrete geometric model.",
+        "engineerSummary": [
+          "07\\% while maintaining identical candidate opportunities.",
+          "This letter develops dependency-aware incremental maintenance (DAIM) for geometric visibility windows and request-constrained execution envelopes.",
+          "Pair-specific dependency signatures identify visibility states requiring recomputation, while compatible pairs reuse cached evaluations at shared absolute timestamps. Under consistent deterministic prediction, propagation, sampling, and refinement, DAIM produces the same opportunities as full recomputation within the discrete geometric model."
+        ],
+        "founderSummary": [
+          "07\\% while maintaining identical candidate opportunities.",
+          "This letter develops dependency-aware incremental maintenance (DAIM) for geometric visibility windows and request-constrained execution envelopes.",
+          "Pair-specific dependency signatures identify visibility states requiring recomputation, while compatible pairs reuse cached evaluations at shared absolute timestamps. Under consistent deterministic prediction, propagation, sampling, and refinement, DAIM produces the same opportunities as full recomputation within the discrete geometric model."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
@@ -1415,7 +1583,21 @@
       "id": "aa0a1084c4aa1",
       "relevanceScore": 10,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "In their vocabulary, animal names lie by weight between the words for small and for big things. With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity. 40074v1 Announce Type: new \nAbstract: Language models leave hidden traces of their traits in data that never mention them. The order comes from knowledge that the models already hold.",
+        "engineerSummary": [
+          "In their vocabulary, animal names lie by weight between the words for small and for big things.",
+          "With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity.",
+          "40074v1 Announce Type: new Abstract: Language models leave hidden traces of their traits in data that never mention them. The order comes from knowledge that the models already hold."
+        ],
+        "founderSummary": [
+          "In their vocabulary, animal names lie by weight between the words for small and for big things.",
+          "With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity.",
+          "40074v1 Announce Type: new Abstract: Language models leave hidden traces of their traits in data that never mention them. The order comes from knowledge that the models already hold."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions",
@@ -1430,7 +1612,21 @@
       "id": "aaa4ff44741a8",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "com/haot2025/NFO. Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD. Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression.",
+        "engineerSummary": [
+          "com/haot2025/NFO.",
+          "Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD.",
+          "Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression."
+        ],
+        "founderSummary": [
+          "com/haot2025/NFO.",
+          "Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD.",
+          "Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "A Randomized Sketching Framework for Weak-Form PDE Identification from Streaming Data",
@@ -1445,7 +1641,21 @@
       "id": "a13b21343b542",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Each snapshot yields a block of $K_x$ rows, one per spatial query point. It combines only rows from the same sampling time. For fixed $k$, storage per sketched block is independent of spatial resolution. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints.",
+        "engineerSummary": [
+          "Each snapshot yields a block of $K_x$ rows, one per spatial query point.",
+          "It combines only rows from the same sampling time.",
+          "For fixed $k$, storage per sketched block is independent of spatial resolution. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints."
+        ],
+        "founderSummary": [
+          "Each snapshot yields a block of $K_x$ rows, one per spatial query point.",
+          "It combines only rows from the same sampling time.",
+          "For fixed $k$, storage per sketched block is independent of spatial resolution. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning with Erasures",
@@ -1882,15 +2092,15 @@
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188729,
-      "forks": 45755,
+      "stars": 188747,
+      "forks": 45748,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 181539,
+      "stars": 181623,
       "forks": 22958,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
@@ -1898,37 +2108,58 @@
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 124162,
-      "forks": 10965,
+      "stars": 124254,
+      "forks": 10991,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 110518,
-      "forks": 17100,
+      "stars": 110560,
+      "forks": 17104,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 102319,
-      "forks": 14874,
+      "stars": 102488,
+      "forks": 14890,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 96388,
-      "forks": 12980,
+      "stars": 96449,
+      "forks": 12990,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
   ],
   "jobs": [
+    {
+      "title": "Professional Services Technical Operations Engineer- Agentic AI (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534"
+    },
+    {
+      "title": "Staff Machine Learning Scientist (R14406)",
+      "company": "Oportun",
+      "location": "Worldwide",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-staff-machine-learning-scientist-r14406-oportun-1139531"
+    },
+    {
+      "title": "Program Manager, Customer Data & AI Enablement",
+      "company": "Thomson Reuters",
+      "location": "Canada Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-program-manager-customer-data-ai-enablement-thomson-reuters-1139529"
+    },
     {
       "title": "AI/ML Engineer",
       "company": "Solvative",
@@ -1942,27 +2173,6 @@
       "location": "US Only",
       "salary": "Competitive",
       "url": "https://remoteOK.com/remote-jobs/remote-vp-ai-safety-crowdstrike-1139454"
-    },
-    {
-      "title": "Audit/Accounting AI Solutions Specialist",
-      "company": "Thomson Reuters",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431"
-    },
-    {
-      "title": "Manager, AI Implementation (Firm Library & Integrations)",
-      "company": "Thomson Reuters",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-manager-ai-implementation-firm-library-integrations-thomson-reuters-1139421"
-    },
-    {
-      "title": "Principal Product Manager, AI Systems (Remote)",
-      "company": "CrowdStrike",
-      "location": "US Only",
-      "salary": "Competitive",
-      "url": "https://remoteOK.com/remote-jobs/remote-principal-product-manager-ai-systems-remote-crowdstrike-1139401"
     }
   ]
 }
