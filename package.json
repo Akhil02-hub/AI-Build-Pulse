@@ -1,9 +1,26 @@
 {
     "name": "ai-engineer-pulse",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "type": "module",
+    "description": "Free daily AI news dashboard for AI engineers and founders.",
     "scripts": {
-        "collect": "node scripts/collect-news.mjs"
+        "collect": "node scripts/collect-news.mjs",
+        "test": "node tests/run-all.mjs",
+        "test:unit": "node tests/core.test.mjs",
+        "test:data": "node tests/data.test.mjs",
+        "test:static": "node tests/static.test.mjs",
+        "test:collector": "node tests/collector.test.mjs",
+        "test:e2e": "node tests/e2e.test.mjs",
+        "test:docker": "node tests/docker.test.mjs",
+        "serve": "node tests/serve.mjs",
+        "qa": "npm run test && npm run test:e2e",
+        "check": "node --check app.js && node --check core.js && node --check scripts/collect-news.mjs"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "devDependencies": {
+        "jsdom": "^26.0.0"
     },
     "dependencies": {
         "rss-parser": "^3.13.0",

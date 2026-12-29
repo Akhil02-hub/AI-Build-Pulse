@@ -1,9 +1,26 @@
 /* ---------- State ---------- */
+const Core = window.PulseCore;
 const CFG = window.APP_CONFIG || {};
-const sb = (CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase)
-    ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
 
+const sb = (() => {
+    try {
+        return (CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase)
+            ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+    } catch (e) {
+        console.warn('Supabase init failed:', e);
+        return null;
+    }
+})();
 window.sb = sb; // Expose for push notifications
+
+/* Storage helpers must exist before `state` is built (private mode can throw). */
+function safeGet(k, fallback = null) { try { const v = localStorage.getItem(k); return v ?? fallback; } catch { return fallback; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = Core.esc;
+const safeUrl = Core.safeUrl;
 
 const state = {
     news: null,
@@ -11,56 +28,34 @@ const state = {
     user: null,
     bookmarks: new Map(),
     view: 'today',
-    persona: ['engineer', 'founder'].includes(localStorage.getItem('persona')) ? localStorage.getItem('persona') : 'engineer',
+    persona: ['engineer', 'founder'].includes(safeGet('persona')) ? safeGet('persona') : 'engineer',
     currentArticleId: null,
     briefCategory: null,
     dateFilter: '',
     loadError: null,
-    lastViewedArticle: null
+    lastViewedArticle: null,
+    personaRelaxed: false
 };
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-const HIGHLIGHT_WORDS = ['LLM', 'RAG', 'AI Agents', 'Agentic', 'OpenAI', 'GPT-4', 'Claude', 'Gemini', 'Llama', 'MLOps', 'GPU', 'Inference', 'Fine-tuning', 'Transformer', 'H100', 'A100', 'Vector', 'Prompt Injection', 'Multimodal'];
-function highlightKeywords(str) {
-    if (!str) return '';
-    let safe = esc(str);
-    const sorted = [...HIGHLIGHT_WORDS].sort((a, b) => b.length - a.length);
-    const escWords = sorted.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const rx = new RegExp(`\\b(${escWords.join('|')})\\b`, 'gi');
-    return safe.replace(rx, '<strong style="color: var(--accent); font-weight: 700;">$1</strong>');
-}
-
-function summaryPoints(value, fallback = '') {
-    const raw = Array.isArray(value) ? value : String(value || fallback || '');
-    let points = Array.isArray(raw)
-        ? raw.map(point => String(point).replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(Boolean)
-        : raw.split(/\n+|(?<=[.!?])\s+(?=[A-Z0-9])/).map(point => point.trim()).filter(Boolean);
-    if (points.length > 3) points = [...points.slice(0, 2), points.slice(2).join(' ')];
-    while (points.length < 3) points.push('No additional sourced detail is available.');
-    return points;
-}
-
+/* ---------- Small helpers ---------- */
+const fmtDate = iso => Core.formatDate(iso);
+const summaryPoints = (value, fallback = '') => Core.summaryPoints(value, fallback);
+const highlightKeywords = html => Core.highlightKeywords(html);
 function summaryListHTML(value, fallback = '') {
-    return `<ul class="summary-points">${summaryPoints(value, fallback).map(point => `<li>${highlightKeywords(point)}</li>`).join('')}</ul>`;
+    return `<ul class="summary-points">${summaryPoints(value, fallback).map(p => `<li>${highlightKeywords(p)}</li>`).join('')}</ul>`;
 }
-const fmtDate = iso => {
-    try {
-        const d = new Date(iso);
-        if (isNaN(d.getTime())) return 'Unknown date';
-        return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    } catch { return 'Unknown date'; }
-};
+const insightText = Core.insightText;
 
-// Security: Ensure URLs are safe (prevent javascript: XSS injection)
-const safeUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('//')) return 'https:' + url;
-    return /^(http|https):\/\//i.test(url) ? url : '';
-};
-
-
+/** Everything searchable about an article, as one lowercase string. */
+function searchBlob(a) {
+    const ins = a.insights || {};
+    return [
+        a.title, a.summary, a.source, a.category,
+        insightText(ins.engineerSummary), insightText(ins.founderSummary),
+        insightText(ins.whatHappened), ins.whatChanged, ins.techDetails,
+        ins.businessImpact, ins.learn, ins.action
+    ].join(' ').toLowerCase();
+}
 
 // Toast System
 function toast(msg, type = 'info') {
@@ -68,15 +63,18 @@ function toast(msg, type = 'info') {
     if (!container) {
         container = document.createElement('div');
         container.id = 'toastContainer';
-        container.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;';
+        container.setAttribute('role', 'status');
+        container.setAttribute('aria-live', 'polite');
+        container.style.cssText = 'position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:10000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;max-width:calc(100vw - 24px);';
         document.body.appendChild(container);
     }
     const t = document.createElement('div');
     t.textContent = msg;
-    t.style.cssText = `background:var(--surface);color:var(--text);padding:10px 20px;border-radius:8px;box-shadow:var(--shadow-lg);border:1px solid var(--border);font-size:0.9rem;opacity:0;transition:opacity 0.3s;`;
-    if (document.body) container.appendChild(t);
-    setTimeout(() => t.style.opacity = '1', 10);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2500);
+    const border = type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : 'var(--border)';
+    t.style.cssText = `background:var(--surface);color:var(--text);padding:10px 20px;border-radius:8px;box-shadow:var(--shadow-lg);border:1px solid ${border};font-size:0.9rem;opacity:0;transition:opacity 0.3s;`;
+    container.appendChild(t);
+    requestAnimationFrame(() => { t.style.opacity = '1'; });
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2800);
 }
 
 /* ---------- Theme ---------- */
@@ -89,98 +87,69 @@ function initTheme() {
     document.documentElement.dataset.theme = saved;
     updateThemeIcon(saved);
     const themeBtn = $('#themeBtn');
-    if (themeBtn) themeBtn.onclick = () => {
+    if (themeBtn) themeBtn.addEventListener('click', () => {
         const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
-        localStorage.setItem('theme', t);
+        safeSet('theme', t);
         updateThemeIcon(t);
-    };
+    });
 }
 function updateThemeIcon(t) {
     const btn = $('#themeBtn');
     if (!btn) return;
+    const label = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
     btn.innerHTML = t === 'dark'
-        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
-        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+        ? '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+        : '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
 }
 
 /* ---------- Navigation & Routing ---------- */
-const routes = {
-    '/today': 'today',
-    '/weekly': 'weekly',
-    '/briefing': 'briefing',
-    '/research': 'research',
-    '/tools': 'tools',
-    '/trends': 'trends',
-    '/radar': 'radar',
-    '/github': 'github',
-    '/jobs': 'jobs',
-    '/reading': 'reading',
-    '/article': 'article'
-};
-
-// Detect deployment base (e.g. '/repo' on GitHub Pages, '' on Vercel).
-// Walks the current URL pathname from the end to find the deepest known route.
-const BASE_PATH = (() => {
-    const known = Object.values(routes);
-    const parts = window.location.pathname.split('/').filter(Boolean);
-    for (let i = parts.length - 1; i >= 0; i--) {
-        if (known.includes(parts[i])) {
-            const prefix = parts.slice(0, i).join('/');
-            return prefix ? '/' + prefix : '';
-        }
-    }
-    // No route in path — assume a single deployment segment (e.g. GitHub Pages /repo).
-    if (parts.length && !parts[parts.length - 1].endsWith('.html')) {
-        return '/' + parts[0];
-    }
-    return '';
-})();
+const routes = Core.ROUTES;
+const BASE_PATH = Core.detectBasePath(window.location.pathname, routes, CFG.repoName || '');
 const buildPath = p => BASE_PATH + p;
 
 function getRouteFromPath() {
-    let path = window.location.pathname;
-    if (BASE_PATH && path.startsWith(BASE_PATH)) path = path.slice(BASE_PATH.length);
-    path = path.replace(/\/$/, '');
-    if (path === '' || path === '/') {
-        safeReplaceState({ view: 'today' }, '', buildPath('/today'));
+    const resolved = Core.routeFromPath(window.location.pathname, BASE_PATH, routes);
+    if (!resolved) {
+        // Unknown route → static 404 page. replace() so Back doesn't loop into the error page.
+        try { window.location.replace(buildPath('/404.html')); } catch { window.location.href = buildPath('/404.html'); }
         return 'today';
     }
-    const view = routes[path];
-    if (!view) {
-        // Redirect to the actual static 404 page
-        window.location.href = buildPath('/404.html');
-        return 'today'; // Fallback to prevent JS errors while redirecting
+    if (resolved.needsRewrite) {
+        safeReplaceState({ view: 'today' }, '', buildPath('/today'));
     }
-    return view;
+    return resolved.view;
 }
 
-function safePushState(state, title, url) {
-    try { history.pushState(state, title, url); } catch (e) { console.warn('History API blocked (APK mode)'); }
+function safePushState(st, title, url) {
+    try { history.pushState(st, title, url); } catch (e) { console.warn('History API blocked (APK mode)'); }
 }
-function safeReplaceState(state, title, url) {
-    try { history.replaceState(state, title, url); } catch (e) { console.warn('History API blocked (APK mode)'); }
+function safeReplaceState(st, title, url) {
+    try { history.replaceState(st, title, url); } catch (e) { console.warn('History API blocked (APK mode)'); }
+}
+
+function currentFilterState() {
+    return {
+        search: $('#searchInput')?.value || '',
+        category: $('#categoryFilter')?.value || '',
+        date: $('#dateFilter')?.value || ''
+    };
 }
 
 function navigateTo(view, push = true, articleId = null) {
+    if (!Object.values(routes).includes(view)) view = 'today';
     let path = '/today';
     for (const [key, val] of Object.entries(routes)) {
         if (val === view) { path = key; break; }
     }
-
-    // Update URL for articles
     if (view === 'article' && articleId) {
         path = `/article?id=${encodeURIComponent(articleId)}`;
     }
 
     if (push) {
-        safePushState({
-            view,
-            articleId,
-            search: $('#searchInput')?.value || '',
-            category: $('#categoryFilter')?.value || '',
-            date: $('#dateFilter')?.value || ''
-        }, '', buildPath(path));
+        safePushState({ view, articleId, ...currentFilterState() }, '', buildPath(path));
     }
     state.view = view;
     state.currentArticleId = articleId;
@@ -192,88 +161,118 @@ function navigateTo(view, push = true, articleId = null) {
         if ($('#clearSearchBtn')) $('#clearSearchBtn').classList.add('hidden');
     }
 
-    document.querySelectorAll('.sidebar-nav .nav-item').forEach(el => {
-        if (el.dataset.view === view) el.classList.add('active');
-        else el.classList.remove('active');
+    $$('.sidebar-nav .nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === view);
+        if (el.dataset.view === view) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
     });
 
     updateHeader();
     renderFeed();
+
+    // Fresh view starts at the top of the page.
+    try { window.scrollTo(0, 0); } catch { /* ignore */ }
     closeSidebar();
 }
 
+function openSidebar() {
+    $('#sidebar')?.classList.add('open');
+    const overlay = $('#sidebarOverlay');
+    if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('active'); }
+    $('#openSidebarBtn')?.setAttribute('aria-expanded', 'true');
+    // Move focus to the first nav item for keyboard users.
+    setTimeout(() => $('#sidebar .nav-item')?.focus(), 50);
+}
+
+window.closeSidebar = function () {
+    const sidebar = $('#sidebar');
+    const wasOpen = sidebar?.classList.contains('open');
+    sidebar?.classList.remove('open');
+    const overlay = $('#sidebarOverlay');
+    if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('active'); }
+    $('#openSidebarBtn')?.setAttribute('aria-expanded', 'false');
+    if (wasOpen) $('#openSidebarBtn')?.focus();
+};
+
 function initNav() {
-    // Persona Toggle Logic
-    const personaBtns = document.querySelectorAll('.persona-btn');
+    // Persona Toggle Logic — sync buttons with the persisted persona on load.
+    const personaBtns = $$('.persona-btn');
     personaBtns.forEach(btn => {
-        btn.onclick = () => {
-            const p = btn.dataset.persona;
-            if (p !== 'engineer' && p !== 'founder') return;
-
-            personaBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.persona = p;
-            localStorage.setItem('persona', state.persona);
-            state.briefCategory = null;
-
-            if (state.view === 'article') {
-                navigateTo('today');
-            } else {
-                updateHeader();
-                renderFeed();
-            }
-        };
+        btn.classList.toggle('active', btn.dataset.persona === state.persona);
+        btn.setAttribute('aria-pressed', String(btn.dataset.persona === state.persona));
     });
 
-    document.querySelectorAll('.sidebar-nav .nav-item').forEach(el => {
-        el.onclick = (e) => {
+    const section = $('#personaToggle');
+    if (section) {
+        section.setAttribute('role', 'group');
+        section.setAttribute('aria-label', 'Choose your persona');
+    }
+
+    $$('.persona-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const p = btn.dataset.persona;
+            if (p !== 'engineer' && p !== 'founder') return;
+            if (state.persona === p) return;
+
+            $$('.persona-btn').forEach(b => {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-pressed', String(b === btn));
+            });
+            state.persona = p;
+            safeSet('persona', state.persona);
+            state.briefCategory = null;
+            updateHeader();
+            renderFeed();
+        });
+    });
+
+    $$('.sidebar-nav .nav-item').forEach(el => {
+        el.addEventListener('click', (e) => {
             e.preventDefault();
             const view = el.dataset.view;
             if (view) navigateTo(view);
-        };
+        });
     });
 
     // Handle Footer Navigation Links
-    document.querySelectorAll('.footer-nav-link').forEach(el => {
-        el.onclick = (e) => {
+    $$('.footer-nav-link').forEach(el => {
+        el.addEventListener('click', (e) => {
             e.preventDefault();
             const href = el.getAttribute('href');
             const view = routes[href];
-            if (view) {
-                navigateTo(view);
-            } else if (href === '/reading') {
-                navigateTo('reading');
-            }
-        };
+            if (view) navigateTo(view);
+            else if (href === '/reading') navigateTo('reading');
+        });
     });
 
     // Handle Footer Sign In Button
     const footerAuthBtn = document.getElementById('footerAuthBtn');
     if (footerAuthBtn) {
-        footerAuthBtn.onclick = (e) => {
+        footerAuthBtn.addEventListener('click', (e) => {
             e.preventDefault();
             if (state.user) {
                 if (sb) sb.auth.signOut();
+            } else if (typeof window.openAuthModal === 'function') {
+                window.openAuthModal();
             } else {
-                if (window.openAuthModal) window.openAuthModal();
-                else document.getElementById('authModal')?.classList.remove('hidden');
+                document.getElementById('authModal')?.classList.remove('hidden');
             }
-        };
+        });
     }
 
-    window.closeSidebar = () => {
-        $('#sidebar')?.classList.remove('open');
-        $('#sidebarOverlay')?.classList.add('hidden');
-    };
     const openBtn = $('#openSidebarBtn');
     if (openBtn) {
-        openBtn.onclick = () => {
-            $('#sidebar')?.classList.add('open');
-            $('#sidebarOverlay')?.classList.remove('hidden');
-        };
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.setAttribute('aria-controls', 'sidebar');
+        openBtn.addEventListener('click', openSidebar);
     }
-    if ($('#closeSidebarBtn')) $('#closeSidebarBtn').onclick = window.closeSidebar;
-    if ($('#sidebarOverlay')) $('#sidebarOverlay').onclick = window.closeSidebar;
+    if ($('#closeSidebarBtn')) $('#closeSidebarBtn').addEventListener('click', window.closeSidebar);
+    if ($('#sidebarOverlay')) $('#sidebarOverlay').addEventListener('click', window.closeSidebar);
+
+    // Close the mobile drawer with Escape.
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && $('#sidebar')?.classList.contains('open')) window.closeSidebar();
+    });
 }
 
 window.goBackFromArticle = function () {
@@ -282,93 +281,80 @@ window.goBackFromArticle = function () {
     } else {
         let targetView = 'today';
         try { targetView = sessionStorage.getItem('previousView') || 'today'; } catch { }
+        if (!Object.values(routes).includes(targetView) || targetView === 'article') targetView = 'today';
         navigateTo(targetView, false);
         const routePath = Object.entries(routes).find(([, v]) => v === targetView)?.[0] || '/today';
         safeReplaceState({ view: targetView }, '', buildPath(routePath));
     }
 };
 
-function updateHeader() {
-    const titles = {
-        'today': "Today's Overview",
-        'weekly': "Weekly Overview",
-        'briefing': "Daily AI Briefing",
-        'research': "Research Papers",
-        'tools': "Tools & Releases",
-        'trends': "Weekly Trends",
-        'radar': "Technology Radar",
-        'github': "GitHub Trending AI",
-        'jobs': "AI Job Radar",
-        'reading': "My Reading List",
-        'article': "Article Analysis"
-    };
-    document.title = (titles[state.view] || 'AI Pulse') + ' | AI Engineer Pulse';
+const VIEW_TITLES = {
+    'today': "Today's Overview",
+    'weekly': "Weekly Overview",
+    'briefing': "Daily AI Briefing",
+    'research': "Research Papers",
+    'tools': "Tools & Releases",
+    'trends': "Weekly Trends",
+    'radar': "Technology Radar",
+    'github': "GitHub Trending AI",
+    'jobs': "AI Job Radar",
+    'reading': "My Reading List",
+    'article': "Article Analysis"
+};
+const VIEW_SUBS = {
+    'weekly': "All stories collected over the last 7 days.",
+    'briefing': "The latest stories, grouped by category.",
+    'research': "Latest papers and academic breakthroughs.",
+    'tools': "New frameworks, models, and infrastructure.",
+    'trends': "Most active categories this week.",
+    'radar': "Adopt, Trial, Assess, and Watch emerging AI tech.",
+    'github': "Trending AI repositories and open-source projects.",
+    'jobs': "Latest AI Engineer and ML Engineer roles.",
+    'reading': "Saved articles, kept forever.",
+    'article': "Detailed engineering and business insights."
+};
+const NO_CONTROLS_VIEWS = ['trends', 'radar', 'github', 'jobs', 'article', 'briefing'];
 
-    const subs = {
-        'today': state.persona === 'engineer' ? "Free AI engineering news from the last 24 hours." : "Startup, funding, and AI business updates.",
-        'weekly': "Free AI news collected over the last 7 days.",
-        'briefing': "Today's top stories, grouped by category.",
-        'research': "Latest papers and academic breakthroughs.",
-        'tools': "New frameworks, models, and infrastructure.",
-        'trends': "Most active categories this week.",
-        'radar': "Adopt, Trial, Assess, and Watch emerging AI tech.",
-        'github': "Trending AI repositories and open-source projects.",
-        'jobs': "Latest AI Engineer and ML Engineer roles.",
-        'reading': "Saved articles, kept forever.",
-        'article': "Detailed engineering and business insights."
-    };
-    if ($('#pageTitle')) $('#pageTitle').textContent = titles[state.view] ?? 'AI Pulse';
-    if ($('#pageSubtitle')) $('#pageSubtitle').textContent = subs[state.view] ?? '';
+function updateHeader() {
+    const title = VIEW_TITLES[state.view] || 'AI Pulse';
+    document.title = title + ' | AI Engineer Pulse';
+
+    let subtitle = VIEW_SUBS[state.view] ?? '';
+    if (state.view === 'today') {
+        subtitle = state.persona === 'engineer'
+            ? "Free AI engineering news from the last 7 days."
+            : "Startup, funding, and AI business updates from the last 7 days.";
+    }
+    if ($('#pageTitle')) $('#pageTitle').textContent = title;
+    if ($('#pageSubtitle')) $('#pageSubtitle').textContent = subtitle;
 
     const cb = $('#controlsBar');
-    if (cb) {
-        if (['reading', 'trends', 'radar', 'github', 'jobs', 'article', 'briefing'].includes(state.view)) {
-            cb.classList.add('hidden');
-        } else {
-            cb.classList.remove('hidden');
-        }
-    }
+    if (cb) cb.classList.toggle('hidden', NO_CONTROLS_VIEWS.includes(state.view));
 }
+
 /* ---------- News ---------- */
 async function loadNews() {
     state.loadError = null;
     const feed = $('#newsFeed');
-    if (feed) feed.innerHTML = Array(3).fill('<div class="skeleton-card"></div>').join('');
+    if (feed && state.view !== 'article') feed.innerHTML = Array(3).fill('<div class="skeleton-card" aria-hidden="true"></div>').join('');
     try {
         const r = await fetch(`${BASE_PATH}/data/news.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!r.ok) throw new Error('news.json not found');
-        state.news = await r.json();
-        if (!state.news || typeof state.news !== 'object' || Array.isArray(state.news)) throw new Error('Invalid news.json shape');
+        if (!r.ok) throw new Error(`news.json not found (HTTP ${r.status})`);
+        const payload = await r.json();
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('Invalid news.json shape');
+        state.news = payload;
+        state.articles = Core.normalizeArticles(payload);
         state.briefCategory = null;
-
-        // Data Contract Validation + Deduplication safety net
-        const REQUIRED = ['id', 'title', 'url', 'publishedAt'];
-        const seenIds = new Set();
-        const sourceArticles = Array.isArray(state.news.articles) ? state.news.articles : [];
-        state.articles = sourceArticles
-            .filter(a => a && REQUIRED.every(k => typeof a[k] === 'string' && a[k].trim()) && Number.isFinite(Date.parse(a.publishedAt)))
-            .filter(a => {
-                if (seenIds.has(a.id)) return false;
-                seenIds.add(a.id);
-                return true;
-            })
-            .map(a => ({
-                ...a,
-                source: a.source || 'Unknown',
-                category: a.category || 'General AI',
-                summary: a.summary || '',
-                relevanceScore: typeof a.relevanceScore === 'number' ? a.relevanceScore : 0
-            }));
 
         pruneStaleLocalBookmarks();
         renderCategoryDropdown();
         renderDateDropdown();
         renderFeed();
-        try { checkStaleness(); } catch (err) { console.warn('Staleness check failed', err); }
+        try { updateStaleBanner(); } catch (err) { console.warn('Staleness check failed', err); }
         return true;
     } catch (e) {
         console.error(e);
-        state.loadError = `Could not load news yet. The workflow may not have run. ${e.message}`;
+        state.loadError = `Could not load news yet. The workflow may not have run. (${e.message})`;
         renderFeed();
         return false;
     }
@@ -394,82 +380,90 @@ function pruneStaleLocalBookmarks() {
     if (changed) saveLocalBookmarks();
 }
 
-function checkStaleness() {
+const WARN_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline; vertical-align:middle; margin-right:6px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
+
+function updateStaleBanner() {
     const banner = $('#staleBanner');
     if (!banner || !state.news) return;
-    const age = Date.now() - new Date(state.news.generatedAt).getTime();
-    if (!Number.isFinite(age)) {
+    const check = Core.staleness(state.news.generatedAt);
+    if (check.unknown) {
         banner.classList.remove('hidden');
-        banner.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline; vertical-align:middle; margin-right:6px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Unable to determine data freshness.`;
+        banner.innerHTML = `${WARN_SVG} Unable to determine data freshness.`;
         return;
     }
-    const STALE_HOURS = 168;   // 7 days buffer for GitHub Action delay
-    if (age > STALE_HOURS * 3600 * 1000) {
+    // The feed keeps 7 days of stories, so flag it once the newest data is older than that.
+    if (check.stale) {
         banner.classList.remove('hidden');
-        banner.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline; vertical-align:middle; margin-right:6px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Last update was ${Math.round(age / 3600000)}h ago. The scheduled workflow may be delayed.`;
+        banner.innerHTML = `${WARN_SVG} Last update was ${Math.round(check.ageMs / 3600000)}h ago. The scheduled workflow may be delayed.`;
     } else {
         banner.classList.add('hidden');
+        banner.innerHTML = '';
     }
 }
 
 /* ---------- Rendering & Cards ---------- */
+const CATEGORY_ICONS = {
+    'LLM Engineering': '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>',
+    'RAG': '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>',
+    'AI Agents': '<rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line>',
+    'Model Training': '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
+    'Inference': '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>',
+    'AI Infrastructure': '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
+    'MLOps': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
+    'Multimodal AI': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+    'AI Security': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+    'AI Frameworks': '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    'Research': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
+    'Startups': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>',
+    'Funding': '<line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
+    'SaaS Business': '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
+    'Founder Stories': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
+    'General AI': '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>'
+};
 function getCategorySVG(cat) {
-    const icons = {
-        'LLM Engineering': '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>',
-        'RAG': '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>',
-        'AI Agents': '<rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line>',
-        'Model Training': '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
-        'Inference': '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>',
-        'AI Infrastructure': '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
-        'MLOps': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
-        'Multimodal AI': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
-        'AI Security': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
-        'AI Frameworks': '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
-        'General AI': '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>',
-        'Research': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'
-    };
-    return icons[cat] || icons['General AI'];
+    return CATEGORY_ICONS[cat] || CATEGORY_ICONS['General AI'];
+}
+
+function articleHref(id) {
+    return buildPath(`/article?id=${encodeURIComponent(id)}`);
+}
+
+function imageBlock(a, extraClass = '') {
+    const imgSrc = safeUrl(a.image);
+    if (!imgSrc) {
+        return `<div class="card-img-fallback${extraClass}" style="display:flex;" aria-hidden="true">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(a.category)}</svg>
+           </div>`;
+    }
+    return `<img src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" class="card-img-real" data-img-error="1">
+           <div class="card-img-fallback" style="display:none;" aria-hidden="true">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(a.category)}</svg>
+           </div>`;
 }
 
 function cardHTML(a) {
     const saved = state.bookmarks.has(a.id);
-    const imgSrc = safeUrl(a.image);
-    const imageContent = imgSrc
-        ? `<img src="${imgSrc}" alt="${esc(a.title)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" class="card-img-real" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-           <div class="card-img-fallback" style="display:none;">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-               ${getCategorySVG(a.category)}
-             </svg>
-           </div>`
-        : `<div class="card-img-fallback" style="display:flex;">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-               ${getCategorySVG(a.category)}
-             </svg>
-           </div>`;
-
-    // Real impact score based on recency (60 to 99), guard against invalid dates
-    const ts = Date.parse(a.publishedAt);
-    const fresh = Number.isFinite(ts) ? Math.max(60, Math.min(99, 99 - Math.round((Date.now() - ts) / 7200000))) : null;
-    const scoreBadge = fresh !== null ? `<span class="impact-badge" title="Freshness score">★ ${fresh}</span>` : '';
-
+    const fresh = Core.freshnessScore(a.publishedAt);
+    const scoreBadge = fresh !== null ? `<span class="impact-badge" title="Freshness score (recency weighted)">★ ${fresh}</span>` : '';
     const summaryAudience = state.persona === 'engineer' ? 'AI Engineer' : 'Founder';
     const selectedSummary = state.persona === 'engineer'
         ? a.insights?.engineerSummary
         : a.insights?.founderSummary;
+    const url = safeUrl(a.url);
 
     return `
-  <article class="card" data-id="${esc(a.id)}" tabindex="0" role="button" onclick="navigateToArticle(this.dataset.id, event)">
+  <article class="card" data-id="${esc(a.id)}">
     <div class="card-image">
       <div class="card-image-tag">${esc(a.category || 'General AI')}</div>
-      ${imageContent}
+      ${imageBlock(a)}
     </div>
     <div class="card-content">
       <div class="card-title-container">
-          <h3 class="card-title">${esc(a.title)}</h3>
+          <h3 class="card-title"><a class="card-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a></h3>
       </div>
       <div class="card-meta">
         <span>${esc(a.source)}</span>
-        <span>•</span>
+        <span aria-hidden="true">•</span>
         <span>${fmtDate(a.publishedAt)}</span>
         ${scoreBadge}
       </div>
@@ -477,60 +471,66 @@ function cardHTML(a) {
         <strong class="summary-audience">For ${summaryAudience}</strong>
         ${summaryListHTML(selectedSummary, a.summary || 'Click to read more')}
       </div>
-      <div class="card-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem;" onclick="event.stopPropagation()">
-        <a href="${safeUrl(a.url) || '#'}" target="_blank" rel="noopener" class="btn primary" style="flex: 1; padding: 0.4rem; font-size: 0.8rem;">Read Original</a>
-        <button class="btn save ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" onclick="toggleBookmark(this.dataset.saveId, event)" style="padding: 0.4rem; font-size: 0.8rem;">${saved ? '★ Saved' : '☆ Save'}</button>
+      <div class="card-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary" style="flex: 1; padding: 0.4rem; font-size: 0.8rem;">Read Original</a>` : ''}
+        <button type="button" class="btn save ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" data-action="toggle-bookmark" data-id="${esc(a.id)}" aria-pressed="${saved}" style="padding: 0.4rem; font-size: 0.8rem;">${saved ? '★ Saved' : '☆ Save'}</button>
       </div>
     </div>
   </article>`;
 }
 
-window.navigateToArticle = function (id, event) {
-    if (event) {
-        if (event.target.closest('.card-actions') || event.target.closest('.btn')) return;
-        event.preventDefault();
-    }
-    // Save current view to go back later
+function openArticle(id) {
+    if (!id) return;
     if (state.view !== 'article') {
-        sessionStorage.setItem('previousView', state.view);
+        try { sessionStorage.setItem('previousView', state.view); } catch { }
     }
     navigateTo('article', true, id);
-};
+}
+window.navigateToArticle = function (id) { openArticle(id); };
 
-// (removed unused toggleCard stub)
-
-function applyFilters(list) {
+/**
+ * Filter articles for the current view.
+ * opts.persona (default true) — apply Engineer/Founder audience rules
+ * opts.date    (default true) — apply the date dropdown
+ * opts.cutoff  (default per view) — apply the recency window
+ */
+function applyFilters(list, opts = {}) {
+    const usePersona = opts.persona !== false;
+    const useDate = opts.date !== false;
     const q = ($('#searchInput')?.value || '').toLowerCase().trim();
     const cat = $('#categoryFilter')?.value || '';
     const dateF = $('#dateFilter')?.value || '';
 
-    const H = 3600 * 1000;
     let cutoff = 0;
-    if (state.view === 'today') cutoff = Date.now() - 7 * 24 * H;
-    // (Briefing cutoff is handled inside renderBriefing)
-    else if (state.view === 'weekly') cutoff = Date.now() - 7 * 24 * H;
+    if (opts.cutoff !== undefined) cutoff = opts.cutoff;
+    else if (state.view === 'today' || state.view === 'weekly') cutoff = Date.now() - Core.RETENTION_DAYS * Core.DAY;
 
-    return list.filter(a => {
-        // 1. FILTER BY PERSONA (AUDIENCE)
-        if (state.persona === 'engineer' && a.audience === 'founder') return false;
-        if (state.persona === 'founder' && a.audience && a.audience !== 'founder' && a.audience !== 'all') return false;
+    let source = Array.isArray(list) ? list : [];
+    state.personaRelaxed = false;
+    if (usePersona) {
+        const res = Core.personaFilter(source, state.persona);
+        source = res.items;
+        state.personaRelaxed = res.relaxed;
+    }
 
-        // 2. Other filters
+    return source.filter(a => {
         if (cat && a.category !== cat) return false;
 
-        if (dateF) {
-            const d = new Date(a.publishedAt);
-            const aDate = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-            if (aDate !== dateF) return false;
-        }
+        if (useDate && dateF && Core.localDateKey(a.publishedAt) !== dateF) return false;
 
         if (cutoff > 0 && new Date(a.publishedAt).getTime() < cutoff) return false;
 
-        const insText = a.insights ? `${summaryPoints(a.insights.engineerSummary).join(' ')} ${summaryPoints(a.insights.founderSummary).join(' ')}` : '';
-        if (q && !`${a.title} ${a.summary} ${insText}`.toLowerCase().includes(q)) return false;
+        if (q && !searchBlob(a).includes(q)) return false;
 
         return true;
     });
+}
+
+function personaNoteHTML() {
+    if (!state.personaRelaxed) return '';
+    return `<p class="persona-note" role="status" style="grid-column: 1 / -1; margin: 0 0 0.5rem; padding: 0.7rem 1rem; border-radius: 10px; background: var(--accent-tint-weak); border: 1px solid var(--accent-tint); color: var(--muted); font-size: 0.85rem;">
+        No founder-specific stories have arrived yet — showing <strong>all</strong> stories until the founder feed catches up.
+    </p>`;
 }
 
 function renderArticle() {
@@ -539,50 +539,67 @@ function renderArticle() {
         state.bookmarks.get(id) ||
         (state.lastViewedArticle?.id === id ? state.lastViewedArticle : null);
 
+    const viewEl = $('#articleView');
+    if (!viewEl) return;
+
     if (!article) {
         const msg = state.loadError
             ? "Couldn't load article data — please retry. The network may be down."
-            : "Article not found. It may have expired.";
-        $('#articleView').innerHTML = `
+            : "Article not found. It may have expired from the 7-day feed.";
+        viewEl.innerHTML = `
             <div class="article-top-bar">
                 <div class="top-bar-left">
-                    <button class="article-nav-btn" onclick="navigateTo('today')">← Back to Today</button>
+                    <button type="button" class="article-nav-btn" data-action="go-home">← Back to Today</button>
                 </div>
             </div>
             <p style="text-align:center; padding: 4rem; color: var(--muted);">${msg}</p>
-            ${state.loadError ? '<div style="text-align:center; padding-bottom: 4rem;"><button class="btn primary" onclick="doRefresh()">Retry Loading</button></div>' : ''}`;
+            ${state.loadError ? '<div style="text-align:center; padding-bottom: 4rem;"><button type="button" class="btn primary" data-action="refresh">Retry Loading</button></div>' : ''}`;
+        viewEl.classList.remove('hidden');
         return;
     }
 
     const saved = state.bookmarks.has(article.id);
     const imgSrc = safeUrl(article.image);
-
-    // --- THE FIX: Define the missing Notes variables ---
     const notesKey = `notes_${article.id}`;
     const savedNotes = safeGet(notesKey, '');
     const ins = article.insights || {};
-    const textForReading = `${article.summary || ''} ${ins.whatHappened || ''} ${summaryPoints(ins.engineerSummary).join(' ')}`;
-    const words = textForReading.trim().split(/\s+/).filter(Boolean).length;
-    const readMins = words === 0 ? 1 : Math.max(1, Math.ceil(words / 200));
-    // ---------------------------------------------------
+    const readMins = Core.readingMinutes(article);
+    const url = safeUrl(article.url);
 
-    // If no image, show a beautiful gradient with the category icon
-    const imgHTML = imgSrc
-        ? `<img src="${imgSrc}" alt="${esc(article.title)}">`
-        : `<div class="article-hero-fallback">
+    const heroFallback = `<div class="article-hero-fallback" aria-hidden="true">
              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(article.category)}</svg>
            </div>`;
+    const imgHTML = imgSrc
+        ? `<img src="${esc(imgSrc)}" alt="${esc(article.title)}" referrerpolicy="no-referrer" data-img-error="1">${heroFallback.replace('class="article-hero-fallback"', 'class="article-hero-fallback" style="display:none;"')}`
+        : heroFallback;
 
-    $('#articleView').innerHTML = `
+    const related = state.articles
+        .filter(a => a.id !== article.id && a.category === article.category)
+        .slice(0, 3);
+    const relatedHTML = related.length
+        ? `<div class="content-section article-related">
+             <h2>More in ${esc(article.category)}</h2>
+             <ul class="related-list">
+               ${related.map(r => `<li><a href="${esc(articleHref(r.id))}" data-action="open-article" data-id="${esc(r.id)}">${esc(r.title)}</a></li>`).join('')}
+             </ul>
+           </div>`
+        : '';
+
+    const whatHappened = insightText(ins.whatHappened)
+        || insightText(state.persona === 'engineer' ? ins.engineerSummary : ins.founderSummary)
+        || insightText(article.summary)
+        || 'No details available.';
+
+    viewEl.innerHTML = `
         <!-- Top Action Bar -->
         <div class="article-top-bar">
             <div class="top-bar-left">
-                <button class="article-nav-btn mobile-only" onclick="document.getElementById('sidebar')?.classList.add('open'); document.getElementById('sidebarOverlay')?.classList.remove('hidden');" style="margin-right: 0.5rem; font-size: 1.2rem;">☰</button>
-                <button class="article-nav-btn" onclick="goBackFromArticle()">← Back</button>
+                <button type="button" class="article-nav-btn mobile-only" data-action="open-sidebar" aria-label="Open sidebar" style="margin-right: 0.5rem; font-size: 1.2rem;">☰</button>
+                <button type="button" class="article-nav-btn" data-action="go-back">← Back</button>
                 <span class="article-breadcrumb">${esc(article.category)}</span>
             </div>
             <div class="top-bar-right">
-                <button class="article-nav-btn ${saved ? 'saved' : ''}" data-id="${esc(article.id)}" onclick="toggleBookmark(this.dataset.id, event)" id="topSaveBtn">
+                <button type="button" class="article-nav-btn ${saved ? 'saved' : ''}" data-id="${esc(article.id)}" data-action="toggle-bookmark" aria-pressed="${saved}" id="topSaveBtn">
                     ${saved ? '★ Saved' : '☆ Save'}
                 </button>
             </div>
@@ -592,41 +609,43 @@ function renderArticle() {
         <div class="article-header-area">
             <h1 class="article-title">${esc(article.title)}</h1>
             <div class="article-meta-line">
-                <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${fmtDate(article.publishedAt)}</span>
-                <span>•</span>
-                <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${readMins} min read</span>
-                <span>•</span>
+                <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${fmtDate(article.publishedAt)}</span>
+                <span aria-hidden="true">•</span>
+                <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${readMins} min read</span>
+                <span aria-hidden="true">•</span>
                 <span class="article-tag">${esc(article.category)}</span>
             </div>
         </div>
 
         <!-- Disclaimer Box -->
         <div class="article-disclaimer">
-            <strong>Note:</strong> This summary is compiled from public RSS feeds (${esc(article.source)}). It is not an official publication. Please refer to the original source link at the bottom for full accuracy.
+            <strong>Note:</strong> This summary is compiled from public RSS feeds (${esc(article.source)}). It is not an official publication. Please refer to the original source link for full accuracy.
         </div>
 
-        <!-- Hero Image (Always shows, uses fallback if no image) -->
+        <!-- Hero Image (fallback icon when no image) -->
         <div class="article-hero-container">${imgHTML}</div>
 
         <!-- Action Buttons -->
         <div class="article-action-row">
-            <button class="action-btn ${saved ? 'active' : ''}" data-id="${esc(article.id)}" data-action="bookmark" onclick="toggleBookmark(this.dataset.id, event)">
+            <button type="button" class="action-btn ${saved ? 'active' : ''}" data-id="${esc(article.id)}" data-action="toggle-bookmark" data-action-kind="bookmark" aria-pressed="${saved}">
                 ${saved ? '★ Saved to Library' : '☆ Save to Library'}
             </button>
-            <button class="action-btn" onclick="document.getElementById('chatToggle').click()" style="display:flex; align-items:center; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Ask AI about this</button>
-            <a href="${safeUrl(article.url) || '#'}" ${safeUrl(article.url) ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'} class="action-btn primary">Read Full Article ↗</a>
+            <button type="button" class="action-btn" data-action="ask-ai" data-id="${esc(article.id)}" style="display:flex; align-items:center; gap:6px;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Ask AI about this</button>
+            ${url
+                ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="action-btn primary">Read Full Article ↗</a>`
+                : '<span class="action-btn" aria-disabled="true" style="opacity:.5; cursor:not-allowed;">No source link</span>'}
         </div>
 
         <!-- Two Column Layout -->
         <div class="article-two-col">
-            
+
             <!-- Left Column: Content -->
             <div class="article-main-content">
-                
+
                 <div class="content-section">
                     <h2>What happened?</h2>
                     <p style="line-height: 1.8; word-break: break-word;">
-                        ${highlightKeywords((ins.whatHappened || (state.persona === 'engineer' ? ins.engineerSummary : ins.founderSummary) || article.summary || 'No details available.').trim())}
+                        ${highlightKeywords(whatHappened)}
                     </p>
                 </div>
 
@@ -641,23 +660,25 @@ function renderArticle() {
                         ${summaryListHTML(ins.founderSummary, article.whyItMatters || article.summary || 'Business summary is not available yet.')}
                     </div>
                 </div>
-                
-                ${ins.whatChanged ? `<div class="content-section"><h2>What changed?</h2><p>${highlightKeywords(ins.whatChanged)}</p></div>` : ''}
-                ${ins.techDetails ? `<div class="content-section"><h2>Technical Details</h2><p>${highlightKeywords(ins.techDetails)}</p></div>` : ''}
-                ${ins.businessImpact ? `<div class="content-section"><h2>Business Impact</h2><p>${highlightKeywords(ins.businessImpact)}</p></div>` : ''}
-                ${ins.learn ? `<div class="content-section"><h2>What can I learn?</h2><p>${highlightKeywords(ins.learn)}</p></div>` : ''}
-                ${ins.action ? `<div class="content-section"><h2>What should I do?</h2><p>${highlightKeywords(ins.action)}</p></div>` : ''}
+
+                ${ins.whatChanged ? `<div class="content-section"><h2>What changed?</h2><p>${highlightKeywords(insightText(ins.whatChanged))}</p></div>` : ''}
+                ${ins.techDetails ? `<div class="content-section"><h2>Technical Details</h2><p>${highlightKeywords(insightText(ins.techDetails))}</p></div>` : ''}
+                ${ins.businessImpact ? `<div class="content-section"><h2>Business Impact</h2><p>${highlightKeywords(insightText(ins.businessImpact))}</p></div>` : ''}
+                ${ins.learn ? `<div class="content-section"><h2>What can I learn?</h2><p>${highlightKeywords(insightText(ins.learn))}</p></div>` : ''}
+                ${ins.action ? `<div class="content-section"><h2>What should I do?</h2><p>${highlightKeywords(insightText(ins.action))}</p></div>` : ''}
+
+                ${relatedHTML}
 
                 <div class="content-section">
                     <h2>References</h2>
                     <ul style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--muted);">
                         <li>Source: <strong>${esc(article.source)}</strong></li>
-                        <li>Original Link: <a href="${safeUrl(article.url) || '#'}" ${safeUrl(article.url) ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault()"'} style="color: var(--accent);">Click here to view original</a></li>
+                        <li>Original Link: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Click here to view original</a>` : 'Unavailable'}</li>
                     </ul>
                 </div>
 
                 <div class="content-section notes-section">
-                    <h2>My Notes</h2>
+                    <h2><label for="articleNotes">My Notes</label></h2>
                     <textarea id="articleNotes" placeholder="Write down important technical insights, frameworks to check out, or project ideas here...">${esc(savedNotes)}</textarea>
                     <p class="notes-hint">Notes are saved automatically in your browser.</p>
                 </div>
@@ -672,10 +693,10 @@ function renderArticle() {
                         <li><span>Date</span> <strong>${fmtDate(article.publishedAt)}</strong></li>
                         <li><span>Source</span> <strong>${esc(article.source)}</strong></li>
                         <li><span>Category</span> <strong>${esc(article.category)}</strong></li>
-                        <li><span>Type</span> <strong>AI Engineering Update</strong></li>
+                        <li><span>Reading time</span> <strong>${readMins} min</strong></li>
                     </ul>
                 </div>
-                
+
                 <div class="sidebar-box">
                     <h3>Related Tags</h3>
                     <div class="sidebar-tags">
@@ -691,7 +712,7 @@ function renderArticle() {
     `;
     state.lastViewedArticle = article;
     document.title = (article.title || '').slice(0, 60) + ' | AI Engineer Pulse';
-    $('#articleView').classList.remove('hidden');
+    viewEl.classList.remove('hidden');
 
     // Auto-save notes functionality
     const notesArea = $('#articleNotes');
@@ -704,7 +725,11 @@ function renderArticle() {
             }, 500); // Save after 0.5s of no typing
         });
     }
-} // <--- THIS WAS MISSING
+}
+
+function emptyStateHTML(inner) {
+    return `<div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; color: var(--muted); width: 100%;">${inner}</div>`;
+}
 
 function renderFeed() {
     const feed = $('#newsFeed');
@@ -714,20 +739,13 @@ function renderFeed() {
 
     if (state.loadError && state.view !== 'article') {
         feed.classList.remove('hidden');
-        const topHeader = document.querySelector('.top-header');
-        if (topHeader) topHeader.classList.remove('hidden');
-
-        const hidesControls = ['reading', 'trends', 'radar', 'github', 'jobs', 'article', 'briefing'];
-        if ($('#controlsBar')) {
-            if (hidesControls.includes(state.view)) $('#controlsBar').classList.add('hidden');
-            else $('#controlsBar').classList.remove('hidden');
-        }
-
+        document.querySelector('.top-header')?.classList.remove('hidden');
+        $('#controlsBar')?.classList.toggle('hidden', NO_CONTROLS_VIEWS.includes(state.view));
         if (trends) trends.classList.add('hidden');
         if (articleView) articleView.classList.add('hidden');
-        feed.innerHTML = `<div style="text-align:center; padding: 4rem 2rem; color: var(--muted);">
+        feed.innerHTML = `<div style="text-align:center; padding: 4rem 2rem; color: var(--muted); grid-column: 1/-1;">
             <p>${esc(state.loadError)}</p>
-            <button class="btn primary" onclick="doRefresh()">Retry Loading</button>
+            <button type="button" class="btn primary" data-action="refresh">Retry Loading</button>
         </div>`;
         return;
     }
@@ -737,20 +755,16 @@ function renderFeed() {
         feed.classList.add('hidden');
         if (trends) trends.classList.add('hidden');
         if (articleView) articleView.classList.remove('hidden');
-        const topHeader = document.querySelector('.top-header');
-        if (topHeader) topHeader.classList.add('hidden');
-        if ($('#controlsBar')) $('#controlsBar').classList.add('hidden');
+        document.querySelector('.top-header')?.classList.add('hidden');
+        $('#controlsBar')?.classList.add('hidden');
         renderArticle();
         return;
-    } else {
-        if (articleView) articleView.classList.add('hidden');
-        const topHeader = document.querySelector('.top-header');
-        if (topHeader) topHeader.classList.remove('hidden');
-        const cb = $('#controlsBar');
-        if (cb && !['reading', 'trends', 'radar', 'github', 'jobs', 'briefing'].includes(state.view)) {
-            cb.classList.remove('hidden');
-        }
     }
+
+    if (articleView) articleView.classList.add('hidden');
+    document.querySelector('.top-header')?.classList.remove('hidden');
+    const cb = $('#controlsBar');
+    if (cb) cb.classList.toggle('hidden', NO_CONTROLS_VIEWS.includes(state.view));
 
     if (state.view === 'briefing') {
         renderBriefing();
@@ -764,301 +778,299 @@ function renderFeed() {
         return;
     }
 
-    // --- REAL FEATURE RENDERERS ---
     if (state.view === 'radar') {
         if (trends) trends.classList.add('hidden');
         feed.classList.remove('hidden');
-
-        const RADAR_TECHS = ['vllm', 'langchain', 'llamaindex', 'mcp', 'h100', 'a100', 'gpt-4', 'gpt-4o', 'claude', 'gemini', 'llama', 'pytorch', 'tensorflow', 'ollama', 'rag', 'fine-tuning', 'inference', 'agents', 'multimodal'];
-        const techCounts = {};
-
-        state.articles.forEach(a => {
-            const text = `${a.title} ${a.summary}`.toLowerCase();
-            RADAR_TECHS.forEach(tech => {
-                if (text.includes(tech)) {
-                    techCounts[tech] = (techCounts[tech] || 0) + 1;
-                }
-            });
-        });
-
-        const sorted = Object.entries(techCounts).sort((a, b) => b[1] - a[1]);
-
-        const adopt = sorted.slice(0, 4).map(c => `<span class="radar-tag">${esc(c[0])}</span>`).join('');
-        const trial = sorted.slice(4, 8).map(c => `<span class="radar-tag">${esc(c[0])}</span>`).join('');
-        const assess = sorted.slice(8, 12).map(c => `<span class="radar-tag">${esc(c[0])}</span>`).join('');
-        const watch = sorted.slice(12).map(c => `<span class="radar-tag">${esc(c[0])}</span>`).join('');
-
-        feed.innerHTML = `
-            <div class="radar-grid" style="grid-column: 1 / -1;">
-                <div class="radar-quadrant adopt">
-                    <h3>Adopt (High Activity)</h3>
-                    <p style="font-size:0.85rem; color:var(--muted);">Proven and heavily discussed this week.</p>
-                    <div class="radar-tags">${adopt || '<span class="radar-tag">Waiting for data...</span>'}</div>
-                </div>
-                <div class="radar-quadrant trial">
-                    <h3>Trial (Growing)</h3>
-                    <p style="font-size:0.85rem; color:var(--muted);">Worth building a POC with.</p>
-                    <div class="radar-tags">${trial || '<span class="radar-tag">Waiting for data...</span>'}</div>
-                </div>
-                <div class="radar-quadrant assess">
-                    <h3>Assess (Emerging)</h3>
-                    <p style="font-size:0.85rem; color:var(--muted);">Explore to understand potential.</p>
-                    <div class="radar-tags">${assess || '<span class="radar-tag">Waiting for data...</span>'}</div>
-                </div>
-                <div class="radar-quadrant watch">
-                    <h3>Watch (Niche)</h3>
-                    <p style="font-size:0.85rem; color:var(--muted);">Keep an eye on, but don't build yet.</p>
-                    <div class="radar-tags">${watch || '<span class="radar-tag">Waiting for data...</span>'}</div>
-                </div>
-            </div>
-        `;
+        renderRadar(feed);
         return;
     }
 
     if (state.view === 'github') {
         if (trends) trends.classList.add('hidden');
         feed.classList.remove('hidden');
-        const repos = state.news && state.news.githubTrending ? state.news.githubTrending : [];
-
-        if (repos.length === 0) {
-            feed.innerHTML = `<p style="color:var(--muted)">No GitHub trending data yet. Run the scraper!</p>`;
-            return;
-        }
-
-        feed.innerHTML = repos.map(r => `
-            <div class="trending-card" style="grid-column: 1 / -1;">
-                <div class="trending-header">
-                    <a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>${esc(r.name)}</h3></a>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </div>
-                <p style="color:var(--muted); font-size:0.9rem;">${esc(r.description)}</p>
-                <div class="repo-stats">
-                    <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${(r.stars ?? 0).toLocaleString()}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path><path d="M12 12v3"></path></svg> ${(r.forks ?? 0).toLocaleString()}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> ${esc(r.language || 'Unknown')}</span>
-                </div>
-            </div>
-        `).join('');
+        renderGithub(feed);
         return;
     }
 
     if (state.view === 'jobs') {
         if (trends) trends.classList.add('hidden');
         feed.classList.remove('hidden');
-        const jobs = state.news && state.news.jobs ? state.news.jobs : [];
-
-        if (jobs.length === 0) {
-            feed.innerHTML = `<p style="color:var(--muted)">No job data yet. Run the scraper!</p>`;
-            return;
-        }
-
-        feed.innerHTML = jobs.map(j => `
-            <div class="job-card" style="grid-column: 1 / -1;">
-                <div class="job-header">
-                    <h3>${esc(j.title)}</h3>
-                    <span style="color:var(--muted); font-size:0.85rem;">${esc(j.company)}</span>
-                </div>
-                <div class="job-meta">
-                    <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${esc(j.location)}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> ${esc(j.salary)}</span>
-                </div>
-                <div class="card-actions" style="margin-top: 1rem;">
-                    <a href="${safeUrl(j.url)}" target="_blank" rel="noopener noreferrer" class="btn primary">Apply Now ↗</a>
-                </div>
-            </div>
-        `).join('');
+        renderJobs(feed);
         return;
     }
-    // --- END REAL FEATURE RENDERERS ---
 
     if (trends) trends.classList.add('hidden');
     feed.classList.remove('hidden');
 
     let list = [];
     if (state.view === 'reading') {
-        list = [...state.bookmarks.values()].sort((a, b) => new Date(b.savedAt || b.publishedAt) - new Date(a.savedAt || a.publishedAt));
+        // Reading list ignores persona/date/cutoff — saved items stay visible forever.
+        list = applyFilters([...state.bookmarks.values()], { persona: false, cutoff: 0 });
+        list.sort((a, b) => new Date(b.savedAt || b.publishedAt) - new Date(a.savedAt || a.publishedAt));
     } else {
         list = applyFilters(state.articles);
-
-        if (state.view === 'research') {
-            list = list.filter(a => a.category === 'Research');
-        } else if (state.view === 'tools') {
-            list = list.filter(a => a.category === 'AI Frameworks');
-        }
-    }
-
-    if (state.view !== 'reading') {
+        if (state.view === 'research') list = list.filter(a => a.category === 'Research');
+        else if (state.view === 'tools') list = list.filter(a => a.category === 'AI Frameworks');
         list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
     }
 
     if (list.length === 0) {
-        const emptyStyle = "grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; color: var(--muted); width: 100%;";
-
         if (state.view === 'today') {
-            let msg = state.persona === 'founder' ? 'No founder-focused news from the last 7 days.' : 'No news from the last 7 days.';
-            if (state.news && state.news.generatedAt) {
-                const age = Date.now() - new Date(state.news.generatedAt).getTime();
-                if (age > 7 * 24 * 3600 * 1000) {
-                    msg = 'The daily news update is currently delayed. Please check the Weekly Overview for older articles.';
-                }
+            let msg = 'No news from the last 7 days.';
+            const check = state.news ? Core.staleness(state.news.generatedAt) : { unknown: true };
+            if (check.unknown || check.stale) {
+                msg = 'The daily news update is currently delayed. Please check the Weekly Overview for older articles.';
             }
-            feed.innerHTML = `<div style="${emptyStyle}">${msg}<br><br><button class="btn primary" onclick="navigateTo('weekly')">Check Weekly Overview</button></div>`;
+            feed.innerHTML = emptyStateHTML(`${msg}<br><br><button type="button" class="btn primary" data-action="nav" data-view="weekly">Check Weekly Overview</button>`);
         } else if (state.view === 'research') {
-            feed.innerHTML = `<div style="${emptyStyle}">No new research papers today. Try checking the Weekly Overview.</div>`;
+            feed.innerHTML = emptyStateHTML(`No new research papers today. Try checking the <a href="${esc(buildPath('/weekly'))}" data-action="nav" data-view="weekly">Weekly Overview</a>.`);
         } else if (state.view === 'reading') {
-            feed.innerHTML = `<div style="${emptyStyle}">Your reading list is empty.<br><br><button class="btn primary" onclick="navigateTo('today')">Browse Today's News</button></div>`;
+            feed.innerHTML = state.bookmarks.size === 0
+                ? emptyStateHTML(`Your reading list is empty.<br><br><button type="button" class="btn primary" data-action="nav" data-view="today">Browse Today's News</button>`)
+                : emptyStateHTML(`Nothing in your reading list matched these filters.<br><br><button type="button" class="btn" data-action="reset-filters">Reset Filters</button>`);
         } else if (state.view === 'tools') {
-            feed.innerHTML = `<div style="${emptyStyle}">No new releases today. Check back tomorrow.</div>`;
+            feed.innerHTML = emptyStateHTML('No new releases today. Check back tomorrow.');
+        } else if (state.view === 'weekly') {
+            feed.innerHTML = emptyStateHTML('No news collected in the last 7 days.<br><br><button type="button" class="btn primary" data-action="refresh">Refresh</button>');
         } else {
-            feed.innerHTML = `<div style="${emptyStyle}">Nothing matched your filters.<br><br><button class="btn" onclick="document.getElementById('searchInput').value=''; document.getElementById('categoryFilter').value=''; renderFeed();">Reset Filters</button></div>`;
+            feed.innerHTML = emptyStateHTML(`Nothing matched your filters.<br><br><button type="button" class="btn" data-action="reset-filters">Reset Filters</button>`);
         }
     } else {
-        feed.innerHTML = list.map(cardHTML).join('');
+        let html = list.map(cardHTML).join('');
+        if (state.view === 'reading') {
+            html = (state.user
+                ? ''
+                : `<p class="persona-note" style="grid-column: 1 / -1; margin: 0 0 0.5rem; color: var(--muted); font-size: 0.85rem;">Saved on this device. <button type="button" class="btn text-btn" data-action="open-auth" style="min-height:auto; padding:0;">Sign in</button> to sync across devices.</p>`) + html;
+        } else if (state.view === 'today' || state.view === 'weekly') {
+            html = personaNoteHTML() + html;
+        }
+        feed.innerHTML = html;
     }
+}
+
+function renderRadar(feed) {
+    const RADAR_TECHS = ['vllm', 'langchain', 'llamaindex', 'mcp', 'h100', 'a100', 'gpt-4', 'gpt-4o', 'claude', 'gemini', 'llama', 'pytorch', 'tensorflow', 'ollama', 'rag', 'fine-tuning', 'inference', 'agents', 'multimodal'];
+    const techCounts = {};
+
+    state.articles.forEach(a => {
+        const ins = a.insights || {};
+        const text = `${a.title} ${a.summary} ${insightText(ins.whatHappened)} ${insightText(ins.engineerSummary)}`.toLowerCase();
+        RADAR_TECHS.forEach(tech => {
+            if (text.includes(tech)) techCounts[tech] = (techCounts[tech] || 0) + 1;
+        });
+    });
+
+    const sorted = Object.entries(techCounts).sort((a, b) => b[1] - a[1]);
+    const n = sorted.length;
+    const q = Math.max(1, Math.ceil(n / 4));
+    const adopt = sorted.slice(0, q).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
+    const trial = sorted.slice(q, q * 2).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
+    const assess = sorted.slice(q * 2, q * 3).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
+    const watch = sorted.slice(q * 3).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
+    const placeholder = '<span class="radar-tag">Waiting for data...</span>';
+
+    feed.innerHTML = `
+        <div class="radar-grid" style="grid-column: 1 / -1;">
+            <div class="radar-quadrant adopt">
+                <h3>Adopt (High Activity)</h3>
+                <p style="font-size:0.85rem; color:var(--muted);">Proven and heavily discussed this week.</p>
+                <div class="radar-tags">${adopt || placeholder}</div>
+            </div>
+            <div class="radar-quadrant trial">
+                <h3>Trial (Growing)</h3>
+                <p style="font-size:0.85rem; color:var(--muted);">Worth building a POC with.</p>
+                <div class="radar-tags">${trial || placeholder}</div>
+            </div>
+            <div class="radar-quadrant assess">
+                <h3>Assess (Emerging)</h3>
+                <p style="font-size:0.85rem; color:var(--muted);">Explore to understand potential.</p>
+                <div class="radar-tags">${assess || placeholder}</div>
+            </div>
+            <div class="radar-quadrant watch">
+                <h3>Watch (Niche)</h3>
+                <p style="font-size:0.85rem; color:var(--muted);">Keep an eye on, but don't build yet.</p>
+                <div class="radar-tags">${watch || placeholder}</div>
+            </div>
+        </div>
+    `;
+}
+
+function renderGithub(feed) {
+    const repos = state.news && Array.isArray(state.news.githubTrending) ? state.news.githubTrending : [];
+    if (repos.length === 0) {
+        feed.innerHTML = emptyStateHTML('No GitHub trending data yet. Run the scraper!');
+        return;
+    }
+    feed.innerHTML = repos.map(r => {
+        const url = safeUrl(r.url);
+        const name = esc(r.name || 'Unknown repo');
+        return `
+            <div class="trending-card" style="grid-column: 1 / -1;">
+                <div class="trending-header">
+                    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>${name}</h3></a>` : `<h3>${name}</h3>`}
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <p style="color:var(--muted); font-size:0.9rem;">${esc(r.description || 'No description provided.')}</p>
+                <div class="repo-stats">
+                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${(Number(r.stars) || 0).toLocaleString()}</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path><path d="M12 12v3"></path></svg> ${(Number(r.forks) || 0).toLocaleString()}</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> ${esc(r.language || 'Unknown')}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderJobs(feed) {
+    const jobs = state.news && Array.isArray(state.news.jobs) ? state.news.jobs : [];
+    if (jobs.length === 0) {
+        feed.innerHTML = emptyStateHTML('No job data yet. Run the scraper!');
+        return;
+    }
+    feed.innerHTML = jobs.map(j => {
+        const url = safeUrl(j.url);
+        return `
+            <div class="job-card" style="grid-column: 1 / -1;">
+                <div class="job-header">
+                    <h3>${esc(j.title || 'Untitled role')}</h3>
+                    <span style="color:var(--muted); font-size:0.85rem;">${esc(j.company || '')}</span>
+                </div>
+                <div class="job-meta">
+                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${esc(j.location || 'Remote')}</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> ${esc(j.salary || 'Competitive')}</span>
+                </div>
+                <div class="card-actions" style="margin-top: 1rem;">
+                    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary">Apply Now ↗</a>` : '<span class="btn" aria-disabled="true" style="opacity:.5;">Link unavailable</span>'}
+                </div>
+            </div>
+        `;
+    }).join('');
 }
 
 function renderBriefing() {
     const feed = $('#newsFeed');
     const trends = $('#trendsChart');
     if (trends) trends.classList.add('hidden');
-    if (feed) feed.classList.remove('hidden');
+    if (!feed) return;
+    feed.classList.remove('hidden');
 
-    // 1. Today's articles (last 7 days, matches applyFilters) + persona filter
-    const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
-    const todayArticles = state.articles.filter(a => {
-        if (new Date(a.publishedAt).getTime() < cutoff) return false;
-        if (state.persona === 'engineer' && a.audience === 'founder') return false;
-        // STRICT FILTER: Only show articles tagged as founder or all
-        if (state.persona === 'founder' && a.audience && a.audience !== 'founder' && a.audience !== 'all') return false;
-        return true;
-    });
+    // Stories from the same 7-day window the rest of the app uses.
+    const cutoff = Date.now() - Core.RETENTION_DAYS * Core.DAY;
+    const recent = state.articles.filter(a => new Date(a.publishedAt).getTime() >= cutoff);
+    const personaRes = Core.personaFilter(recent, state.persona);
+    const todayArticles = personaRes.items;
 
-    // 2. Group by category
+    // Group by category
     const byCat = {};
     todayArticles.forEach(a => (byCat[a.category] = byCat[a.category] || []).push(a));
     const categories = Object.keys(byCat).sort((a, b) => byCat[b].length - byCat[a].length);
 
     if (!categories.length) {
         const emptyMsg = state.persona === 'founder'
-            ? 'No founder-focused stories in the last 24 hours.'
-            : 'No news collected in the last 24 hours.';
+            ? 'No stories collected in the last 7 days.'
+            : 'No news collected in the last 7 days.';
         feed.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:4rem 2rem; color:var(--muted);">
             ${emptyMsg}<br><br>
-            <button class="btn primary" onclick="navigateTo('weekly')">Check Weekly Overview</button>
+            <button type="button" class="btn primary" data-action="nav" data-view="weekly">Check Weekly Overview</button>
         </div>`;
         return;
     }
 
-    // 3. Pick selected category (fallback = first)
+    // Pick selected category (fallback = first)
     const selected = state.briefCategory && byCat[state.briefCategory]
         ? state.briefCategory
         : categories[0];
 
-    // 4. Pills
+    // Pills
     const pills = categories.map(cat => `
-        <button class="brief-cat-pill ${cat === selected ? 'active' : ''}" data-cat="${esc(cat)}">
+        <button type="button" class="brief-cat-pill ${cat === selected ? 'active' : ''}" data-brief-cat="${esc(cat)}" aria-pressed="${cat === selected}">
             ${esc(cat)} <span class="brief-count">${byCat[cat].length}</span>
         </button>
     `).join('');
 
-    // 5. Briefs for selected category — relevance first, then recency
-    const items = byCat[selected]
-        .sort((a, b) =>
-            (b.relevanceScore || 0) - (a.relevanceScore || 0) ||
-            new Date(b.publishedAt) - new Date(a.publishedAt));
+    // Briefs for selected category — relevance first, then recency
+    const items = byCat[selected].slice().sort((a, b) =>
+        (b.relevanceScore || 0) - (a.relevanceScore || 0) ||
+        new Date(b.publishedAt) - new Date(a.publishedAt));
 
     feed.innerHTML = `
         <div class="brief-wrap" style="grid-column: 1 / -1;">
-            <div class="brief-cats">${pills}</div>
+            ${personaRes.relaxed ? personaNoteHTML().replace('grid-column: 1 / -1;', '') : ''}
+            <div class="brief-cats" role="group" aria-label="Briefing categories">${pills}</div>
             <div class="brief-list">${items.map(briefCardHTML).join('')}</div>
         </div>
     `;
-
-    feed.querySelectorAll('.brief-cat-pill').forEach(btn => {
-        btn.onclick = () => {
-            state.briefCategory = btn.dataset.cat;
-            renderBriefing();
-        };
-    });
 }
 
 function briefCardHTML(a) {
     const ins = a.insights || {};
     let brief = state.persona === 'engineer' ? ins.engineerSummary : ins.founderSummary;
 
-    // Fallback: If AI failed, extract only the first 2 sentences from the raw RSS text
-    if (!brief && a.summary) {
-        const sentences = a.summary.match(/[^.!?]+[.!?]+/g) || [a.summary];
+    // Fallback: if AI failed, extract only the first 2 sentences from the raw RSS text
+    if (!insightText(brief) && a.summary) {
+        const sentences = String(a.summary).match(/[^.!?]+[.!?]+/g) || [a.summary];
         brief = sentences.slice(0, 2).join(' ').trim();
     }
 
-    brief = (brief || 'No brief available.').replace(/\s+/g, ' ').trim();
-
     const saved = state.bookmarks.has(a.id);
+    const url = safeUrl(a.url);
 
     return `
         <article class="brief-card" data-id="${esc(a.id)}">
             <div class="brief-head">
-                <h3 class="brief-title"
-                    onclick="navigateToArticle(this.closest('.brief-card').dataset.id, event)">
-                    ${esc(a.title)}
+                <h3 class="brief-title">
+                    <a class="brief-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a>
                 </h3>
-                <button class="brief-save ${saved ? 'saved' : ''}"
-                    data-save-id="${esc(a.id)}"
-                    onclick="toggleBookmark(this.dataset.saveId, event)"
-                    aria-label="Save">${saved ? '★' : '☆'}</button>
+                <button type="button" class="brief-save ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" data-action="toggle-bookmark" data-id="${esc(a.id)}" aria-label="${saved ? 'Remove from reading list' : 'Save to reading list'}" aria-pressed="${saved}">${saved ? '★' : '☆'}</button>
             </div>
-        <div class="brief-body"><strong>For ${state.persona === 'engineer' ? 'AI Engineer' : 'Founder'}</strong>${summaryListHTML(brief, a.summary || 'No summary available.')}</div>
+            <div class="brief-body"><strong>For ${state.persona === 'engineer' ? 'AI Engineer' : 'Founder'}</strong>${summaryListHTML(brief, a.summary || 'No summary available.')}</div>
             <div class="brief-meta">
                 <span>${esc(a.source)}</span>
-                <span>•</span>
+                <span aria-hidden="true">•</span>
                 <span>${fmtDate(a.publishedAt)}</span>
-                <a href="${safeUrl(a.url)}" target="_blank" rel="noopener">Read ↗</a>
+                ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read ↗</a>` : ''}
             </div>
         </article>`;
 }
 
 function renderTrends() {
     const cats = {};
-    // Filter by persona ONLY (ignore search/date inputs to prevent stale filter data)
-    const filtered = state.articles.filter(a => {
-        if (state.persona === 'engineer' && a.audience === 'founder') return false;
-        if (state.persona === 'founder' && a.audience && a.audience !== 'founder' && a.audience !== 'all') return false;
-        return true;
-    });
+    const { items: filtered } = Core.personaFilter(state.articles, state.persona);
     filtered.forEach(a => { cats[a.category] = (cats[a.category] || 0) + 1; });
     const sorted = Object.entries(cats).sort((a, b) => b[1] - a[1]);
     const max = sorted[0]?.[1] || 1;
 
     const el = $('#trendsChart');
     if (!el) return;
-    el.innerHTML = sorted.map(([c, n]) =>
-        `<div class="trend-row"><span>${esc(c)}</span><div class="trend-bar"><div style="width:${(n / max) * 100}%"></div></div><span>${n}</span></div>`
-    ).join('') || '<p style="color:var(--muted)">No data yet.</p>';
+    el.innerHTML = sorted.length
+        ? sorted.map(([c, n]) =>
+            `<div class="trend-row"><span>${esc(c)}</span><div class="trend-bar" role="img" aria-label="${esc(c)}: ${n} stories"><div style="width:${Math.round((n / max) * 100)}%"></div></div><span>${n}</span></div>`
+        ).join('')
+        : '<p style="color:var(--muted)">No data yet.</p>';
 }
 
 function renderCategoryDropdown() {
     const sel = $('#categoryFilter');
     if (!sel) return;
+    const prev = sel.value;
     const cats = [...new Set(state.articles.map(a => a.category))].sort();
     sel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (cats.includes(prev)) sel.value = prev;
 }
 
 function renderDateDropdown() {
     const sel = $('#dateFilter');
     if (!sel) return;
-
-    // Get unique local date strings (YYYY-MM-DD)
-    const dates = [...new Set(state.articles.map(a => {
-        const d = new Date(a.publishedAt);
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }))].sort().reverse();
-
+    const prev = sel.value;
+    const dates = [...new Set(state.articles.map(a => Core.localDateKey(a.publishedAt)).filter(Boolean))].sort().reverse();
     sel.innerHTML = '<option value="">All dates</option>' + dates.map(d => {
         const dateObj = new Date(d + 'T00:00:00');
-        const formatted = dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-        return `<option value="${d}">${formatted}</option>`;
+        const formatted = Number.isNaN(dateObj.getTime())
+            ? d
+            : dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        return `<option value="${d}">${esc(formatted)}</option>`;
     }).join('');
+    if (dates.includes(prev)) sel.value = prev;
 }
 
 /* ---------- Bookmarks (local + cloud, permanent) ---------- */
@@ -1073,18 +1085,25 @@ function loadLocalBookmarks() {
             }
         }
     } catch { /* corrupt storage — start clean */ }
+    updateReadingCount();
 }
 
-function safeGet(k, fallback = null) { try { return localStorage.getItem(k) ?? fallback; } catch { return fallback; } }
-function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }
+function updateReadingCount() {
+    const badge = document.getElementById('readingCount');
+    if (!badge) return;
+    const n = state.bookmarks.size;
+    badge.textContent = n > 0 ? String(n) : '';
+    badge.classList.toggle('hidden', n === 0);
+}
 
 let _quotaWarned = false;
 function saveLocalBookmarks() {
     const ok = safeSet('bookmarks', JSON.stringify([...state.bookmarks.values()]));
     if (!ok && !_quotaWarned) {
         _quotaWarned = true;
-        toast('Browser storage full — new bookmarks will not persist after reload.');
+        toast('Browser storage full — new bookmarks will not persist after reload.', 'error');
     }
+    updateReadingCount();
 }
 
 async function syncFromCloud() {
@@ -1092,7 +1111,7 @@ async function syncFromCloud() {
     const userId = state.user.id;
     const { data, error } = await sb.from('bookmarks').select('article_data').eq('user_id', userId);
 
-    if (error) { toast('Failed to sync cloud bookmarks.'); return false; }
+    if (error) { toast('Failed to sync cloud bookmarks.', 'error'); return false; }
     const cloudIds = new Set();
     if (data) {
         for (const row of data) {
@@ -1121,7 +1140,7 @@ async function syncFromCloud() {
     }
 
     if (failed > 0) {
-        toast(`${failed} bookmark(s) failed to upload.`);
+        toast(`${failed} bookmark(s) failed to upload.`, 'error');
         return false;
     }
 
@@ -1129,8 +1148,46 @@ async function syncFromCloud() {
     return true;
 }
 
+/** CSS.escape polyfill for older mobile browsers. */
+function cssEscape(value) {
+    if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') return CSS.escape(value);
+    return String(value).replace(/[^a-zA-Z0-9_-]/g, ch => '\\' + ch);
+}
+
+/** Update every bookmark button for an article, wherever it is rendered. */
+function refreshBookmarkButtons(id, saved) {
+    const sel = cssEscape(id);
+    const cardBtn = document.querySelector(`.save[data-save-id="${sel}"]`);
+    if (cardBtn) {
+        cardBtn.classList.toggle('saved', saved);
+        cardBtn.setAttribute('aria-pressed', String(saved));
+        cardBtn.innerHTML = saved ? '★ Saved' : '☆ Save';
+    }
+    const briefBtn = document.querySelector(`.brief-save[data-save-id="${sel}"]`);
+    if (briefBtn) {
+        briefBtn.classList.toggle('saved', saved);
+        briefBtn.setAttribute('aria-pressed', String(saved));
+        briefBtn.setAttribute('aria-label', saved ? 'Remove from reading list' : 'Save to reading list');
+        briefBtn.textContent = saved ? '★' : '☆';
+    }
+    if (state.view === 'article') {
+        const topBtn = document.getElementById('topSaveBtn');
+        if (topBtn) {
+            topBtn.classList.toggle('saved', saved);
+            topBtn.setAttribute('aria-pressed', String(saved));
+            topBtn.innerHTML = saved ? '★ Saved' : '☆ Save';
+        }
+        $$('#articleView .action-btn[data-action-kind="bookmark"]').forEach(b => {
+            b.classList.toggle('active', saved);
+            b.setAttribute('aria-pressed', String(saved));
+            b.innerHTML = saved ? '★ Saved to Library' : '☆ Save to Library';
+        });
+    }
+}
+
 window.toggleBookmark = async function (id, event) {
     if (event) event.stopPropagation();
+    if (!id) return;
     if (state._bmBusy?.has(id)) return;
     (state._bmBusy = state._bmBusy || new Set()).add(id);
 
@@ -1144,46 +1201,18 @@ window.toggleBookmark = async function (id, event) {
             state.bookmarks.delete(id);
             if (sb && state.user) {
                 const { error } = await sb.from('bookmarks').delete().eq('user_id', state.user.id).eq('article_id', id);
-                if (error) toast('Cloud delete failed — removed locally only.');
+                if (error) toast('Cloud delete failed — removed locally only.', 'error');
             }
         } else {
             const snapshot = { ...article, savedAt: new Date().toISOString() };
             state.bookmarks.set(id, snapshot);
             if (sb && state.user) {
                 const { error } = await sb.from('bookmarks').upsert({ user_id: state.user.id, article_id: id, article_data: snapshot });
-                if (error) toast('Cloud save failed — bookmark kept locally this session.');
+                if (error) toast('Cloud save failed — bookmark kept locally this session.', 'error');
             }
         }
         saveLocalBookmarks();
-
-        // Update standard feed buttons
-        const btn = document.querySelector(`.save[data-save-id="${CSS.escape(id)}"]`);
-        if (btn) {
-            if (isSaved) { btn.classList.remove('saved'); btn.innerHTML = '☆ Save'; }
-            else { btn.classList.add('saved'); btn.innerHTML = '★ Saved'; }
-        }
-
-        const briefBtn = document.querySelector(`.brief-save[data-save-id="${CSS.escape(id)}"]`);
-        if (briefBtn) {
-            if (isSaved) { briefBtn.classList.remove('saved'); briefBtn.textContent = '☆'; }
-            else { briefBtn.classList.add('saved'); briefBtn.textContent = '★'; }
-        }
-
-        // Update article view buttons if we are currently viewing an article
-        if (state.view === 'article') {
-            const topBtn = document.getElementById('topSaveBtn');
-            if (topBtn) {
-                if (isSaved) { topBtn.classList.remove('saved'); topBtn.innerHTML = '☆ Save'; }
-                else { topBtn.classList.add('saved'); topBtn.innerHTML = '★ Saved'; }
-            }
-            const actionBtns = document.querySelectorAll('#articleView .action-btn');
-            actionBtns.forEach(b => {
-                if (b.dataset.action === 'bookmark') {
-                    if (isSaved) { b.classList.remove('active'); b.innerHTML = '☆ Save to Library'; }
-                    else { b.classList.add('active'); b.innerHTML = '★ Saved to Library'; }
-                }
-            });
-        }
+        refreshBookmarkButtons(id, !isSaved);
 
         if (state.view === 'reading') renderFeed();
     } finally {
@@ -1193,32 +1222,38 @@ window.toggleBookmark = async function (id, event) {
 
 /* ---------- Auth ---------- */
 async function initAuth() {
-    const closeModals = () => { $('#authModal')?.classList.add('hidden'); if ($('#authStatus')) $('#authStatus').textContent = ''; returnFocus(); };
     let lastFocused = null;
-
+    const modal = $('#authModal');
+    const closeModals = () => {
+        modal?.classList.add('hidden');
+        if ($('#authStatus')) $('#authStatus').textContent = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
     const open = () => {
         lastFocused = document.activeElement;
-        $('#authModal')?.classList.remove('hidden');
+        modal?.classList.remove('hidden');
         if (!$('#signupView')?.classList.contains('hidden')) $('#signupUsername')?.focus();
         else if (!$('#forgotView')?.classList.contains('hidden')) $('#forgotUsername')?.focus();
         else if (!$('#recoveryView')?.classList.contains('hidden')) $('#recoveryPassword')?.focus();
         else $('#loginUsername')?.focus();
     };
     window.openAuthModal = open;
-    const returnFocus = () => { if (lastFocused) lastFocused.focus(); };
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#authModal')?.classList.contains('hidden')) closeModals(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModals();
+    });
 
     // Init password toggle ARIA state on load
-    document.querySelectorAll('.pwd-toggle').forEach(t => {
+    $$('.pwd-toggle').forEach(t => {
         t.setAttribute('aria-pressed', 'false');
         t.setAttribute('aria-label', 'Show password');
     });
     // Single delegated password toggle
-    $('#authModal')?.addEventListener('click', e => {
+    modal?.addEventListener('click', e => {
         const t = e.target.closest('.pwd-toggle');
         if (!t) return;
         const input = document.getElementById(t.dataset.pwd);
+        if (!input) return;
         const show = input.type === 'password';
         input.type = show ? 'text' : 'password';
         t.setAttribute('aria-pressed', String(show));
@@ -1226,15 +1261,15 @@ async function initAuth() {
     });
 
     const authBtn = $('#authBtn');
-    if (authBtn) authBtn.onclick = () => {
+    if (authBtn) authBtn.addEventListener('click', () => {
         if (state.user && sb) { sb.auth.signOut(); return; }
         open();
-    };
+    });
     const on = (sel, ev, fn) => { const el = $(sel); if (el) el[ev] = fn; };
 
     on('#authClose', 'onclick', closeModals);
     on('#authClose2', 'onclick', closeModals);
-    on('#authModal', 'onclick', (e) => { if (e.target.id === 'authModal') closeModals(); });
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModals(); });
 
     on('#tabLogin', 'onclick', () => switchTab('login'));
     on('#tabSignup', 'onclick', () => switchTab('signup'));
@@ -1252,8 +1287,8 @@ async function initAuth() {
         toggle('recoveryView', which === 'recovery');
 
         const tabL = $('#tabLogin'), tabS = $('#tabSignup');
-        if (tabL) tabL.classList.toggle('active', which === 'login');
-        if (tabS) tabS.classList.toggle('active', which === 'signup');
+        if (tabL) { tabL.classList.toggle('active', which === 'login'); tabL.setAttribute('aria-selected', String(which === 'login')); }
+        if (tabS) { tabS.classList.toggle('active', which === 'signup'); tabS.setAttribute('aria-selected', String(which === 'signup')); }
 
         const stat = $('#authStatus'); if (stat) stat.textContent = '';
     }
@@ -1372,37 +1407,89 @@ async function setUser(u) {
     } catch (e) {
         syncedOk = false;
         console.error('Sync failed:', e);
-        toast('Could not sync bookmarks — will retry on next change.');
+        toast('Could not sync bookmarks — will retry on next change.', 'error');
     }
 
     if (syncedOk) lastUserId = u?.id ?? null;
     renderFeed();
 }
 
-
 /* ---------- Manual Refresh ---------- */
+let _refreshBusy = false;
 window.doRefresh = async function () {
-    const success = await loadNews();
-    if (success) toast('News data reloaded from server.');
-    else toast('Failed to reload news data.');
-    return success;
+    if (_refreshBusy) return false;
+    _refreshBusy = true;
+    const btn = $('#refreshBtn');
+    if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+    try {
+        const success = await loadNews();
+        if (success) toast('News data reloaded from server.', 'success');
+        else toast('Failed to reload news data.', 'error');
+        return success;
+    } finally {
+        _refreshBusy = false;
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+    }
 };
 
 function initRefresh() {
     const btn = $('#refreshBtn');
-    if (btn) btn.onclick = window.doRefresh;
+    if (btn) btn.addEventListener('click', window.doRefresh);
 }
 
 /* ---------- Chatbot (Local Data Search) ---------- */
 function initChat() {
     const panel = $('#chatPanel'), msgs = $('#chatMessages');
     if (!panel || !msgs) return;
-    if ($('#chatToggle')) $('#chatToggle').onclick = () => panel.classList.toggle('hidden');
-    if ($('#chatClose')) $('#chatClose').onclick = () => panel.classList.add('hidden');
+
+    const toggleChat = (forceOpen) => {
+        const show = forceOpen === true ? true : panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !show);
+        $('#chatToggle')?.setAttribute('aria-expanded', String(show));
+        if (show) {
+            if (!msgs.childElementCount) {
+                addMsg('ai', "Hi! I'm the **Pulse assistant**. Ask me about today's news (try *OpenAI*, *RAG* or *agents*) or type **help** to see what I can do.");
+            }
+            setTimeout(() => $('#chatInput')?.focus(), 60);
+        }
+    };
+    window.toggleChatPanel = (open) => {
+        if (open === undefined) { toggleChat(); return; }
+        toggleChat(open === true);
+    };
+
+    /** "Ask AI about this" — opens the chat with a ready-made brief of the article. */
+    window.askAboutArticle = (article) => {
+        toggleChat(true);
+        if (!article) return;
+        const ins = article.insights || {};
+        const eng = insightText(ins.engineerSummary);
+        const fnd = insightText(ins.founderSummary);
+        const what = insightText(ins.whatHappened) || insightText(article.summary);
+        const trim = (t, n = 220) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
+        const parts = [];
+        parts.push(`**${String(article.title || '').replace(/[*_`~]/g, '')}**`);
+        parts.push(`*${String(article.source || 'Unknown').replace(/[*_`~]/g, '')} · ${String(article.category || 'General AI').replace(/[*_`~]/g, '')}*`);
+        if (what) parts.push(trim(what));
+        if (eng) parts.push('**For engineers\n' + trim(eng) + '**');
+        if (fnd) parts.push('**For founders\n' + trim(fnd) + '**');
+        parts.push(`_${(article.url ? 'Open the original source for the full story.' : 'No source link available.')}_`);
+        addMsg('ai', parts.join('\n\n'));
+    };
+
+    const chatToggle = $('#chatToggle');
+    if (chatToggle) {
+        chatToggle.setAttribute('aria-expanded', 'false');
+        chatToggle.setAttribute('aria-controls', 'chatPanel');
+        chatToggle.addEventListener('click', () => toggleChat());
+    }
+    if ($('#chatClose')) $('#chatClose').addEventListener('click', () => toggleChat(false));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !panel.classList.contains('hidden')) { toggleChat(false); chatToggle?.focus(); }
+    });
 
     let isChatPending = false;
-    if ($('#chatForm')) $('#chatForm').onsubmit = async e => {
-        e.preventDefault();
+    async function submitChat() {
         if (isChatPending) return;
         const input = $('#chatInput');
         const text = input.value.trim();
@@ -1430,8 +1517,10 @@ function initChat() {
                 isChatPending = false;
                 if (submitBtn) submitBtn.disabled = false;
             }
-        }, 500);
-    };
+        }, 350);
+    }
+
+    if ($('#chatForm')) $('#chatForm').onsubmit = (e) => { e.preventDefault(); submitChat(); };
 
     function addMsg(role, text) {
         const div = document.createElement('div');
@@ -1440,7 +1529,7 @@ function initChat() {
         if (role === 'user') {
             div.textContent = text; // Prevent XSS
         } else {
-            // Since searchLocalData returns raw text with \n, we format it safely
+            // searchLocalData returns raw text with \n; format it safely
             const safeText = esc(text)
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                 .replace(/\*(.*?)\*/g, '<em>$1</em>');
@@ -1454,62 +1543,49 @@ function initChat() {
 }
 
 function searchLocalData(query) {
-    const q = query.toLowerCase();
+    const q = String(query || '').toLowerCase();
 
     // 1. Answer App Feature Questions
-    if (/^\s*(help|what can i do|what is this app|how (to|can) (i|you))\s*[?.!]?\s*$/i.test(q.trim())) {
+    if (/^\s*(help|what can i do|what is this app|how (to|can) (i|you)|features)\s*[?.!]?\s*$/i.test(q.trim())) {
         return "Welcome to **AI Pulse**, your free daily source for AI engineering news! Here is what you can do:\n\n" +
-            "• **Today's Overview**: See the freshest AI engineering news from the last 24 hours.\n" +
+            "• **Today's Overview**: See the freshest AI engineering news from the last 7 days.\n" +
             "• **Weekly Overview**: View everything collected in the last 7 days.\n" +
-            "• **Briefing / Research / Tools**: Click the sidebar to filter news by category.\n" +
-            "• **Trends**: See a chart of the most active categories.\n" +
-            "• **Reading List**: Click '☆ Save' on any card to save it permanently. Saved articles never expire!\n\n" +
-            "Ask me about a specific topic (e.g., 'OpenAI', 'RAG', 'Agents', 'GPU') to search today's news!";
+            "• **Briefing / Research / Tools**: Filter news by category.\n" +
+            "• **Trends / Radar**: See which topics and tools are most active.\n" +
+            "• **GitHub / Jobs**: Trending repos and open AI roles.\n" +
+            "• **Reading List**: Click '☆ Save' on any card to save it permanently.\n\n" +
+            "Ask me about a specific topic (e.g., 'OpenAI', 'RAG', 'agents', 'GPU') to search the news!";
     }
 
     // 2. Search for News Articles & Bookmarks
     const allArticles = [...(state.articles || []), ...state.bookmarks.values()];
     const uniqueArticles = Array.from(new Map(allArticles.map(a => [a.id, a])).values());
 
-    if (!uniqueArticles || uniqueArticles.length === 0) {
+    if (uniqueArticles.length === 0) {
         return "I don't have any news data loaded right now. Please wait for the daily sync or click the refresh button.";
     }
 
-    // Remove stop words from query
-    const stopWords = ['what', 'when', 'where', 'who', 'why', 'how', 'the', 'and', 'for', 'are', 'you', 'can', 'tell', 'me', 'about', 'news', 'latest', 'today'];
-    const words = q.split(/[\s,;.!?]+/).filter(w => w.length > 2 && !stopWords.includes(w));
-
+    const words = Core.tokenize(q);
     if (words.length === 0) {
         return "I'm not sure what you're looking for. Try asking about 'OpenAI', 'agents', or 'what can I do here?'.";
     }
 
-    const scored = uniqueArticles.map(a => {
-        const ins = a.insights || {};
-        const text = `${a.title} ${a.summary} ${ins.engineerSummary || ''} ${ins.founderSummary || ''} ${a.category} ${a.source}`.toLowerCase();
-        const hits = words.filter(w => text.includes(w)).length;
-        return { article: a, hits };
-    }).filter(r => r.hits > 0);
-
-    const strictHits = scored.filter(r => r.hits === words.length);
-    const matches = (strictHits.length ? strictHits : scored)
-        .sort((a, b) => b.hits - a.hits)
-        .map(r => r.article);
-
+    const matches = Core.searchArticles(q, uniqueArticles);
     if (matches.length === 0) {
         return "I couldn't find any recent news matching those keywords in today's data.";
     }
 
-    // Format response using pure text and \n (the addMsg function will render it safely)
-    let response = `I found ${matches.length} articles matching your query:\n\n`;
+    let response = `I found ${matches.length} article${matches.length === 1 ? '' : 's'} matching your query:\n\n`;
 
     matches.slice(0, 4).forEach(m => { // limit to top 4
         const ins = m.insights || {};
-        const sum = String(ins.engineerSummary || ins.founderSummary || m.summary || 'No summary available.');
-        const safeTitle = String(m.title || '').replace(/[*_`~]/g, '');
-        const safeCat = String(m.category || 'General AI').replace(/[*_`~]/g, '');
-        const safeSource = String(m.source || 'Unknown').replace(/[*_`~]/g, '');
-        const slicedSum = sum.length > 150 ? sum.slice(0, 150).replace(/\s+\S*$/, '') + '…' : sum;
-        const safeSum = slicedSum.replace(/[*_`~]/g, '');
+        const rawSum = insightText(ins.engineerSummary) || insightText(ins.founderSummary) || insightText(m.summary) || 'No summary available.';
+        const strip = (s) => String(s || '').replace(/[*_`~]/g, '');
+        const safeTitle = strip(m.title);
+        const safeCat = strip(m.category || 'General AI');
+        const safeSource = strip(m.source || 'Unknown');
+        const slicedSum = rawSum.length > 150 ? rawSum.slice(0, 150).replace(/\s+\S*$/, '') + '…' : rawSum;
+        const safeSum = strip(slicedSum);
 
         response += `• **${safeTitle}**\n`;
         response += `*${safeCat} | ${safeSource}*\n`;
@@ -1528,18 +1604,16 @@ function initPolicies() {
     const policies = {
         privacy: `
             <h3>Privacy Policy</h3>
-            <p>Last updated: Today</p>
-            <p>We value your privacy. AI Engineer Pulse collects minimal data to provide you with the best experience:</p>
+            <p>AI Engineer Pulse collects minimal data to provide you with the best experience:</p>
             <ul>
-                <li><strong>Local Data:</strong> Bookmarks, theme preferences, and read status are stored locally in your browser.</li>
-                <li><strong>Cloud Data:</strong> If you create an account, your bookmarks and email (for login) are securely stored in Supabase.</li>
+                <li><strong>Local Data:</strong> Bookmarks, theme preferences, and notes are stored locally in your browser.</li>
+                <li><strong>Cloud Data (Optional):</strong> If you create an account, your email and bookmarks are stored in Supabase.</li>
                 <li><strong>No Tracking:</strong> We do not use third-party trackers, analytics, or sell your data.</li>
             </ul>
             <p>You can delete your account and all associated data at any time by contacting the author.</p>
         `,
         terms: `
             <h3>Terms of Service</h3>
-            <p>Last updated: Today</p>
             <p>By using AI Engineer Pulse, you agree to the following terms:</p>
             <ul>
                 <li><strong>Information Accuracy:</strong> News articles are collected automatically from public RSS feeds. We do not guarantee the accuracy, completeness, or reliability of the news.</li>
@@ -1558,16 +1632,117 @@ function initPolicies() {
 
     const privacyLink = $('#privacyLink');
     const termsLink = $('#termsLink');
-    if (privacyLink) privacyLink.onclick = (e) => { e.preventDefault(); showPolicy('privacy'); };
-    if (termsLink) termsLink.onclick = (e) => { e.preventDefault(); showPolicy('terms'); };
-    if ($('#policyClose')) $('#policyClose').onclick = () => $('#policyModal')?.classList.add('hidden');
+    if (privacyLink) privacyLink.addEventListener('click', (e) => { e.preventDefault(); showPolicy('privacy'); });
+    if (termsLink) termsLink.addEventListener('click', (e) => { e.preventDefault(); showPolicy('terms'); });
+    if ($('#policyClose')) $('#policyClose').addEventListener('click', () => $('#policyModal')?.classList.add('hidden'));
 
     // Close policy modal when clicking on the dark empty space (backdrop)
-    if ($('#policyModal')) $('#policyModal').onclick = (e) => {
-        if (e.target.id === 'policyModal') {
+    if ($('#policyModal')) $('#policyModal').addEventListener('click', (e) => {
+        if (e.target.id === 'policyModal') $('#policyModal').classList.add('hidden');
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && $('#policyModal') && !$('#policyModal').classList.contains('hidden')) {
             $('#policyModal').classList.add('hidden');
+            privacyLink?.focus();
         }
-    };
+    });
+}
+
+/* ---------- Global event delegation (no inline handlers → strict CSP friendly) ---------- */
+function onDelegatedClick(e) {
+    // fallback for article card images that fail to load (replaces inline onerror)
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+
+    switch (action) {
+        case 'open-article': {
+            // Let modified clicks (new tab etc.) behave natively.
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+            e.preventDefault();
+            openArticle(actionEl.dataset.id);
+            break;
+        }
+        case 'toggle-bookmark': {
+            e.preventDefault();
+            window.toggleBookmark(actionEl.dataset.id, e);
+            break;
+        }
+        case 'go-back': {
+            e.preventDefault();
+            window.goBackFromArticle();
+            break;
+        }
+        case 'go-home': {
+            e.preventDefault();
+            navigateTo('today');
+            break;
+        }
+        case 'open-sidebar': {
+            e.preventDefault();
+            openSidebar();
+            break;
+        }
+        case 'ask-ai': {
+            e.preventDefault();
+            const article = state.articles.find(a => a.id === actionEl.dataset.id) || state.lastViewedArticle;
+            if (typeof window.askAboutArticle === 'function') window.askAboutArticle(article);
+            break;
+        }
+        case 'refresh': {
+            e.preventDefault();
+            window.doRefresh();
+            break;
+        }
+        case 'nav': {
+            e.preventDefault();
+            navigateTo(actionEl.dataset.view || 'today');
+            break;
+        }
+        case 'reset-filters': {
+            e.preventDefault();
+            if ($('#searchInput')) $('#searchInput').value = '';
+            if ($('#categoryFilter')) $('#categoryFilter').value = '';
+            if ($('#dateFilter')) $('#dateFilter').value = '';
+            $('#clearSearchBtn')?.classList.add('hidden');
+            renderFeed();
+            break;
+        }
+        case 'open-auth': {
+            e.preventDefault();
+            if (typeof window.openAuthModal === 'function') window.openAuthModal();
+            break;
+        }
+    }
+}
+
+function initDelegation() {
+    document.addEventListener('click', onDelegatedClick);
+
+    // Clicking anywhere on a card (outside its controls) opens the article — mouse nicety on top of the real link.
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, [data-action]')) return;
+        const card = e.target.closest('.card[data-id]');
+        if (card && state.view !== 'article') openArticle(card.dataset.id);
+    });
+
+    // Briefing category pills.
+    document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.brief-cat-pill');
+        if (!pill) return;
+        state.briefCategory = pill.dataset.briefCat;
+        renderBriefing();
+    });
+
+    // Image error fallback (replaces inline onerror attributes).
+    document.addEventListener('error', (e) => {
+        const img = e.target;
+        if (img && img.tagName === 'IMG' && img.dataset.imgError) {
+            img.style.display = 'none';
+            const fb = img.nextElementSibling;
+            if (fb) fb.style.display = 'flex';
+        }
+    }, true);
 }
 
 /* ---------- Boot ---------- */
@@ -1577,6 +1752,7 @@ async function boot() {
         try { init(); } catch (e) { console.error(`${init.name} failed`, e); }
     }
 
+    initDelegation();
     loadLocalBookmarks();
     await loadNews();
 
@@ -1597,12 +1773,21 @@ async function boot() {
             if ($('#searchInput')) $('#searchInput').value = history.state.search || '';
             if ($('#categoryFilter')) $('#categoryFilter').value = history.state.category || '';
             if ($('#dateFilter')) $('#dateFilter').value = history.state.date || '';
+            $('#clearSearchBtn')?.classList.toggle('hidden', !$('#searchInput')?.value);
         }
 
         navigateTo(view, false, articleId);
     });
 
-    setInterval(() => { try { checkStaleness(); } catch (e) { console.warn(e); } }, 60 * 60 * 1000);
+    setInterval(() => { try { updateStaleBanner(); } catch (e) { console.warn(e); } }, 60 * 60 * 1000);
+
+    // Deep link: /today?q=openai pre-fills the search box.
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery && $('#searchInput')) {
+        $('#searchInput').value = initialQuery;
+        $('#clearSearchBtn')?.classList.remove('hidden');
+        if (initialView === 'today' || initialView === 'weekly') renderFeed();
+    }
 
     // Merged search input listeners (clear button + debounce)
     const searchInput = $('#searchInput');
@@ -1615,20 +1800,16 @@ async function boot() {
             clearTimeout(searchTimer);
             searchTimer = setTimeout(renderFeed, 150);
         });
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                clearBtn.classList.add('hidden');
+                renderFeed();
+            }
+        });
     }
-    if ($('#categoryFilter')) $('#categoryFilter').onchange = renderFeed;
-    if ($('#dateFilter')) $('#dateFilter').onchange = renderFeed;
-
-    // Keyboard Navigation for Cards
-    document.getElementById('newsFeed')?.addEventListener('keydown', (e) => {
-        if (e.target.closest('.btn, a, button, .card-actions')) return;
-        const card = e.target.closest('.card');
-        if (!card) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            navigateToArticle(card.dataset.id, e);
-        }
-    });
+    if ($('#categoryFilter')) $('#categoryFilter').addEventListener('change', renderFeed);
+    if ($('#dateFilter')) $('#dateFilter').addEventListener('change', renderFeed);
 
     // Search Clear Button logic
     if (clearBtn && searchInput) {
@@ -1636,10 +1817,14 @@ async function boot() {
             searchInput.value = '';
             clearBtn.classList.add('hidden');
             renderFeed();
+            searchInput.focus();
         });
     }
 
     await initAuth();
+
+    // Expose a tiny handle for debugging / automated QA.
+    window.pulse = { state, navigateTo, renderFeed, applyFilters, loadNews, searchLocalData, BASE_PATH };
 }
 
 if (document.readyState === 'loading') {

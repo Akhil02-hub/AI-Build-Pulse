@@ -7,7 +7,7 @@ WHAT IT IS
 ------------------------------------------------------------
 AI Engineer Pulse is a daily news dashboard for people who build with AI.
 Instead of scrolling ten different feeds every morning, you open one page and
-get the AI engineering stories from the last 24 hours, already sorted by
+get the latest AI engineering stories from the past week, already sorted by
 category.
 
 It is not a general tech news site. It is deliberately narrow: LLM engineering,
@@ -25,7 +25,7 @@ WHO IT'S FOR
 ------------------------------------------------------------
 WHAT'S INSIDE
 ------------------------------------------------------------
-Today's Overview   The last 24 hours. Searchable, filterable, refreshable.
+Today's Overview   Recent stories, newest first. Searchable, filterable, refreshable.
 Weekly Overview    The week rolled up, for spotting direction over noise.
 Briefing           A short narrative digest — the "read this first" summary.
 Research           Papers and technical write-ups worth your time.
@@ -39,15 +39,14 @@ built-in chatbot that answers questions about the site and searches the news.
 ------------------------------------------------------------
 HOW IT WORKS
 ------------------------------------------------------------
-Every day at midnight IST, an automated GitHub Action fetches fresh articles,
+Every day at 00:00 UTC (05:30 IST), an automated GitHub Action fetches fresh articles,
 filters them against the engineering-focused categories, and updates the feed.
 If the data ever goes stale, the app shows a banner so you know what you're
 looking at.
 
 The site is a static single-page app backed by Supabase for authentication and
 data. Accounts are optional — browsing never requires one. Sign-in is email and
-password, with a security question (first pet, birth city, or high school) so
-you can reset your own password without waiting on support.
+password; password resets are handled by a secure email link.
 
 No paywall. No ads. No account needed to read.
 
@@ -65,7 +64,7 @@ A: LLM engineering, RAG, agents, training, inference, AI infra, MLOps,
    and multimodal AI.
 
 Q: How often is it updated?
-A: An automated pipeline runs every midnight IST.
+A: An automated pipeline runs daily at 00:00 UTC (05:30 IST).
 
 Q: Do I need an account?
 A: No. Accounts are only needed for the Reading List.
@@ -74,8 +73,8 @@ Q: Is it free?
 A: Yes.
 
 Q: How do I reset my password?
-A: Use "Forgot Password?" on the login screen. Enter your email, answer your
-   security question, and set a new password.
+A: Use "Forgot Password?" on the login screen. Enter your email and follow the
+   secure reset link we send you.
 
 ------------------------------------------------------------
 LINKS

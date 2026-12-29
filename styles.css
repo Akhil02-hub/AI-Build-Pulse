@@ -321,6 +321,7 @@ select:focus {
     border-radius: 16px;
     overflow: hidden;
     cursor: pointer;
+    position: relative;
     box-shadow: var(--shadow-md);
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease, background 0.3s ease;
     display: flex;
@@ -373,8 +374,6 @@ select:focus {
     transition: transform 0.5s ease;
 }
 
-
-
 .card-img-fallback {
     display: flex;
     width: 100%;
@@ -423,7 +422,6 @@ select:focus {
     gap: 0.6rem;
 }
 
-/* Fixed Chevron clipping using flex container */
 .card-title-container {
     display: flex;
     justify-content: space-between;
@@ -445,21 +443,37 @@ select:focus {
     hyphens: auto;
 }
 
-.card.expanded .card-title {
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
+/* Title is a real link; the pseudo-element stretches it over the whole card
+   (keeping the action buttons clickable above it). */
+.card-title-link {
+    color: inherit;
+    text-decoration: none;
 }
 
-.card-chevron {
-    color: var(--muted);
-    transition: transform 0.25s;
-    font-size: 1rem;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
+.card-title-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 16px;
 }
 
-.card.expanded .card-chevron {
-    transform: rotate(180deg);
+.card-title-link:focus-visible {
+    outline: none;
+}
+
+.card:hover .card-title-link {
+    color: var(--accent);
+}
+
+.card:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-actions {
+    position: relative;
+    z-index: 4;
 }
 
 .card-meta {
@@ -470,20 +484,6 @@ select:focus {
     font-size: 0.85rem;
     flex-wrap: wrap;
     row-gap: 0.25rem;
-}
-
-.card-details {
-    display: none;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    animation: fadeIn 0.3s ease;
-}
-
-.card.expanded .card-details {
-    display: flex;
 }
 
 @keyframes fadeIn {
@@ -516,15 +516,6 @@ select:focus {
     margin-bottom: 0.3rem;
     font-size: 0.8rem;
     text-transform: uppercase;
-}
-
-.why-matters {
-    font-size: 0.9rem;
-    color: var(--muted);
-    font-style: italic;
-    background: var(--bg);
-    padding: 0.8rem;
-    border-radius: 8px;
 }
 
 .card-actions {
@@ -628,8 +619,6 @@ select:focus {
     }
 }
 
-/* Removed trends chart */
-
 .stale-banner {
     background: rgba(245, 158, 11, 0.15);
     color: #fbbf24;
@@ -709,8 +698,6 @@ select:focus {
         background: linear-gradient(var(--surface), var(--surface-hover));
     }
 }
-
-
 
 /* Password Toggles */
 .password-wrap {
@@ -830,6 +817,7 @@ select:focus {
     border-radius: 10px;
     font-size: .88rem;
     animation: slideUp 0.3s ease;
+    overflow-wrap: anywhere;
 }
 
 @keyframes slideUp {
@@ -1426,22 +1414,6 @@ select:focus {
     gap: 0.3rem;
 }
 
-.job-skills {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-}
-
-.job-skill {
-    background: var(--accent-tint-weak);
-    color: var(--accent);
-    padding: 0.2rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
 /* Persona Toggle */
 .persona-toggle {
     display: flex;
@@ -1463,6 +1435,15 @@ select:focus {
     cursor: pointer;
     transition: all 0.2s;
     min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-family: inherit;
+}
+
+.persona-btn svg {
+    flex-shrink: 0;
 }
 
 .persona-btn:hover {
@@ -1903,12 +1884,18 @@ select:focus {
     font-size: 1rem;
     line-height: 1.4;
     color: var(--text);
-    cursor: pointer;
     flex: 1;
 }
 
-.brief-title:hover {
+.brief-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brief-title-link:hover,
+.brief-title-link:focus-visible {
     color: var(--accent);
+    text-decoration: underline;
 }
 
 .brief-save {
@@ -1990,11 +1977,160 @@ select:focus {
     }
 }
 
-.article-summary-text {
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    white-space: normal;
+/* =========================================
+   QA / A11y / Polish additions
+   ========================================= */
+
+/* Keyword highlight (replaces inline style in JS) */
+.kw {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Reading-list count badge in the sidebar */
+.nav-count {
+    margin-left: auto;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.nav-item.active .nav-count {
+    background: var(--accent);
+}
+
+/* Persona fallback note */
+.persona-note {
+    line-height: 1.5;
+}
+
+/* Related articles in the article view */
+.related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.related-list li {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.related-list li:hover {
+    border-color: var(--accent);
+    transform: translateX(2px);
+}
+
+.related-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    display: block;
+}
+
+.related-list a:hover {
+    color: var(--accent);
+}
+
+/* Sidebar overlay needs an explicit display when shown (it is hidden by default) */
+.sidebar-overlay:not(.hidden) {
+    display: block;
+}
+
+/* Chat toggle affordance */
+.chat-toggle {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-toggle:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+
+/* Better focus for modal dialogs */
+.modal-content {
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Disabled buttons */
+.btn:disabled,
+.icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Refresh icon spin while loading */
+.icon-btn[disabled] svg {
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer email link */
+.contact-item a {
+    color: var(--muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Skip-link visible on keyboard focus */
+.skip-link:focus-visible {
+    color: var(--text);
+}
+
+/* Tame very long unbroken titles/URLs inside cards */
+.card-title,
+.article-title {
+    overflow-wrap: anywhere;
+}
+
+/* Small screens: tidy controls bar */
+@media (max-width: 480px) {
+    .controls-bar select {
+        width: 100%;
+    }
+
+    .header-title p {
+        white-space: normal;
+    }
+
+    .article-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Respect reduced motion for the new spin/pop */
+@media (prefers-reduced-motion: reduce) {
+    .icon-btn[disabled] svg {
+        animation: none;
+    }
 }
