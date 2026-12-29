@@ -118,3 +118,53 @@ npm run serve     # local preview http://localhost:4173/today
 - **Data snapshot:** `data/news.json` carries the last collected date from the upstream pipeline (2026-12-25); the owner's daily workflow refreshes it. Audience re-tagging has been applied to the existing snapshot so the Founder view has content immediately.
 - **Firebase push** stays disabled until a real `firebaseVapidKey` is added to `config.js` (no more broken placeholder).
 - **Foundation for the future:** `core.js` is DOM-free, so it can back a future SSR/OG-image endpoint or JSON API reuse.
+
+---
+
+# QA Report — Pass 2 (design + data-quality overhaul)
+
+**Date:** 2026-12-29 · **Scope:** rendered-output review of every view at 1440 px and 390 px, light + dark themes, using a real Chromium screenshot/audit pipeline (headless), plus data-quality and accessibility audits.
+
+## What the rendered review found and fixed
+
+| # | Defect (observed in a real browser) | Fix |
+|---|---|---|
+| 1 | Cards dumped raw multi-bullet feed text, 15+ lines tall | `cleanNoise()` + `truncatePoint()` in `core.js`; compact `.ai-summary` box |
+| 2 | arXiv announcement boilerplate (`arXiv:2612.37828v1 Announce Type: new Abstract:`) rendered inside summaries (75 of 77 articles) | `cleanNoise()` strips arXiv ids, "Announce Type", "Abstract:" labels |
+| 3 | Link shrapnel left by the RSS body — `com/reflection-oss/iris-safety-evals).` / `co/datasets/...` / `(https://github.` | `cleanNoise()` drops full URLs, bare host paths, truncated URL tails, empty parens and dangling clauses |
+| 4 | Every card carried the same meaningless **★ 60** badge while real `relevanceScore` values are 6–43 | Removed; replaced by a category chip + `New` badge (≤24 h) + time-ago |
+| 5 | Empty grey 160 px image placeholders on every card, giant empty 16:9 hero on articles (no article in the feed has an image) | Media block only renders when a real image exists; article omits the hero |
+| 6 | `For AI Engineer` / `For Founder` boxes on the article page showed **identical** text (73/73) | Rendered once as "Key takeaways"; two boxes only when the takes genuinely differ (`hasDistinctTakes`) |
+| 7 | **Founder persona showed a single story** — 73 articles ship a founder summary but are tagged `ai_engineer` | `visibleForPersona()` now also admits a story when the other persona's summary exists (unit-tested); Founder went 1 → 74 stories |
+| 8 | **Tools & Releases was permanently empty** (filtered on a category the collector almost never assigns) | `isToolStory()` — tooling categories + release-flavoured headlines (0 → 9 stories), with a real empty-state CTA |
+| 9 | **Today's Overview and Weekly Overview were the same list** | Today = the most recent day present in the feed; Weekly = the full 7-day window |
+| 10 | Radar counted common words ("Inference 10", "rag 14") | Regex-per-technology matching over vendor/model/serving names (AI Agents 16, Diffusion 6, Fine-tuning 5 …) |
+| 11 | Sidebar nav links rendered underlined | Link styling scoped; nav items are chrome, not prose |
+| 12 | **Chat FAB overlapped the last card's Save button** | 88 px right gutter ≥1200 px + larger bottom padding; grid re-tuned to keep 3 columns |
+| 13 | `.mobile-only` (hamburger / ×) leaked onto desktop because `.icon-btn { display:inline-flex }` came later in the cascade | Utility rule moved to the end of the sheet |
+| 14 | Grid items defaulted to `min-width:auto` → **mobile Briefing overflowed 390 → 441 px** | `min-width:0` on grid children + wrapping on brief titles/bodies |
+| 15 | Mobile Trends truncated every category label ("LLM Engin", "Model Trai") | Mobile trend rows stack label above the bar |
+| 16 | Ragged card heights left ragged button rows | `align-items: stretch` + bottom-pinned action row |
+| 17 | White text on the accent colour measured **3.21:1**; seven category chips 2.77–3.77:1 (WCAG AA fail) | Split `--accent` (fill) from `--accent-ink` (text on dark surfaces); all 16 category colours darkened to ≥4.5:1; radar count inks per theme. Automated contrast audit now reports **0 violations** in both themes |
+| 18 | `theme-color` / `manifest` still advertised the old indigo/`#0f172a` | Aligned to the new palette (`#1e1b4b` / `#0a0f1f`) |
+| 19 | Inline `style=""` attributes fought the stylesheet (`persona-note`, reading-list note, auth status, insight boxes) | Replaced by classes (`.persona-note--quiet`, `.hint--error`, `.insight-box--founder`, `.article-rationale`) |
+| 20 | Founder mode was full of engineer-only text dressed as "For Founder" | Neutral "Key takeaways" label when the two takes are identical; the collector's offline fallback now builds a genuine business lens (`founderLensSummary`) |
+
+## Design system
+
+`styles.css` was rewritten as a token-driven system (light first, dark mirrored): warm-neutral canvas, white cards, one indigo accent, 16 category accents, 4 radii, 4 shadows, a type scale, and explicit states for hover/focus/active/disabled. Every component — sidebar, top bar, segmented persona control, search + selects, cards, briefing, trends, radar, GitHub, jobs, article, modals, chat, footer — now shares the same tokens. Verified: no horizontal overflow at 320/390/768/1024/1440 px across all 11 views.
+
+## Test-suite after pass 2 (192 tests, 0 failures)
+
+| File | Tests | Δ |
+|---|---|---|
+| `tests/core.test.mjs` | 63 | +3 — insight-based persona visibility, empty-summary safety, founder→engineer symmetry |
+| `tests/collector.test.mjs` | 27 | +3 — `founderLensSummary` safety, business-lens preference, single-sentence handling |
+| `tests/data.test.mjs` | 23 | — |
+| `tests/static.test.mjs` | 35 | — |
+| `tests/lint.test.mjs` | 10 | — |
+| `tests/e2e.test.mjs` | 34 | — |
+
+## Verification artefacts (ephemeral)
+
+Headless Chromium passes in this environment: 27 screenshots (desktop 1440 × 10 views + article + founder + dark; mobile 390 × 7 views + sidebar + article), a 5-width × 11-view overflow sweep (**0 issues**), and a computed-style contrast audit (**0 violations**). 0 uncaught page errors across every run.

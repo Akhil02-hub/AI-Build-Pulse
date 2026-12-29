@@ -8,7 +8,7 @@ const mod = await import(pathToFileURL(path.join(ROOT, 'scripts/collect-news.mjs
 const {
     canon, hashId, clean, norm, wordMatch, detectCat, score,
     fallbackSummarizer, threeSummaryPoints, assignAudience, isoWithOffset, buildArticle, selectFreshForAi,
-    KEYWORDS
+    founderLensSummary, KEYWORDS
 } = mod;
 
 describe('collect-news helpers', () => {
@@ -71,6 +71,18 @@ describe('fallbackSummarizer / threeSummaryPoints', () => {
     test('threeSummaryPoints maps each point through String()', () => {
         const out = threeSummaryPoints([1, 2, 3]);
         equal(out, ['1', '2', '3']);
+    });
+    test('founderLensSummary is safe for empty input', () => {
+        assert(typeof founderLensSummary('') === 'string');
+        assert(founderLensSummary('').length > 0);
+    });
+    test('founderLensSummary prefers the commercially relevant sentence', () => {
+        const text = 'We propose a new attention kernel. The company said inference cost falls 40% and enterprise customers can deploy cheaper.';
+        const out = founderLensSummary(text);
+        assert(/cost|enterprise|customers|cheaper/i.test(out), `business lens: ${out}`);
+    });
+    test('founderLensSummary does not return empty for single-sentence input', () => {
+        equal(founderLensSummary('Just one sentence.').length > 0, true);
     });
 });
 

@@ -46,6 +46,46 @@ function summaryListHTML(value, fallback = '') {
 }
 const insightText = Core.insightText;
 
+/** True when the engineer and founder takes are genuinely different texts. */
+function hasDistinctTakes(ins) {
+    const a = insightText(ins && ins.engineerSummary).trim().toLowerCase();
+    const b = insightText(ins && ins.founderSummary).trim().toLowerCase();
+    return Boolean(a && b && a !== b);
+}
+
+/**
+ * Label for the card's summary box. When the enrichment pipeline produced the same
+ * text for both personas, calling it "For Founder" would be misleading — use a
+ * neutral label instead.
+ */
+function takeLabel(ins, persona) {
+    if (!hasDistinctTakes(ins)) return 'Key takeaways';
+    return persona === 'engineer' ? 'For AI Engineer' : 'For Founder';
+}
+
+/**
+ * "Tools & Releases" has no dedicated feed category in practice (the AI Frameworks
+ * bucket is almost never assigned), which left the view permanently empty. Treat
+ * tooling-adjacent categories plus release-flavoured headlines as a release feed.
+ */
+const TOOL_CATEGORIES = new Set(['AI Frameworks', 'AI Infrastructure', 'Inference', 'MLOps']);
+const TOOL_TITLE_RX = /\b(release[sd]?|launch(?:es|ed)?|open[- ]sourc\w*|sdk|cli|toolkit|framework|library|introduc\w+|v\d+\.\d+|version \d)\b/i;
+function isToolStory(a) {
+    if (!a) return false;
+    if (TOOL_CATEGORIES.has(a.category)) return true;
+    return TOOL_TITLE_RX.test(String(a.title || ''));
+}
+
+/** Today's Overview shows the most recent day present in the feed; Weekly Overview shows the whole 7-day window. */
+function latestDayKey(articles) {
+    let max = '';
+    for (const a of (articles || [])) {
+        const k = Core.localDateKey(a.publishedAt);
+        if (k && k > max) max = k;
+    }
+    return max;
+}
+
 /** Everything searchable about an article, as one lowercase string. */
 function searchBlob(a) {
     const ins = a.insights || {};
@@ -322,8 +362,8 @@ function updateHeader() {
     let subtitle = VIEW_SUBS[state.view] ?? '';
     if (state.view === 'today') {
         subtitle = state.persona === 'engineer'
-            ? "Free AI engineering news from the last 7 days."
-            : "Startup, funding, and AI business updates from the last 7 days.";
+            ? "The newest AI engineering stories from the latest feed update."
+            : "The newest startup, funding, and AI business stories from the latest update.";
     }
     if ($('#pageTitle')) $('#pageTitle').textContent = title;
     if ($('#pageSubtitle')) $('#pageSubtitle').textContent = subtitle;
@@ -402,78 +442,93 @@ function updateStaleBanner() {
 }
 
 /* ---------- Rendering & Cards ---------- */
-const CATEGORY_ICONS = {
-    'LLM Engineering': '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>',
-    'RAG': '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>',
-    'AI Agents': '<rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line>',
-    'Model Training': '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
-    'Inference': '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>',
-    'AI Infrastructure': '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
-    'MLOps': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
-    'Multimodal AI': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
-    'AI Security': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
-    'AI Frameworks': '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
-    'Research': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
-    'Startups': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>',
-    'Funding': '<line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
-    'SaaS Business': '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
-    'Founder Stories': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
-    'General AI': '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>'
+const CATEGORY_META = {
+    'LLM Engineering': { color: '#4f46e5', icon: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>' },
+    'RAG': { color: '#077e9b', icon: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>' },
+    'AI Agents': { color: '#7c3aed', icon: '<rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line>' },
+    'Model Training': { color: '#d02571', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' },
+    'Inference': { color: '#c74b0a', icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>' },
+    'AI Infrastructure': { color: '#0284c7', icon: '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>' },
+    'MLOps': { color: '#04855d', icon: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>' },
+    'Multimodal AI': { color: '#c026d3', icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>' },
+    'AI Security': { color: '#dc2626', icon: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' },
+    'AI Frameworks': { color: '#2563eb', icon: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>' },
+    'Research': { color: '#0b8176', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>' },
+    'Startups': { color: '#b06005', icon: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>' },
+    'Funding': { color: '#12873d', icon: '<line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>' },
+    'SaaS Business': { color: '#0a7caf', icon: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>' },
+    'Founder Stories': { color: '#9333ea', icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>' },
+    'General AI': { color: '#64748b', icon: '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>' }
 };
-function getCategorySVG(cat) {
-    return CATEGORY_ICONS[cat] || CATEGORY_ICONS['General AI'];
+const FALLBACK_META = CATEGORY_META['General AI'];
+function catMeta(cat) { return CATEGORY_META[cat] || FALLBACK_META; }
+function getCategorySVG(cat) { return catMeta(cat).icon; }
+function catIconHTML(cat) {
+    return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(cat)}</svg>`;
+}
+
+/** "NEW" when published within the last 24h. */
+function isFresh(iso, now = Date.now()) {
+    const ts = Date.parse(iso);
+    return Number.isFinite(ts) && now - ts >= 0 && now - ts <= 24 * 3600 * 1000;
 }
 
 function articleHref(id) {
     return buildPath(`/article?id=${encodeURIComponent(id)}`);
 }
 
-function imageBlock(a, extraClass = '') {
+/**
+ * Head of a card: the real image when the feed provides one, otherwise a slim tinted
+ * category strip (much cleaner than a 160px empty grey block).
+ */
+function cardMedia(a) {
     const imgSrc = safeUrl(a.image);
-    if (!imgSrc) {
-        return `<div class="card-img-fallback${extraClass}" style="display:flex;" aria-hidden="true">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(a.category)}</svg>
-           </div>`;
-    }
-    return `<img src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" class="card-img-real" data-img-error="1">
-           <div class="card-img-fallback" style="display:none;" aria-hidden="true">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(a.category)}</svg>
-           </div>`;
+    const meta = catMeta(a.category);
+    if (!imgSrc) return '';
+    return `
+      <div class="card-image">
+        <div class="card-image-tag">${esc(a.category || 'General AI')}</div>
+        <img src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" class="card-img-real" data-img-error="1">
+        <div class="card-img-fallback" style="display:none;" aria-hidden="true">${catIconHTML(a.category)}</div>
+      </div>`;
 }
 
 function cardHTML(a) {
     const saved = state.bookmarks.has(a.id);
-    const fresh = Core.freshnessScore(a.publishedAt);
-    const scoreBadge = fresh !== null ? `<span class="impact-badge" title="Freshness score (recency weighted)">★ ${fresh}</span>` : '';
-    const summaryAudience = state.persona === 'engineer' ? 'AI Engineer' : 'Founder';
+    const meta = catMeta(a.category);
+    const fresh = isFresh(a.publishedAt);
+    const summaryLabel = takeLabel(a.insights, state.persona);
     const selectedSummary = state.persona === 'engineer'
         ? a.insights?.engineerSummary
         : a.insights?.founderSummary;
     const url = safeUrl(a.url);
+    const hasImage = !!safeUrl(a.image);
 
     return `
-  <article class="card" data-id="${esc(a.id)}">
-    <div class="card-image">
-      <div class="card-image-tag">${esc(a.category || 'General AI')}</div>
-      ${imageBlock(a)}
-    </div>
+  <article class="card${hasImage ? '' : ' card--noimg'}" data-id="${esc(a.id)}" style="--cat:${meta.color}">
+    ${cardMedia(a)}
     <div class="card-content">
-      <div class="card-title-container">
-          <h3 class="card-title"><a class="card-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a></h3>
+      <div class="card-eyebrow">
+        <span class="cat-chip">
+          <span class="cat-dot" aria-hidden="true"></span>${esc(a.category || 'General AI')}
+        </span>
+        ${fresh ? '<span class="badge-new">New</span>' : ''}
       </div>
+      <h3 class="card-title">
+        <a class="card-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a>
+      </h3>
       <div class="card-meta">
-        <span>${esc(a.source)}</span>
-        <span aria-hidden="true">•</span>
-        <span>${fmtDate(a.publishedAt)}</span>
-        ${scoreBadge}
+        <span class="card-source">${esc(a.source)}</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <time datetime="${esc(a.publishedAt)}">${Core.timeAgo(a.publishedAt)}</time>
       </div>
-      <div class="ai-summary" style="margin-top: 0.5rem;">
-        <strong class="summary-audience">For ${summaryAudience}</strong>
+      <div class="ai-summary">
+        <strong class="summary-audience">${summaryLabel}</strong>
         ${summaryListHTML(selectedSummary, a.summary || 'Click to read more')}
       </div>
-      <div class="card-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary" style="flex: 1; padding: 0.4rem; font-size: 0.8rem;">Read Original</a>` : ''}
-        <button type="button" class="btn save ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" data-action="toggle-bookmark" data-id="${esc(a.id)}" aria-pressed="${saved}" style="padding: 0.4rem; font-size: 0.8rem;">${saved ? '★ Saved' : '☆ Save'}</button>
+      <div class="card-actions">
+        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary btn-sm">Read original <span aria-hidden="true">↗</span></a>` : ''}
+        <button type="button" class="btn save btn-sm ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" data-action="toggle-bookmark" data-id="${esc(a.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from reading list' : 'Save to reading list'}">${saved ? '★ Saved' : '☆ Save'}</button>
       </div>
     </div>
   </article>`;
@@ -528,7 +583,7 @@ function applyFilters(list, opts = {}) {
 
 function personaNoteHTML() {
     if (!state.personaRelaxed) return '';
-    return `<p class="persona-note" role="status" style="grid-column: 1 / -1; margin: 0 0 0.5rem; padding: 0.7rem 1rem; border-radius: 10px; background: var(--accent-tint-weak); border: 1px solid var(--accent-tint); color: var(--muted); font-size: 0.85rem;">
+    return `<p class="persona-note" role="status">
         No founder-specific stories have arrived yet — showing <strong>all</strong> stories until the founder feed catches up.
     </p>`;
 }
@@ -566,12 +621,15 @@ function renderArticle() {
     const readMins = Core.readingMinutes(article);
     const url = safeUrl(article.url);
 
-    const heroFallback = `<div class="article-hero-fallback" aria-hidden="true">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(article.category)}</svg>
-           </div>`;
-    const imgHTML = imgSrc
-        ? `<img src="${esc(imgSrc)}" alt="${esc(article.title)}" referrerpolicy="no-referrer" data-img-error="1">${heroFallback.replace('class="article-hero-fallback"', 'class="article-hero-fallback" style="display:none;"')}`
-        : heroFallback;
+    // Hero only when the feed actually provides an image — otherwise skip it entirely
+    // (an empty 16:9 box with a centred glyph was the single loudest visual flaw).
+    const heroHTML = imgSrc
+        ? `<div class="article-hero-container">
+             <img src="${esc(imgSrc)}" alt="${esc(article.title)}" referrerpolicy="no-referrer" data-img-error="1">
+             <div class="article-hero-fallback" style="display:none;" aria-hidden="true">${catIconHTML(article.category)}</div>
+           </div>`
+        : '';
+    const meta = catMeta(article.category);
 
     const related = state.articles
         .filter(a => a.id !== article.id && a.category === article.category)
@@ -596,7 +654,7 @@ function renderArticle() {
             <div class="top-bar-left">
                 <button type="button" class="article-nav-btn mobile-only" data-action="open-sidebar" aria-label="Open sidebar" style="margin-right: 0.5rem; font-size: 1.2rem;">☰</button>
                 <button type="button" class="article-nav-btn" data-action="go-back">← Back</button>
-                <span class="article-breadcrumb">${esc(article.category)}</span>
+                <span class="article-breadcrumb" style="--cat:${meta.color}">${esc(article.category)}</span>
             </div>
             <div class="top-bar-right">
                 <button type="button" class="article-nav-btn ${saved ? 'saved' : ''}" data-id="${esc(article.id)}" data-action="toggle-bookmark" aria-pressed="${saved}" id="topSaveBtn">
@@ -609,21 +667,16 @@ function renderArticle() {
         <div class="article-header-area">
             <h1 class="article-title">${esc(article.title)}</h1>
             <div class="article-meta-line">
-                <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${fmtDate(article.publishedAt)}</span>
-                <span aria-hidden="true">•</span>
-                <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${readMins} min read</span>
-                <span aria-hidden="true">•</span>
-                <span class="article-tag">${esc(article.category)}</span>
+                <span class="cat-chip cat-chip--lg" style="--cat:${meta.color}">
+                    <span class="cat-dot" aria-hidden="true"></span>${esc(article.category)}
+                </span>
+                <span class="meta-item"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${fmtDate(article.publishedAt)}</span>
+                <span class="meta-item"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${readMins} min read</span>
+                <span class="meta-item">${esc(article.source)}</span>
             </div>
         </div>
 
-        <!-- Disclaimer Box -->
-        <div class="article-disclaimer">
-            <strong>Note:</strong> This summary is compiled from public RSS feeds (${esc(article.source)}). It is not an official publication. Please refer to the original source link for full accuracy.
-        </div>
-
-        <!-- Hero Image (fallback icon when no image) -->
-        <div class="article-hero-container">${imgHTML}</div>
+        ${heroHTML}
 
         <!-- Action Buttons -->
         <div class="article-action-row">
@@ -644,21 +697,27 @@ function renderArticle() {
 
                 <div class="content-section">
                     <h2>What happened?</h2>
-                    <p style="line-height: 1.8; word-break: break-word;">
+                    <p class="article-lead">
                         ${highlightKeywords(whatHappened)}
                     </p>
                 </div>
 
                 <div class="content-section">
                     <h2>Why is it important?</h2>
+                    ${article.whyItMatters ? `<p class="article-rationale">${highlightKeywords(article.whyItMatters)}</p>` : ''}
+                    ${hasDistinctTakes(ins) ? `
                     <div class="insight-box">
                         <strong>For Engineers</strong>
                         ${summaryListHTML(ins.engineerSummary, article.whyItMatters || article.summary || 'Engineering summary is not available yet.')}
                     </div>
-                    <div class="insight-box" style="border-left-color: #10b981;">
+                    <div class="insight-box insight-box--founder">
                         <strong>For Founders</strong>
                         ${summaryListHTML(ins.founderSummary, article.whyItMatters || article.summary || 'Business summary is not available yet.')}
-                    </div>
+                    </div>` : `
+                    <div class="insight-box">
+                        <strong>Key takeaways</strong>
+                        ${summaryListHTML(state.persona === 'engineer' ? ins.engineerSummary : ins.founderSummary, article.whyItMatters || article.summary || 'Summary is not available yet.')}
+                    </div>`}
                 </div>
 
                 ${ins.whatChanged ? `<div class="content-section"><h2>What changed?</h2><p>${highlightKeywords(insightText(ins.whatChanged))}</p></div>` : ''}
@@ -671,9 +730,9 @@ function renderArticle() {
 
                 <div class="content-section">
                     <h2>References</h2>
-                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--muted);">
-                        <li>Source: <strong>${esc(article.source)}</strong></li>
-                        <li>Original Link: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Click here to view original</a>` : 'Unavailable'}</li>
+                    <ul class="refs-list">
+                        <li><span>Source</span><strong>${esc(article.source)}</strong></li>
+                        <li><span>Original link</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>` : 'Unavailable'}</li>
                     </ul>
                 </div>
 
@@ -682,6 +741,10 @@ function renderArticle() {
                     <textarea id="articleNotes" placeholder="Write down important technical insights, frameworks to check out, or project ideas here...">${esc(savedNotes)}</textarea>
                     <p class="notes-hint">Notes are saved automatically in your browser.</p>
                 </div>
+
+                <p class="article-footnote">
+                    <strong>Note:</strong> This summary is compiled from public RSS feeds (${esc(article.source)}). It is not an official publication — always verify against the original source.
+                </p>
 
             </div>
 
@@ -809,8 +872,18 @@ function renderFeed() {
         list.sort((a, b) => new Date(b.savedAt || b.publishedAt) - new Date(a.savedAt || a.publishedAt));
     } else {
         list = applyFilters(state.articles);
+        if (state.view === 'today') {
+            const day = latestDayKey(state.articles);
+            if (day && list.some(a => Core.localDateKey(a.publishedAt) !== day)) {
+                const todayList = list.filter(a => Core.localDateKey(a.publishedAt) === day);
+                if (todayList.length) list = todayList;
+            }
+        }
         if (state.view === 'research') list = list.filter(a => a.category === 'Research');
-        else if (state.view === 'tools') list = list.filter(a => a.category === 'AI Frameworks');
+        else if (state.view === 'tools') {
+            const tools = list.filter(isToolStory);
+            list = tools.length ? tools : list.filter(a => a.category === 'AI Frameworks');
+        }
         list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
     }
 
@@ -829,7 +902,7 @@ function renderFeed() {
                 ? emptyStateHTML(`Your reading list is empty.<br><br><button type="button" class="btn primary" data-action="nav" data-view="today">Browse Today's News</button>`)
                 : emptyStateHTML(`Nothing in your reading list matched these filters.<br><br><button type="button" class="btn" data-action="reset-filters">Reset Filters</button>`);
         } else if (state.view === 'tools') {
-            feed.innerHTML = emptyStateHTML('No new releases today. Check back tomorrow.');
+            feed.innerHTML = emptyStateHTML(`No releases or tooling stories in the last ${Core.RETENTION_DAYS} days.<br><br><button type="button" class="btn primary" data-action="nav" data-view="weekly">Browse Weekly Overview</button>`);
         } else if (state.view === 'weekly') {
             feed.innerHTML = emptyStateHTML('No news collected in the last 7 days.<br><br><button type="button" class="btn primary" data-action="refresh">Refresh</button>');
         } else {
@@ -840,7 +913,7 @@ function renderFeed() {
         if (state.view === 'reading') {
             html = (state.user
                 ? ''
-                : `<p class="persona-note" style="grid-column: 1 / -1; margin: 0 0 0.5rem; color: var(--muted); font-size: 0.85rem;">Saved on this device. <button type="button" class="btn text-btn" data-action="open-auth" style="min-height:auto; padding:0;">Sign in</button> to sync across devices.</p>`) + html;
+                : `<p class="persona-note persona-note--quiet">Saved on this device. <button type="button" class="btn text-btn" data-action="open-auth">Sign in</button> to sync across devices.</p>`) + html;
         } else if (state.view === 'today' || state.view === 'weekly') {
             html = personaNoteHTML() + html;
         }
@@ -849,49 +922,76 @@ function renderFeed() {
 }
 
 function renderRadar(feed) {
-    const RADAR_TECHS = ['vllm', 'langchain', 'llamaindex', 'mcp', 'h100', 'a100', 'gpt-4', 'gpt-4o', 'claude', 'gemini', 'llama', 'pytorch', 'tensorflow', 'ollama', 'rag', 'fine-tuning', 'inference', 'agents', 'multimodal'];
+    // Vendor/model/serving names that show up in the feed. Each entry carries a
+    // regex so we can count real mentions instead of accidental common words.
+    const RADAR_META = [
+        ['vLLM', /\bvllm\b/i],
+        ['LangChain', /\blangchain\b/i],
+        ['LlamaIndex', /\bllama[- ]?index\b/i],
+        ['MCP', /\bmodel context protocol\b|\bmcp\b/i],
+        ['H100', /\bh100\b/i],
+        ['A100', /\ba100\b/i],
+        ['GPT-4o', /\bgpt-?4o\b/i],
+        ['Claude', /\bclaude\b/i],
+        ['Gemini', /\bgemini\b/i],
+        ['Llama', /\bllama\b/i],
+        ['PyTorch', /\bpytorch\b/i],
+        ['Ollama', /\bollama\b/i],
+        ['RAG', /\brag\b|retrieval[- ]augmented/i],
+        ['Fine-tuning', /\bfine[- ]?tun(?:e|ed|ing|es)\b/i],
+        ['Quantization', /\bquantiz(?:ation|ed|ing)\b|\bint4\b|\bint8\b/i],
+        ['RLHF', /\brlhf\b/i],
+        ['Diffusion', /\bdiffusion\b/i],
+        ['Multimodal', /\bmultimodal\b/i],
+        ['AI Agents', /\bagent(?:s|ic)\b/i],
+        ['Vision-Language', /\bvision[- ]language\b|\bvlm\b/i],
+        ['LoRA', /\blora\b|\bqlora\b/i],
+        ['TensorRT', /\btensorrt\b/i],
+        ['CUDA', /\bcuda\b/i]
+    ];
     const techCounts = {};
-
     state.articles.forEach(a => {
         const ins = a.insights || {};
-        const text = `${a.title} ${a.summary} ${insightText(ins.whatHappened)} ${insightText(ins.engineerSummary)}`.toLowerCase();
-        RADAR_TECHS.forEach(tech => {
-            if (text.includes(tech)) techCounts[tech] = (techCounts[tech] || 0) + 1;
+        const text = `${a.title} ${a.summary} ${insightText(ins.whatHappened)} ${insightText(ins.engineerSummary)}`;
+        RADAR_META.forEach(([label, rx]) => {
+            if (rx.test(text)) techCounts[label] = (techCounts[label] || 0) + 1;
         });
     });
 
     const sorted = Object.entries(techCounts).sort((a, b) => b[1] - a[1]);
     const n = sorted.length;
     const q = Math.max(1, Math.ceil(n / 4));
-    const adopt = sorted.slice(0, q).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
-    const trial = sorted.slice(q, q * 2).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
-    const assess = sorted.slice(q * 2, q * 3).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
-    const watch = sorted.slice(q * 3).map(c => `<span class="radar-tag">${esc(c[0])} <small>· ${c[1]}</small></span>`).join('');
-    const placeholder = '<span class="radar-tag">Waiting for data...</span>';
+    const max = sorted[0]?.[1] || 1;
+    const chip = c => `<span class="radar-tag">${esc(c[0])}<small>${c[1]}</small></span>`;
+    const placeholder = '<span class="radar-tag radar-tag--empty">Nothing surfaced this week yet</span>';
+
+    const quad = (cls, title, icon, desc, items) => `
+            <div class="radar-quadrant ${cls}">
+                <div class="radar-quad-head">
+                    <span class="radar-quad-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
+                    <h3>${title}</h3>
+                </div>
+                <p>${desc}</p>
+                <div class="radar-tags">${items || placeholder}</div>
+            </div>`;
+
+    const ICONS = {
+        adopt: '<polyline points="20 6 9 17 4 12"></polyline>',
+        trial: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>',
+        assess: '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>',
+        watch: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>'
+    };
 
     feed.innerHTML = `
         <div class="radar-grid" style="grid-column: 1 / -1;">
-            <div class="radar-quadrant adopt">
-                <h3>Adopt (High Activity)</h3>
-                <p style="font-size:0.85rem; color:var(--muted);">Proven and heavily discussed this week.</p>
-                <div class="radar-tags">${adopt || placeholder}</div>
-            </div>
-            <div class="radar-quadrant trial">
-                <h3>Trial (Growing)</h3>
-                <p style="font-size:0.85rem; color:var(--muted);">Worth building a POC with.</p>
-                <div class="radar-tags">${trial || placeholder}</div>
-            </div>
-            <div class="radar-quadrant assess">
-                <h3>Assess (Emerging)</h3>
-                <p style="font-size:0.85rem; color:var(--muted);">Explore to understand potential.</p>
-                <div class="radar-tags">${assess || placeholder}</div>
-            </div>
-            <div class="radar-quadrant watch">
-                <h3>Watch (Niche)</h3>
-                <p style="font-size:0.85rem; color:var(--muted);">Keep an eye on, but don't build yet.</p>
-                <div class="radar-tags">${watch || placeholder}</div>
-            </div>
+            ${quad('adopt', 'Adopt', ICONS.adopt, 'Proven and heavily discussed this week.', sorted.slice(0, q).map(chip).join(''))}
+            ${quad('trial', 'Trial', ICONS.trial, 'Worth building a POC with.', sorted.slice(q, q * 2).map(chip).join(''))}
+            ${quad('assess', 'Assess', ICONS.assess, 'Explore to understand the potential.', sorted.slice(q * 2, q * 3).map(chip).join(''))}
+            ${quad('watch', 'Watch', ICONS.watch, "Keep an eye on it — don't build on it yet.", sorted.slice(q * 3).map(chip).join(''))}
         </div>
+        <p class="radar-foot" style="grid-column: 1 / -1; color: var(--muted); font-size: 0.8rem; margin: 0.25rem 0 0;">
+            Mention counts across the ${state.articles.length} stories in the current feed.${sorted.length ? ` Highest: <strong>${esc(sorted[0][0])}</strong> (${max} ${max === 1 ? 'mention' : 'mentions'}).` : ''}
+        </p>
     `;
 }
 
@@ -901,20 +1001,24 @@ function renderGithub(feed) {
         feed.innerHTML = emptyStateHTML('No GitHub trending data yet. Run the scraper!');
         return;
     }
-    feed.innerHTML = repos.map(r => {
+    feed.innerHTML = repos.map((r, i) => {
         const url = safeUrl(r.url);
         const name = esc(r.name || 'Unknown repo');
+        const [owner, repo] = String(r.name || '').split('/');
         return `
             <div class="trending-card" style="grid-column: 1 / -1;">
                 <div class="trending-header">
-                    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><h3>${name}</h3></a>` : `<h3>${name}</h3>`}
-                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    <span class="rank-badge" aria-hidden="true">#${i + 1}</span>
+                    <div class="repo-title">
+                        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><h3>${esc(repo || r.name)}</h3></a>` : `<h3>${name}</h3>`}
+                        <span class="repo-owner">${esc(owner || '')}</span>
+                    </div>
+                    <span class="repo-lang">${esc(r.language || 'Unknown')}</span>
                 </div>
-                <p style="color:var(--muted); font-size:0.9rem;">${esc(r.description || 'No description provided.')}</p>
+                <p class="repo-desc">${esc(r.description || 'No description provided.')}</p>
                 <div class="repo-stats">
-                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${(Number(r.stars) || 0).toLocaleString()}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path><path d="M12 12v3"></path></svg> ${(Number(r.forks) || 0).toLocaleString()}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> ${esc(r.language || 'Unknown')}</span>
+                    <span class="stat"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${(Number(r.stars) || 0).toLocaleString()} stars</span>
+                    <span class="stat"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path><path d="M12 12v3"></path></svg> ${(Number(r.forks) || 0).toLocaleString()} forks</span>
                 </div>
             </div>
         `;
@@ -929,18 +1033,20 @@ function renderJobs(feed) {
     }
     feed.innerHTML = jobs.map(j => {
         const url = safeUrl(j.url);
+        const salary = String(j.salary || 'Competitive');
+        const isCompetitive = /competitive/i.test(salary);
         return `
             <div class="job-card" style="grid-column: 1 / -1;">
                 <div class="job-header">
                     <h3>${esc(j.title || 'Untitled role')}</h3>
-                    <span style="color:var(--muted); font-size:0.85rem;">${esc(j.company || '')}</span>
+                    <span class="job-company">${esc(j.company || '')}</span>
                 </div>
-                <div class="job-meta">
-                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${esc(j.location || 'Remote')}</span>
-                    <span style="display:flex; align-items:center; gap:4px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> ${esc(j.salary || 'Competitive')}</span>
+                <div class="repo-stats">
+                    <span class="stat"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${esc(j.location || 'Remote')}</span>
+                    <span class="stat ${isCompetitive ? 'stat--muted' : ''}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> ${esc(salary)}</span>
                 </div>
-                <div class="card-actions" style="margin-top: 1rem;">
-                    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary">Apply Now ↗</a>` : '<span class="btn" aria-disabled="true" style="opacity:.5;">Link unavailable</span>'}
+                <div class="card-actions">
+                    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn primary btn-sm">Apply now <span aria-hidden="true">↗</span></a>` : '<span class="btn btn-sm" aria-disabled="true" style="opacity:.5;">Link unavailable</span>'}
                 </div>
             </div>
         `;
@@ -995,7 +1101,7 @@ function renderBriefing() {
 
     feed.innerHTML = `
         <div class="brief-wrap" style="grid-column: 1 / -1;">
-            ${personaRes.relaxed ? personaNoteHTML().replace('grid-column: 1 / -1;', '') : ''}
+            ${personaRes.relaxed ? personaNoteHTML() : ''}
             <div class="brief-cats" role="group" aria-label="Briefing categories">${pills}</div>
             <div class="brief-list">${items.map(briefCardHTML).join('')}</div>
         </div>
@@ -1014,21 +1120,25 @@ function briefCardHTML(a) {
 
     const saved = state.bookmarks.has(a.id);
     const url = safeUrl(a.url);
+    const meta = catMeta(a.category);
+    const fresh = isFresh(a.publishedAt);
 
     return `
-        <article class="brief-card" data-id="${esc(a.id)}">
+        <article class="brief-card" data-id="${esc(a.id)}" style="--cat:${meta.color}">
             <div class="brief-head">
+                <span class="brief-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getCategorySVG(a.category)}</svg></span>
                 <h3 class="brief-title">
                     <a class="brief-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a>
                 </h3>
                 <button type="button" class="brief-save ${saved ? 'saved' : ''}" data-save-id="${esc(a.id)}" data-action="toggle-bookmark" data-id="${esc(a.id)}" aria-label="${saved ? 'Remove from reading list' : 'Save to reading list'}" aria-pressed="${saved}">${saved ? '★' : '☆'}</button>
             </div>
-            <div class="brief-body"><strong>For ${state.persona === 'engineer' ? 'AI Engineer' : 'Founder'}</strong>${summaryListHTML(brief, a.summary || 'No summary available.')}</div>
+            <div class="brief-body">${insightText(brief) || 'No summary available.'}</div>
             <div class="brief-meta">
-                <span>${esc(a.source)}</span>
-                <span aria-hidden="true">•</span>
-                <span>${fmtDate(a.publishedAt)}</span>
-                ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read ↗</a>` : ''}
+                <span class="card-source">${esc(a.source)}</span>
+                <span class="dot" aria-hidden="true">•</span>
+                <time datetime="${esc(a.publishedAt)}">${Core.timeAgo(a.publishedAt)}</time>
+                ${fresh ? '<span class="badge-new">New</span>' : ''}
+                ${url ? `<a class="brief-read" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read <span aria-hidden="true">↗</span></a>` : ''}
             </div>
         </article>`;
 }
@@ -1038,15 +1148,29 @@ function renderTrends() {
     const { items: filtered } = Core.personaFilter(state.articles, state.persona);
     filtered.forEach(a => { cats[a.category] = (cats[a.category] || 0) + 1; });
     const sorted = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+    const total = sorted.reduce((sum, [, n]) => sum + n, 0) || 1;
     const max = sorted[0]?.[1] || 1;
 
     const el = $('#trendsChart');
     if (!el) return;
-    el.innerHTML = sorted.length
-        ? sorted.map(([c, n]) =>
-            `<div class="trend-row"><span>${esc(c)}</span><div class="trend-bar" role="img" aria-label="${esc(c)}: ${n} stories"><div style="width:${Math.round((n / max) * 100)}%"></div></div><span>${n}</span></div>`
-        ).join('')
-        : '<p style="color:var(--muted)">No data yet.</p>';
+    if (!sorted.length) {
+        el.innerHTML = '<p style="color:var(--muted)">No data yet.</p>';
+        return;
+    }
+    el.innerHTML = `
+        <div class="trends-head">
+            <h2>Category momentum</h2>
+            <p>${total} stories in the current feed · top category: <strong>${esc(sorted[0][0])}</strong> (${Math.round((sorted[0][1] / total) * 100)}%)</p>
+        </div>
+        ${sorted.map(([c, n]) => {
+            const pct = Math.round((n / total) * 100);
+            const meta = catMeta(c);
+            return `<div class="trend-row" style="--cat:${meta.color}">
+                <span class="trend-label"><span class="cat-dot" aria-hidden="true"></span>${esc(c)}</span>
+                <div class="trend-bar" role="img" aria-label="${esc(c)}: ${n} stories (${pct}%)"><div style="width:${Math.max(2, Math.round((n / max) * 100))}%"></div></div>
+                <span class="trend-num">${n}<small>${pct}%</small></span>
+            </div>`;
+        }).join('')}`;
 }
 
 function renderCategoryDropdown() {

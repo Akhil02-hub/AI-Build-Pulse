@@ -63,6 +63,41 @@
         return /^(https?):\/\//i.test(raw) ? raw : '';
     }
 
+    /**
+     * Remove feed boilerplate that leaks into summaries. arXiv RSS ships
+     * "arXiv:2612.39979v1 Announce Type: new \nAbstract: ..." and feeds sometimes split
+     * it across lines, leaving fragments like "arXiv:2612." or "37828v1 Announce Type:".
+     */
+    const ARXIV_NOISE = [
+        /\barXiv:\s*\d{4}\.?\d{0,5}(?:v\d+)?\.?\s*/gi,   // arXiv:2612.39979v1 / partial "arXiv:2612."
+        /\b\d{4,5}v\d+\b\.?\s*/g,                          // orphan version ids, e.g. "37828v1"
+        /\bAnnounce Type:\s*[A-Za-z]+\b\.?\s*/gi,           // "Announce Type: new"
+        /\bAnnounce Type:\s*/gi,                              // dangling "Announce Type:"
+        /(?:^|\s)Abstract:\s*/gi,                            // leading / inline "Abstract:"
+        // RSS bodies that mash a GitHub link into the prose: "(https://github." / "co/datasets/x)"
+        /\(?https?:\/\/[^\s)]*\)?/gi,                       // any full URL
+        /\(?\bwww\.[^\s)]*\)?/gi,
+        /\bhttps?:\/\/[^\s)]*\.?/gi,                        // truncated URLs at chunk edges
+        /\b[a-z0-9.-]+\.(?:com|org|io|ai|dev|net)\/[\w./-]*\)?/gi, // bare host/path fragments like "example.com/org/repo)"
+        /(?:^|\s)(?:com|org|net|io|ai|dev|co|app)\/[\w./-]*\)?/gi,  // truncated-URL tails: "com/org/repo)" / "co/datasets/x)"
+        /\(\s*\)/g                                           // empty parens left behind
+    ];
+
+    /** Remove feed boilerplate (arXiv announcement prefixes, stray "Abstract:" labels, orphan id fragments, link shrapnel). */
+    function cleanNoise(text) {
+        let out = String(text ?? '');
+        for (const rx of ARXIV_NOISE) out = out.replace(rx, ' ');
+        out = out.replace(/\s+/g, ' ').replace(/^[\s:,.–-]+/, '').trim();
+        // Drop dangling sentence fragments left by a removed link, e.g. "the code to run it on GitHub ("
+        out = out.replace(/\s*[(\[]\s*$/, '').replace(/\(\s*(?=[.,;:]|$)/g, '');
+        out = out.replace(/\s+([.,;:!?])/g, '$1').replace(/[.,;:]\s*$/, m => m.trim());
+        // A sentence that ran into a link leaves a dangling lowercase clause after a
+        // full stop — "…helpfulness. and the code to run it on GitHub". Drop it.
+        out = out.replace(/([.!?])\s+(?:and|or|but|plus|with|the code)\b[^.!?]*$/i, '$1');
+        out = out.replace(/\s{2,}/g, ' ').trim();
+        return out;
+    }
+
     /** Collapse arbitrary insight values (string | string[] | object) into a single trimmed string. */
     function insightText(value) {
         if (value == null) return '';
@@ -70,7 +105,34 @@
         if (typeof value === 'object') {
             return insightText(value.text ?? value.summary ?? value.value ?? '');
         }
-        return String(value).replace(/\s+/g, ' ').trim();
+        return cleanNoise(value);
+    }
+
+    /** Cut long text at a word boundary with an ellipsis. */
+    function truncatePoint(text, max = 170) {
+        const str = String(text ?? '').trim();
+        if (str.length <= max) return str;
+        const cut = str.slice(0, max);
+        const lastSpace = cut.lastIndexOf(' ');
+        const base = (lastSpace > max * 0.55 ? cut.slice(0, lastSpace) : cut).trim();
+        return base.replace(/[,;:.\s]+$/, '') + '…';
+    }
+
+    /** Compact human relative time: "5m ago", "3h ago", "2d ago", else a short date. */
+    function timeAgo(iso, now = Date.now()) {
+        const ts = Date.parse(iso);
+        if (!Number.isFinite(ts)) return '';
+        const diff = now - ts;
+        if (diff < 0) return 'just now';
+        const mins = Math.floor(diff / 60000);
+        if (mins < 1) return 'just now';
+        if (mins < 60) return `${mins}m ago`;
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return `${hours}h ago`;
+        const days = Math.floor(hours / 24);
+        if (days < 7) return `${days}d ago`;
+        const d = new Date(ts);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
     const GENERIC_POINT = 'No additional sourced detail is available.';
@@ -81,15 +143,17 @@
      */
     function summaryPoints(value, fallback = '') {
         const stripBullet = p => p.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim();
+        // Drop punctuation-only fragments left behind by feed boilerplate.
+        const meaningful = p => /[A-Za-z]{2,}/.test(p);
         let points;
         if (Array.isArray(value)) {
-            points = value.map(p => stripBullet(insightText(p))).filter(Boolean);
+            points = value.map(p => stripBullet(insightText(p))).filter(p => p && meaningful(p));
         } else {
             const raw = insightText(value) || insightText(fallback);
             points = raw
                 .split(/[\r\n]+|(?<=[.!?])\s+(?=[A-Z0-9"'“])/)
                 .map(stripBullet)
-                .filter(Boolean);
+                .filter(p => p && meaningful(p));
         }
         if (!points.length) {
             const fb = insightText(fallback);
@@ -99,7 +163,7 @@
         // Collapse everything beyond the first two points into a single third point.
         if (points.length > 3) points = [...points.slice(0, 2), points.slice(2).join(' ')];
         while (points.length < 3) points.push(GENERIC_POINT);
-        return points.slice(0, 3).map(p => (p.length > 400 ? p.slice(0, 397).trimEnd() + '…' : p));
+        return points.slice(0, 3).map(p => truncatePoint(p, 170));
     }
 
     /** Highlight tech keywords inside already-escaped text. */
@@ -125,12 +189,31 @@
      * - 'founder' articles belong to the Founder view only.
      * - 'ai_engineer' articles belong to the Engineer view only.
      * - anything else ('all', missing, unknown) is shown to everyone.
+     *
+     * A story is also visible to the other persona when the enrichment pipeline
+     * produced that persona's summary (e.g. an ai_engineer story ships with a
+     * founderSummary) — the feed is 95% engineering-sourced, and hiding those
+     * stories left Founder mode with a single item.
      */
+    /** True when the article carries a non-empty summary for that insight slot. */
+    function hasInsight(article, key) {
+        const v = article && article.insights ? article.insights[key] : null;
+        if (Array.isArray(v)) return v.some(x => String(x || '').trim().length > 0);
+        return typeof v === 'string' && v.trim().length > 0;
+    }
+
     function visibleForPersona(article, persona) {
         const aud = article && article.audience != null ? String(article.audience).trim().toLowerCase() : '';
         if (!aud || aud === 'all' || aud === 'general' || aud === 'everyone') return true;
-        if (aud === 'founder' || aud === 'founders') return persona === 'founder';
-        if (aud === 'ai_engineer' || aud === 'engineer' || aud === 'engineers') return persona === 'engineer';
+        if (aud === 'founder' || aud === 'founders') {
+            if (persona === 'founder') return true;
+            // An "engineer-only" tagged story still has a curated founder take — let founders read it.
+            return persona === 'engineer' && hasInsight(article, 'engineerSummary');
+        }
+        if (aud === 'ai_engineer' || aud === 'engineer' || aud === 'engineers') {
+            if (persona === 'engineer') return true;
+            return persona === 'founder' && hasInsight(article, 'founderSummary');
+        }
         return true;
     }
 
@@ -297,8 +380,8 @@
     return {
         HOUR, DAY, RETENTION_DAYS,
         CATEGORIES, HIGHLIGHT_WORDS, ROUTES, REQUIRED_FIELDS, STOP_WORDS, GENERIC_POINT,
-        esc, escapeRegExp, safeUrl, insightText, summaryPoints, highlightKeywords,
-        localDateKey, visibleForPersona, personaFilter,
+        esc, escapeRegExp, safeUrl, cleanNoise, insightText, truncatePoint, summaryPoints, highlightKeywords,
+        timeAgo, localDateKey, visibleForPersona, personaFilter,
         isValidArticle, normalizeArticles,
         freshnessScore, staleness,
         detectBasePath, routeFromPath,

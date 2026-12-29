@@ -384,6 +384,28 @@ function fallbackSummarizer(text) {
     return scored.slice(0, 4).map(s => s.sentence).join(' ');
 }
 
+/**
+ * Offline "founder lens": reframe the most commercially relevant sentences of the
+ * source text as business takeaways. Used only when no AI client is available so
+ * that engineer and founder summaries are not byte-identical copies.
+ */
+const BIZ_HINTS = [
+    'cost', 'pricing', 'revenue', 'market', 'customer', 'customers', 'enterprise',
+    'funding', 'startup', 'latency', 'deploy', 'deployment', 'production', 'scale',
+    'efficien', 'cheaper', 'faster', 'risk', 'compliance', 'regulation', 'competitive',
+    'adoption', 'roi', 'profit', 'moat'
+];
+function founderLensSummary(text) {
+    const base = fallbackSummarizer(text);
+    const sentences = String(base || '').match(/[^.!?]+[.!?]+/g) || [base];
+    const ranked = sentences
+        .map(sn => ({ sn: sn.trim(), hits: BIZ_HINTS.filter(h => sn.toLowerCase().includes(h)).length }))
+        .filter(x => x.sn)
+        .sort((a, b) => b.hits - a.hits);
+    const picked = ranked.slice(0, 2).map(x => x.sn).join(' ');
+    return picked || base;
+}
+
 const GENERIC_POINT = 'No additional sourced detail is available.';
 
 function toPoint(value) {
@@ -486,7 +508,7 @@ async function enrich(list, client = null) {
                     ...(a.insights || {}),
                     whatHappened: toPoint(a.insights?.whatHappened) || localSum,
                     engineerSummary: threeSummaryPoints(a.insights?.engineerSummary || localSum, a.summary || a.title),
-                    founderSummary: threeSummaryPoints(a.insights?.founderSummary || localSum, a.summary || a.title)
+                    founderSummary: threeSummaryPoints(a.insights?.founderSummary || founderLensSummary(a.summary || a.title), a.summary || a.title)
                 },
                 insightsAttempted: a.insightsAttempted || false
             };
@@ -515,7 +537,7 @@ async function enrich(list, client = null) {
             finalInsights = {
                 whatHappened: localSum,
                 engineerSummary: threeSummaryPoints(localSum, a.title),
-                founderSummary: threeSummaryPoints(localSum, a.title)
+                founderSummary: threeSummaryPoints(founderLensSummary(a.summary || a.title), a.title)
             };
         } else {
             finalInsights = {
@@ -697,5 +719,5 @@ if (isDirectRun) {
 export {
     canon, hashId, clean, norm, wordMatch, detectCat, score,
     fallbackSummarizer, threeSummaryPoints, assignAudience, parseDate, parseDateIso, isoWithOffset,
-    buildArticle, selectFreshForAi, enrich, KEYWORDS, FOUNDER_KEYWORDS
+    buildArticle, selectFreshForAi, enrich, founderLensSummary, KEYWORDS, FOUNDER_KEYWORDS
 };

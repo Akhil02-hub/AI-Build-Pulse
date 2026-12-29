@@ -115,9 +115,23 @@ describe('persona rules', () => {
         equal(C.visibleForPersona({ audience: 'founder' }, 'engineer'), false);
         equal(C.visibleForPersona({ audience: 'founder' }, 'founder'), true);
     });
-    test('engineer articles are hidden from founders', () => {
+    test('engineer articles without a founder take are hidden from founders', () => {
         equal(C.visibleForPersona({ audience: 'ai_engineer' }, 'founder'), false);
         equal(C.visibleForPersona({ audience: 'ai_engineer' }, 'engineer'), true);
+    });
+    test('engineer articles that ship a founder summary are visible to founders', () => {
+        const a = { audience: 'ai_engineer', insights: { founderSummary: ['worth it', 'why', 'how'] } };
+        equal(C.visibleForPersona(a, 'founder'), true);
+        equal(C.visibleForPersona(a, 'engineer'), true);
+    });
+    test('empty founder summaries do not leak engineer-only stories', () => {
+        equal(C.visibleForPersona({ audience: 'ai_engineer', insights: { founderSummary: [] } }, 'founder'), false);
+        equal(C.visibleForPersona({ audience: 'ai_engineer', insights: { founderSummary: ['  '] } }, 'founder'), false);
+    });
+    test('founder stories with an engineer summary are visible to engineers', () => {
+        const a = { audience: 'founder', insights: { engineerSummary: 'the take' } };
+        equal(C.visibleForPersona(a, 'engineer'), true);
+        equal(C.visibleForPersona({ audience: 'founder' }, 'engineer'), false);
     });
     test('audience all / missing is visible to everyone', () => {
         equal(C.visibleForPersona({ audience: 'all' }, 'founder'), true);
