@@ -7,4 +7,10 @@
   <url><loc>https://aibuildpulse.vercel.app/research</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://aibuildpulse.vercel.app/tools</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://aibuildpulse.vercel.app/trends</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/radar</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/github</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/jobs</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/reading</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://aibuildpulse.vercel.app/terms-of-service.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

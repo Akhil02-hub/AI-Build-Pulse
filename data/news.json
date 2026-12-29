@@ -2145,7 +2145,7 @@
       "category": "Research",
       "trusted": true,
       "image": null,
-      "audience": "ai_engineer",
+      "audience": "all",
       "id": "a79c8679b73ab",
       "relevanceScore": 6,
       "whyItMatters": "New research that may shape upcoming engineering practices.",

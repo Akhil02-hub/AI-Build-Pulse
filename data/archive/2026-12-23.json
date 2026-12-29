@@ -912,7 +912,7 @@
       "category": "MLOps",
       "trusted": true,
       "image": null,
-      "audience": "ai_engineer",
+      "audience": "all",
       "id": "a12c04b7fc3d0",
       "relevanceScore": 17,
       "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",

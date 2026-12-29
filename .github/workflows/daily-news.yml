@@ -42,6 +42,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
 
       # 4. Install dependencies when required
       - name: Install dependencies
@@ -66,6 +67,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scripts/collect-news.mjs
+
+      # 5b. Sanity-check the generated feed before committing (zero dependencies)
+      - name: Validate generated data
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/data.test.mjs
 
       # 6. Commit and safely push generated data
       - name: Commit and Push

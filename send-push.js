@@ -1,5 +1,10 @@
 const { JWT } = require("google-auth-library");
 
+/* Supabase connection details are injected through environment variables (GitHub secrets):
+   SUPABASE_URL and SUPABASE_ANON_KEY — same values as config.js. */
+const SUPA_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+const SUPA_KEY = process.env.SUPABASE_ANON_KEY || "";
+
 let saStr = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!saStr) {
     console.error("❌ CRASH ERROR: The GitHub Secret FIREBASE_SERVICE_ACCOUNT is empty.");
@@ -15,48 +20,49 @@ let sa;
 try { sa = JSON.parse(saStr); }
 catch (e) { console.error("❌ CRASH ERROR: Secret is not valid JSON."); process.exit(1); }
 
+if (!sa.private_key || !sa.client_email || !sa.project_id) {
+    console.error("❌ CRASH ERROR: Service account is missing private_key/client_email/project_id.");
+    process.exit(1);
+}
 sa.private_key = sa.private_key.replace(/\\n/g, '\n');
 
-// REPLACE THESE WITH YOUR ACTUAL SUPABASE URL AND ANON KEY FROM CONFIG.JS
-const SUPA_URL = "YOUR_SUPABASE_URL";
-const SUPA_KEY = "YOUR_SUPABASE_ANON_KEY";
+const TITLE = process.argv[2] || "AI Pulse";
+const BODY = process.argv[3] || "Update";
+const LINK = process.argv[4] || "https://aibuildpulse.vercel.app/";
 
-(async () => {
+async function sendMessage(accessToken, message) {
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+    });
+    if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        console.warn(`⚠️  FCM rejected a message (HTTP ${res.status}): ${text.slice(0, 200)}`);
+    }
+    return res.ok;
+}
+
+async function getWebTokens() {
+    if (!SUPA_URL || !SUPA_KEY) {
+        console.warn("⚠️  SUPABASE_URL / SUPABASE_ANON_KEY not set — skipping web push tokens.");
+        return [];
+    }
     try {
         const res = await fetch(`${SUPA_URL}/rest/v1/fcm_tokens?select=token&enabled=eq.true`, {
             headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` }
         });
-
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (Array.isArray(data)) {
-            const tokens = data.map(r => r.token);
-            if (tokens.length > 0) {
-                const jwt = new JWT({
-                    email: sa.client_email,
-                    key: sa.private_key,
-                    scopes: ["https://www.googleapis.com/auth/cloud-platform"]
-                });
-                const { access_token } = await jwt.getAccessToken();
+        return Array.isArray(data) ? data.map(r => r.token).filter(Boolean) : [];
+    } catch (err) {
+        console.warn("⚠️  Could not load FCM tokens:", err.message);
+        return [];
+    }
+}
 
-                // Send to individual Web Tokens
-                for (const token of tokens) {
-                    await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
-                        method: "POST",
-                        headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            message: {
-                                token: token,
-                                notification: { title: process.argv[2] || "AI Pulse", body: process.argv[3] || "Update" },
-                                webpush: { fcmOptions: { link: process.argv[4] || "https://aibuildpulse.vercel.app/" } }
-                            }
-                        })
-                    });
-                }
-                console.log(`✅ Sent to ${tokens.length} Web users.`);
-            }
-        }
-
-        // Send to APK Users via "all" topic
+(async () => {
+    try {
         const jwt = new JWT({
             email: sa.client_email,
             key: sa.private_key,
@@ -64,19 +70,27 @@ const SUPA_KEY = "YOUR_SUPABASE_ANON_KEY";
         });
         const { access_token } = await jwt.getAccessToken();
 
+        const tokens = await getWebTokens();
+        let sent = 0;
+        for (const token of tokens) {
+            const ok = await sendMessage(access_token, {
+                token,
+                notification: { title: TITLE, body: BODY },
+                webpush: { fcmOptions: { link: LINK } }
+            });
+            if (ok) sent++;
+        }
+        if (tokens.length) console.log(`✅ Sent to ${sent}/${tokens.length} Web users.`);
+
+        // Send to APK users via the "all" topic
         console.log("Sending to APK users...");
-        await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({
-                message: {
-                    topic: "all",
-                    notification: { title: process.argv[2] || "AI Pulse", body: process.argv[3] || "Update" }
-                }
-            })
+        const okTopic = await sendMessage(access_token, {
+            topic: "all",
+            notification: { title: TITLE, body: BODY }
         });
-        console.log(`✅ Sent to APK Broadcast.`);
+        console.log(okTopic ? "✅ Sent to APK Broadcast." : "⚠️  APK broadcast failed.");
     } catch (err) {
         console.error("❌ CRASH ERROR:", err.message);
+        process.exit(1);
     }
 })();

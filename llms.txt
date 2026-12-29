@@ -10,15 +10,15 @@ Users can toggle between "AI Engineer" (focusing on LLMs, RAG, infrastructure) a
 - Site language: en-IN
 - Category: NewsApplication, AI industry intelligence & startup trends
 - Price: Free (USD 0)
-- Update cadence: automated GitHub Action, daily at midnight IST
+- Update cadence: automated GitHub Action, daily at 00:00 UTC (05:30 IST)
 - Push Notifications: 6 automated news alerts per day (via Firebase)
 - Backend: Supabase (auth + data)
 
 ## Core Views
 
-- [Today's Overview](https://aibuildpulse.vercel.app/today): Fresh stories from the last 24 hours. Default landing view. Supports persona toggling (Engineer/Founder), full-text search, and category filtering.
+- [Today's Overview](https://aibuildpulse.vercel.app/today): Fresh stories from the last 7 days, newest first. Default landing view. Supports persona toggling (Engineer/Founder), full-text search, and category filtering.
 - [Weekly Overview](https://aibuildpulse.vercel.app/weekly): The last 7 days of news rolled up.
-- [Briefing](https://aibuildpulse.vercel.app/briefy): A condensed, narrative digest of the day's most important items.
+- [Briefing](https://aibuildpulse.vercel.app/briefing): A condensed, narrative digest of the day's most important items.
 - [Research](https://aibuildpulse.vercel.app/research): Research papers and technical publications relevant to practitioners.
 - [Tools](https://aibuildpulse.vercel.app/tools): New and notable AI tooling, frameworks, and SDKs.
 - [Trends](https://aibuildpulse.vercel.app/trends): Visualizations showing which tech topics are gaining momentum.

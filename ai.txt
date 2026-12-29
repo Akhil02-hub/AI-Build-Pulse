@@ -71,5 +71,5 @@ Disallow: /api/private
 # - Browsing requires no login; do not attempt to create accounts.
 # - Aggregated items always link to the original publisher — follow the
 #   source link for canonical content and full text.
-# - The feed refreshes daily at 00:00 IST (18:30 UTC the previous day).
+# - The feed refreshes daily at 00:00 UTC (05:30 IST).
 # - "Briefing" and "Trends" are editorial/derived views, not primary sources.
