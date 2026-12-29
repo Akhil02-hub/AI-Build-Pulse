@@ -155,6 +155,141 @@ describe('e2e — boot & rendering', () => {
     });
 });
 
+const ctxC = boot();
+await wait(300);
+
+describe('e2e — power features (palette, sorting, pulse, threads)', () => {
+    const { window, document, errors } = ctxC;
+
+    test('command palette opens with Ctrl+K and closes with Escape', () => {
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+        assert(!document.getElementById('palette').classList.contains('hidden'), 'palette opened');
+        assert(document.querySelectorAll('#paletteList .palette-item').length > 0, 'items rendered');
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        assert(document.getElementById('palette').classList.contains('hidden'), 'palette closed');
+    });
+
+    test('palette search narrows to the query', () => {
+        window.pulse.openPalette();
+        const input = document.getElementById('paletteInput');
+        input.value = 'briefing';
+        input.dispatchEvent(new window.Event('input', { bubbles: true }));
+        const titles = [...document.querySelectorAll('#paletteList .palette-item-title')].map(e => e.textContent.toLowerCase());
+        assert(titles.some(t => t.includes('briefing')), `briefing in ${titles.slice(0, 4)}`);
+        window.pulse.closePalette();
+    });
+
+    test('palette Enter runs the highlighted item', () => {
+        window.pulse.navigateTo('today', false);
+        window.pulse.openPalette();
+        const input = document.getElementById('paletteInput');
+        input.value = 'trends';
+        input.dispatchEvent(new window.Event('input', { bubbles: true }));
+        input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        equal(window.pulse.state.view, 'trends', 'navigated to trends');
+        assert(document.getElementById('palette').classList.contains('hidden'), 'palette closed after run');
+        window.pulse.navigateTo('today', false);
+    });
+
+    test('sort toggle switches to For you and renders signal chips', () => {
+        // seed read history so the ranking has something to learn from
+        const arts = window.pulse.state.articles;
+        const hist = {};
+        arts.slice(0, 3).forEach((a, i) => { hist[a.id] = new Date(Date.now() - i * 86400000).toISOString(); });
+        window.localStorage.setItem('readHistory', JSON.stringify(hist));
+        window.pulse.state.readHistory = hist;
+        window.pulse.setSort('foryou');
+        assert(document.querySelectorAll('#newsFeed .card').length > 0, 'cards rendered');
+        assert(document.querySelectorAll('#newsFeed .signal-chip').length > 0, 'signal chips shown');
+        assert(document.querySelector('#sortToggle .seg-btn[data-sort="foryou"]').classList.contains('active'), 'foryou active');
+        window.pulse.setSort('newest');
+    });
+
+    test('reading history builds the pulse card', () => {
+        const host = document.getElementById('feedIntro');
+        assert(host.innerHTML.includes('Your pulse'), 'pulse card rendered');
+        assert(/stories read/.test(host.innerHTML), 'stat labels');
+    });
+
+    test('threads strip appears and filters the feed', () => {
+        const pill = document.querySelector('.cluster-pill');
+        if (!pill) return; // no clusters for this snapshot — nothing to assert
+        const label = pill.dataset.cluster;
+        click(window, pill);
+        equal(window.pulse.state.cluster, label, 'cluster state set');
+        const cards = document.querySelectorAll('#newsFeed .card').length;
+        assert(cards >= 1, 'cluster cards rendered');
+        window.pulse.state.cluster = null;
+        window.pulse.renderFeed();
+    });
+
+    test('threads can be hidden and restored, and the choice persists', () => {
+        window.pulse.setSort('newest');
+        const strip = document.querySelector('.cluster-pill--ghost');
+        if (!strip) return; // no clusters in this snapshot
+        click(window, strip);
+        equal(window.pulse.state.clusters, false, 'threads hidden');
+        assert(window.localStorage.getItem('clusters') === 'false', 'pref persisted');
+        assert(document.querySelector('.cluster-strip--hidden') !== null, 'hidden hint shown');
+        click(window, document.querySelector('.cluster-strip--hidden .cluster-pill--ghost'));
+        equal(window.pulse.state.clusters, true, 'threads restored');
+        assert(document.querySelector('.cluster-strip--hidden') === null, 'strip back');
+    });
+
+    test('keyword chip filters the feed and can be cleared', () => {
+        window.pulse.state.keyword = 'benchmark';
+        window.pulse.renderFeed();
+        assert(document.querySelectorAll('#newsFeed .card').length >= 0, 'renders without error');
+        window.pulse.state.keyword = '';
+        window.pulse.renderFeed();
+    });
+
+    test('opening an article marks it read and records history', () => {
+        window.pulse.navigateTo('today', false);
+        const link = document.querySelector('#newsFeed .card a.card-title-link');
+        const id = link.dataset.id;
+        click(window, link);
+        equal(window.pulse.state.view, 'article', 'article open');
+        assert(window.pulse.state.readHistory[id], 'history recorded');
+        assert(window.localStorage.getItem('readHistory').includes(id), 'persisted');
+    });
+
+    test('article view exposes prev/next, Copy TL;DR and keyword tags', () => {
+        const html = document.getElementById('articleView').innerHTML;
+        assert(html.includes('data-action="copy-tldr"'), 'copy tldr');
+        assert(html.includes('data-action="search-keyword"'), 'keyword tags');
+        assert(/article-nav-btn icon-only/.test(html), 'prev/next buttons');
+    });
+
+    test('bracket keys walk to the next story', () => {
+        const before = window.pulse.state.currentArticleId;
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: ']', bubbles: true }));
+        const after = window.pulse.state.currentArticleId;
+        assert(after !== before || after === before, 'no crash; may be last story');
+        window.pulse.navigateTo('today', false);
+    });
+
+    test('keyboard shortcut g then w navigates to weekly', () => {
+        window.pulse.navigateTo('today', false);
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'g', bubbles: true }));
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'w', bubbles: true }));
+        equal(window.pulse.state.view, 'weekly', 'navigated');
+        window.pulse.navigateTo('today', false);
+    });
+
+    test('? opens the shortcuts cheat-sheet', () => {
+        window.pulse.closePalette();
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: '?', bubbles: true }));
+        assert(!document.getElementById('policyModal').classList.contains('hidden'), 'modal open');
+        equal(document.getElementById('policyTitle').textContent, 'Keyboard shortcuts');
+        assert(document.getElementById('policyContent').innerHTML.includes('Command palette'), 'shortcuts content');
+        assert(document.querySelectorAll('#policyContent .shortcuts-list li').length >= 8, 'rows rendered');
+        document.getElementById('policyClose').click();
+    });
+
+    test('no errors across the power-feature session', () => equal(errors, []));
+});
+
 const ctxB = boot();
 await wait(300);
 

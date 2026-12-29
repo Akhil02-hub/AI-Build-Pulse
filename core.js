@@ -357,6 +357,325 @@
             .map(r => r.article);
     }
 
+    /* ---------- Command palette fuzzy matching ---------- */
+
+    /**
+     * Subsequence fuzzy match. Returns { score, indices } or null.
+     * Exact substrings win; word-boundary and consecutive hits score higher.
+     */
+    function fuzzyMatch(query, text) {
+        const q = String(query ?? '').trim().toLowerCase();
+        const t = String(text ?? '').toLowerCase();
+        if (!q || !t) return null;
+
+        // 1) Contiguous substring — the strongest signal. Word-boundary hits win outright.
+        const idx = t.indexOf(q);
+        if (idx !== -1) {
+            const boundary = idx === 0 || /[\s\-_/.,:;()[\]]/.test(t[idx - 1]);
+            const indices = [];
+            for (let i = idx; i < idx + q.length; i++) indices.push(i);
+            return { score: (boundary ? 2000 : 1200) - Math.min(idx, 400) + q.length * 14, indices };
+        }
+
+        // 2) Subsequence — only when the query is long enough to be discriminating,
+        //    and penalised so scattered letter hits never outrank real matches.
+        if (q.length < 4) return null;
+        const BOUNDARY = /[\s\-_/.,:;()[\]]/;
+        let qi = 0, score = 0, streak = 0, lastMatch = -2, wordsHit = 0;
+        const indices = [];
+        for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+            if (t[ti] !== q[qi]) continue;
+            const atBoundary = ti === 0 || BOUNDARY.test(t[ti - 1]);
+            if (ti === lastMatch + 1) { streak += 1; score += 2 + streak * 2; } else { streak = 0; score += 1; }
+            if (atBoundary) { wordsHit += 1; score += 8; }
+            indices.push(ti);
+            lastMatch = ti;
+            qi += 1;
+        }
+        if (qi !== q.length) return null;
+        // Scattered single-letter hits across the title are noise, not a match:
+        // a real fuzzy hit is DENSE (most characters between the first and last
+        // hit belong to the query), e.g. "trnds" → "trends" (density 0.83) ok,
+        // "abcd" → "a big cat danced" (density 0.36) rejected.
+        const span = indices[indices.length - 1] - indices[0] + 1;
+        const density = q.length / span;
+        if (density < 0.5) return null;
+        if (wordsHit < 2 && streak < 2) return null;
+        return { score: score / 4, indices };
+    }
+
+    /** Numeric helper for fuzzyMatch (0 = no match). */
+    function fuzzyScore(query, text) {
+        const m = fuzzyMatch(query, text);
+        return m ? m.score : 0;
+    }
+
+    /** Wrap the matched characters of `text` in <mark> (input must be plain text; it is escaped). */
+    function markMatch(query, text) {
+        const m = fuzzyMatch(query, text);
+        const src = String(text ?? '');
+        if (!m) return esc(src);
+        const set = new Set(m.indices);
+        let out = '', open = false;
+        for (let i = 0; i < src.length; i++) {
+            const inside = set.has(i);
+            if (inside && !open) { out += '<mark>'; open = true; }
+            if (!inside && open) { out += '</mark>'; open = false; }
+            out += esc(src[i]);
+        }
+        if (open) out += '</mark>';
+        return out;
+    }
+
+    /* ---------- Personal signal (For-you ranking) ---------- */
+
+    const SIGNAL_WORDS = new Set([
+        ...STOP_WORDS, 'using', 'used', 'based', 'towards', 'toward', 'via', 'new', 'novel',
+        'paper', 'model', 'models', 'large', 'language', 'llm', 'llms', 'learning', 'approach',
+        'method', 'methods', 'results', 'show', 'demonstrate', 'propose', 'we', 'our',
+        'with', 'without', 'through', 'than', 'that', 'this', 'these', 'those', 'from', 'into',
+        'over', 'under', 'between', 'across', 'within', 'about', 'after', 'before', 'during',
+        'while', 'when', 'where', 'which', 'their', 'there', 'then', 'also', 'more', 'most',
+        'such', 'only', 'other', 'both', 'each', 'very', 'much', 'many', 'some', 'any', 'all',
+        'one', 'two', 'three', 'first', 'second', 'third', 'well', 'like', 'just', 'even',
+        'however', 'therefore', 'thus', 'hence', 'whether', 'though', 'although', 'because',
+        'towards', 'toward', 'upon', 'among', 'against', 'around', 'beyond', 'toward'
+    ]);
+
+    /** Significant lowercase tokens from a string (title/summary). */
+    function signalTokens(text) {
+        const words = String(text ?? '').toLowerCase().match(/[a-z][a-z0-9+#.-]{2,}/g) || [];
+        return [...new Set(words.filter(w => !SIGNAL_WORDS.has(w)))];
+    }
+
+    /**
+     * Build a taste profile from the stories a reader engaged with (read + saved).
+     * Returns { categories: {name: n}, keywords: {word: n}, size }.
+     */
+    function tasteProfile(articles) {
+        const categories = {};
+        const keywords = {};
+        let size = 0;
+        for (const a of Array.isArray(articles) ? articles : []) {
+            if (!a) continue;
+            size += 1;
+            const cat = a.category || 'General AI';
+            categories[cat] = (categories[cat] || 0) + 1;
+            for (const w of signalTokens(`${a.title} ${a.summary}`)) {
+                keywords[w] = (keywords[w] || 0) + 1;
+            }
+        }
+        return { categories, keywords, size };
+    }
+
+    /** Bounded 0..15 interest score for one article given a taste profile. */
+    function personalScore(article, profile, now = Date.now()) {
+        if (!article) return 0;
+        const cats = profile?.categories || {};
+        const kws = profile?.keywords || {};
+        let s = 0;
+        const catCount = Number(cats[article.category]) || 0;
+        s += Math.min(6, catCount * 1.5);
+        const text = `${article.title || ''} ${article.summary || ''}`.toLowerCase();
+        let kwHits = 0;
+        for (const [w, n] of Object.entries(kws)) {
+            if (w.length > 2 && text.includes(w)) kwHits += Math.min(3, Number(n) || 0);
+        }
+        s += Math.min(6, kwHits);
+        const parsed = Date.parse(article.publishedAt);
+        if (Number.isFinite(parsed)) {
+            const ageH = Math.max(0, (now - parsed) / HOUR);
+            s += 2.5 * Math.pow(0.5, ageH / 72);
+        }
+        s += Math.min(1.5, (Number(article.relevanceScore) || 0) / 40);
+        return Math.round(s * 100) / 100;
+    }
+
+    /**
+     * Rank stories for a reader. `engagement` is the list they read/saved.
+     * Returns a new array with `_signal` attached, highest signal first.
+     */
+    function rankForYou(articles, engagement, now = Date.now()) {
+        const list = Array.isArray(articles) ? articles : [];
+        const profile = tasteProfile(engagement);
+        if (!profile.size) {
+            return list.slice().sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
+        }
+        return list
+            .map(a => ({ ...a, _signal: personalScore(a, profile, now) }))
+            .sort((a, b) => (b._signal - a._signal) || ((Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)));
+    }
+
+    /* ---------- Story clustering ---------- */
+
+    /** Jaccard similarity of two token arrays. */
+    function jaccard(a, b) {
+        const A = new Set(a), B = new Set(b);
+        if (!A.size || !B.size) return 0;
+        let inter = 0;
+        for (const x of A) if (B.has(x)) inter += 1;
+        return inter / (A.size + B.size - inter);
+    }
+
+    /** Words that read badly in a cluster label even though they are frequent. */
+    const LABEL_STOP = new Set([
+        'that', 'this', 'with', 'from', 'through', 'than', 'which', 'their', 'they', 'them',
+        'into', 'each', 'more', 'most', 'such', 'also', 'have', 'been', 'being', 'were', 'will',
+        'would', 'could', 'should', 'about', 'between', 'across', 'within', 'without', 'when',
+        'where', 'while', 'both', 'only', 'other', 'over', 'under', 'after', 'before', 'during',
+        'these', 'those', 'there', 'here', 'then', 'however', 'therefore', 'thus', 'hence',
+        'introduce', 'introduces', 'introduced', 'propose', 'proposes', 'proposed', 'present',
+        'presents', 'presented', 'show', 'shows', 'shown', 'demonstrate', 'demonstrates',
+        'results', 'result', 'approach', 'approaches', 'method', 'methods', 'task', 'tasks',
+        'model', 'models', 'data', 'dataset', 'datasets', 'system', 'systems', 'work', 'works',
+        'study', 'paper', 'papers', 'research', 'analysis', 'framework', 'frameworks',
+        'evaluate', 'evaluation', 'evaluations', 'performance', 'baseline', 'baselines',
+        'significantly', 'significant', 'state', 'art', 'existing', 'recent', 'novel', 'new'
+    ]);
+
+    /**
+     * Group stories that talk about the same thing.
+     *
+     * Similarity: TF-IDF cosine over title + cleaned summary tokens (titles weighted
+     * 2x). Labels: the two highest-IDF title words shared by the cluster members,
+     * which reads like a topic ("Parameter-efficient · adaptation") instead of a
+     * random shared word.
+     */
+    function clusterStories(articles, opts = {}) {
+        const minSize = opts.minSize ?? 2;
+        const threshold = opts.threshold ?? 0.11;
+        const maxClusters = opts.maxClusters ?? 4;
+        const list = (Array.isArray(articles) ? articles : []).filter(Boolean);
+        if (!list.length) return [];
+
+        const TITLE_STOP = new Set([...STOP_WORDS, 'using', 'based', 'towards', 'toward', 'via', 'toward']);
+        const titleTokens = list.map(a => signalTokens(a.title || '').filter(w => !TITLE_STOP.has(w)));
+        const bodyTokens = list.map(a => signalTokens(cleanNoise(a.summary || '')).filter(w => !TITLE_STOP.has(w)));
+
+        // Document frequency for IDF weighting.
+        const df = {};
+        list.forEach((_, i) => {
+            for (const w of new Set([...titleTokens[i], ...bodyTokens[i]])) df[w] = (df[w] || 0) + 1;
+        });
+        const N = list.length;
+        const idf = w => Math.log(1 + N / (1 + (df[w] || 0)));
+
+        // Weighted term vectors (title words count double).
+        const vecs = list.map((_, i) => {
+            const v = {};
+            for (const w of titleTokens[i]) v[w] = (v[w] || 0) + 2 * idf(w);
+            for (const w of bodyTokens[i]) v[w] = (v[w] || 0) + idf(w);
+            return v;
+        });
+        const norm = v => Math.sqrt(Object.values(v).reduce((acc, x) => acc + x * x, 0)) || 1;
+        const norms = vecs.map(norm);
+        const cosine = (a, b) => {
+            let dot = 0;
+            const [small, big] = Object.keys(vecs[a]).length <= Object.keys(vecs[b]).length ? [a, b] : [b, a];
+            for (const w of Object.keys(vecs[small])) {
+                if (vecs[big][w] !== undefined) dot += vecs[small][w] * vecs[big][w];
+            }
+            return dot / (norms[a] * norms[b]);
+        };
+
+        const used = new Set();
+        const clusters = [];
+        for (let i = 0; i < list.length; i++) {
+            if (used.has(i) || !Object.keys(vecs[i]).length) continue;
+            const members = [i];
+            const titleSetI = new Set(titleTokens[i]);
+            for (let j = i + 1; j < list.length; j++) {
+                if (used.has(j) || !Object.keys(vecs[j]).length) continue;
+                // A thread has to share at least one title word: summary-level
+                // cosine alone pairs any two papers about "sample complexity".
+                const sharesTitle = titleTokens[j].some(w => titleSetI.has(w));
+                if (!sharesTitle) continue;
+                if (cosine(i, j) >= threshold) members.push(j);
+            }
+            if (members.length < minSize) continue;
+            members.forEach(m => used.add(m));
+
+            // Label: title words present in the most members, ranked by IDF (rarest first).
+            const shared = {};
+            for (const m of members) {
+                for (const w of new Set(titleTokens[m])) shared[w] = (shared[w] || 0) + 1;
+            }
+            let keywords = Object.entries(shared)
+                .filter(([w, n]) => n >= Math.min(2, members.length) && w.length > 3 && !LABEL_STOP.has(w))
+                .sort((x, y) => (idf(y[0]) - idf(x[0])) || y[1] - x[1])
+                .slice(0, 2)
+                .map(([w]) => w);
+            if (!keywords.length) {
+                // Relaxed pass: allow words from LABEL_STOP rather than no label.
+                keywords = Object.entries(shared)
+                    .filter(([w, n]) => n >= Math.min(2, members.length) && w.length > 3)
+                    .sort((x, y) => (idf(y[0]) - idf(x[0])) || y[1] - x[1])
+                    .slice(0, 2)
+                    .map(([w]) => w);
+            }
+            if (!keywords.length) {
+                // Fall back to the rarest title word of the first member.
+                keywords = (titleTokens[members[0]] || []).slice().sort((a, b) => idf(b) - idf(a)).slice(0, 1);
+            }
+            const cap = w => (w ? w[0].toUpperCase() + w.slice(1) : w);
+            clusters.push({
+                label: keywords.map(cap).join(' · ') || list[members[0]].category || 'Related',
+                keywords,
+                articles: members.map(m => list[m]).sort((x, y) => (Date.parse(y.publishedAt) || 0) - (Date.parse(x.publishedAt) || 0))
+            });
+        }
+        // Biggest thread first; ties broken alphabetically so the strip is stable
+        // between renders instead of following discovery order.
+        clusters.sort((a, b) => b.articles.length - a.articles.length || a.label.localeCompare(b.label));
+        return clusters.slice(0, maxClusters);
+    }
+
+    /* ---------- Reading statistics ---------- */
+
+    /**
+     * Turn the local read-history map ({id: isoTimestamp}) into headline numbers.
+     * `articlesById` resolves ids back to stories (missing ids are ignored).
+     */
+    function readingStats(history, articlesById, now = Date.now()) {
+        const entries = Object.entries(history || {})
+            .map(([id, ts]) => ({ article: articlesById?.[id] || null, ts: Date.parse(ts) }))
+            .filter(e => Number.isFinite(e.ts));
+        const byDay = {};
+        const cats = {};
+        let minutes = 0;
+        for (const e of entries) {
+            const key = localDateKey(e.ts);
+            byDay[key] = (byDay[key] || 0) + 1;
+            if (e.article) {
+                minutes += readingMinutes(e.article);
+                const c = e.article.category || 'General AI';
+                cats[c] = (cats[c] || 0) + 1;
+            }
+        }
+        const today = new Date(now);
+        const dayKeys = [];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(today.getTime() - i * DAY);
+            dayKeys.push(localDateKey(d.getTime()));
+        }
+        const last7 = dayKeys.map(k => ({
+            day: k,
+            label: new Date(`${k}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short' }),
+            count: byDay[k] || 0
+        }));
+        // Streak: consecutive days with at least one read, ending today or yesterday.
+        const daySet = new Set(Object.keys(byDay));
+        let streak = 0;
+        const cursor = new Date(now);
+        if (!daySet.has(localDateKey(cursor.getTime()))) cursor.setTime(cursor.getTime() - DAY);
+        while (daySet.has(localDateKey(cursor.getTime()))) {
+            streak += 1;
+            cursor.setTime(cursor.getTime() - DAY);
+        }
+        const topCategory = Object.entries(cats).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+        return { read: entries.length, minutes, streak, topCategory, byCategory: cats, last7 };
+    }
+
     /* ---------- Formatting ---------- */
 
     function formatDate(iso, locale) {
@@ -386,6 +705,9 @@
         freshnessScore, staleness,
         detectBasePath, routeFromPath,
         tokenize, searchArticles,
-        formatDate, readingMinutes
+        formatDate, readingMinutes,
+        fuzzyMatch, fuzzyScore, markMatch,
+        signalTokens, tasteProfile, personalScore, rankForYou,
+        jaccard, clusterStories, readingStats
     };
 });

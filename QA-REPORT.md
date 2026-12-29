@@ -168,3 +168,49 @@ npm run serve     # local preview http://localhost:4173/today
 ## Verification artefacts (ephemeral)
 
 Headless Chromium passes in this environment: 27 screenshots (desktop 1440 × 10 views + article + founder + dark; mobile 390 × 7 views + sidebar + article), a 5-width × 11-view overflow sweep (**0 issues**), and a computed-style contrast audit (**0 violations**). 0 uncaught page errors across every run.
+
+---
+
+# QA Report — Pass 3 (power features)
+
+**Date:** 2026-12-29 · **Scope:** eight new reader features plus the defects surfaced while verifying them in a real browser (1440 px + 390 px, light + dark, headless Chromium).
+
+## Features shipped
+
+| # | Feature | What it does |
+|---|---|---|
+| 1 | **Command palette** (`⌘K` / `Ctrl+K`) | Fuzzy title search, category-substring matches, then full-text (`Core.searchArticles`); also jumps to any view and runs actions (theme, persona, refresh, assistant, shortcuts). Arrow keys + `Enter`, `Esc`/backdrop closes. Bottom-sheet on mobile. |
+| 2 | **Sort toggle** — Newest / Top signal / For you | `Core.rankForYou` blends the local read history (`tasteProfile` + `personalScore`) with relevance and recency. Cards show a normalised `Best match` / `Match N%` chip; with no history it falls back to date order and says so. |
+| 3 | **Read history** | Opening a story records it locally (`readHistory`), marks the card `.is-read` with a Read pill, and feeds the ranking + stats. Never leaves the device. |
+| 4 | **"Your pulse" card** | Stories read, minutes focused, top category, a 7-day activity chart and a day-streak badge (inline SVG flame, not an emoji). Compact one-line empty state before the first read. |
+| 5 | **Threads** | `Core.clusterStories` groups stories by TF-IDF cosine similarity (title weighted 2×, shared-title-word guard, threshold 0.11) into readable topic labels; clicking a pill filters the feed with a removable "Thread: …" chip. Can be hidden and restored (preference persisted). |
+| 6 | **Keyboard shortcuts** | `/` search, `g`+letter view jumps, `t` theme, `[` / `]` previous/next story, `s` save, `?` cheat-sheet. |
+| 7 | **Reading progress bar** | A thin top bar tracks scroll depth inside the article. |
+| 8 | **Keyword chips + article extras** | Top 4 signal keywords as toggleable filter chips in the toolbar; on the article page — keyword tag chips (search on click), **Copy TL;DR** (clipboard with `execCommand` fallback + toast), and ‹ › previous/next story buttons. |
+
+New core helpers (`core.js`, DOM-free, unit-tested): `fuzzyMatch`, `fuzzyScore`, `markMatch`, `signalTokens`, `SIGNAL_WORDS`, `tasteProfile`, `personalScore`, `rankForYou`, `jaccard`, `clusterStories`, `readingStats`.
+
+## Defects found and fixed during verification
+
+| # | Defect (observed in the browser or caught by a new test) | Fix |
+|---|---|---|
+| 1 | Fuzzy subsequence matched letter soup — `abcd` scored against "A big cat danced" | Require `q.length ≥ 4`, a dense hit (density ≥ 0.5), and ≥ 2 word-boundary hits or a 2-char streak; unit-tested |
+| 2 | Keyword chips surfaced filler words (`#with`, `#automated`) | Expanded `SIGNAL_WORDS`; chips now derive from title signal tokens appearing in ≥ 2 titles |
+| 3 | Personal match score rendered as a cryptic `Match 10.1` | Normalised to percent of the top score → `Best match` / `Match N%` |
+| 4 | Palette `rag` ranked an unrelated story first | Category-substring layer added between fuzzy and full-text; deduped results |
+| 5 | Day-streak badge rendered a **tofu box** for the emoji on systems without a colour-emoji font | Inline SVG flame `.pulse-flame` |
+| 6 | Empty pulse card was oversized and the "top category" value truncated ("Model Traini…") | Compact empty state; grid tracks `auto auto minmax(0,1fr)`; category type scaled down |
+| 7 | Threads card stacked pills vertically with stray dead space; orphaned "Hide" button on its own row | Restructured to a head + wrapping `.cluster-pills` row, `.cluster-hide` in the header |
+| 8 | Spurious threads formed from shared summary vocabulary ("Content", "Erasures") | Shared-title-word guard + threshold raised 0.10 → 0.11; `LABEL_STOP` now actually applied to labels (was dead code); stable alphabetical tiebreak (fixed a boolean comparator) |
+| 9 | Shortcuts sheet showed the title twice and **cut off after 6 rows** (`.policy-text` caps its box at 300 px) | Removed the duplicated `<h3>`; `.modal-content--shortcuts #policyContent { max-height: min(56dvh, 440px); overflow-y: auto }` |
+| 10 | `scrollIntoView` unguarded in the palette — threw in jsdom and older webviews | Feature-detected |
+| 11 | `PALETTE_SECTIONS` and `state.clusters` were dead | Removed the former; the latter is now a persisted preference with a hide/show control |
+| 12 | Palette placeholder truncated on mobile | Shortened to "Search stories or jump to a view…" |
+| 13 | `state.clusters`/threads had no way back once hidden | `.cluster-strip--hidden` shows a "Show N threads" ghost pill |
+
+## Verification
+
+- **Tests: 230 passing, 0 failures** (core 87, e2e 48, static 35, collector 27, data 23, lint 10) — +38 over pass 2: 24 core tests for the new helpers and 14 e2e tests driving palette open/search/enter, sort + signal chips, pulse card, thread filter + hide/restore persistence, keyword filter, read history, article prev/next + Copy TL;DR + tags, `[`/`]` navigation, `g`+letter jumps and the `?` sheet.
+- **Screenshots:** 11 feature shots (`feat-*.png`) + 27 base shots + shortcuts sheet + threads-hidden state, **0 page/console errors**.
+- **Contrast audit:** 0 violations across base views, palette, palette search, For-you, article and shortcuts sheet in **both themes** (audit tightened to inspect only elements with their own text).
+- **Overflow sweep:** 0 issues at 320 / 390 / 768 / 1024 / 1440 px.

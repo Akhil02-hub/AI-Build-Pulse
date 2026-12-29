@@ -296,4 +296,141 @@ describe('formatting', () => {
     });
 });
 
+describe('fuzzyMatch / markMatch (command palette)', () => {
+    test('exact substring beats everything', () => {
+        assert(C.fuzzyScore('radar', 'Technology Radar') > C.fuzzyScore('radr', 'Technology Radar'));
+    });
+    test('substring scoring favours word boundaries', () => {
+        assert(C.fuzzyScore('trend', 'Trends') > C.fuzzyScore('trend', 'Extrended'));
+    });
+    test('returns matched indices for contiguous hits', () => {
+        const m = C.fuzzyMatch('radar', 'Technology Radar');
+        assert(m && m.indices.length === 5, 'five indices');
+    });
+    test('short queries require a real substring (no letter soup)', () => {
+        equal(C.fuzzyMatch('rag', 'A Survey of Reading'), null);
+        assert(C.fuzzyMatch('rag', 'RAG pipelines') !== null);
+    });
+    test('scattered single-letter hits are rejected', () => {
+        equal(C.fuzzyMatch('abcd', 'A big cat danced'), null);
+    });
+    test('markMatch escapes html and wraps hits', () => {
+        const out = C.markMatch('rag', '<b>RAG</b>');
+        assert(out.includes('<mark>') && out.includes('&lt;b&gt;'), out);
+    });
+    test('fuzzyScore is 0 for no match', () => equal(C.fuzzyScore('zzz', 'abc'), 0));
+});
+
+describe('taste profile + For-you ranking', () => {
+    const arts = [
+        { id: '1', title: 'Attention is all you need', summary: 'transformer architecture', category: 'LLM Engineering', publishedAt: '2026-01-05T00:00:00Z', relevanceScore: 20 },
+        { id: '2', title: 'RAG with vector databases', summary: 'retrieval augmented generation', category: 'RAG', publishedAt: '2026-01-04T00:00:00Z', relevanceScore: 40 },
+        { id: '3', title: 'GPU cluster scheduling', summary: 'inference serving', category: 'AI Infrastructure', publishedAt: '2026-01-03T00:00:00Z', relevanceScore: 10 }
+    ];
+    test('signalTokens drops boilerplate and short words', () => {
+        const t = C.signalTokens('The model with new results shows that attention works');
+        assert(t.includes('attention'), 'keeps content words');
+        assert(!t.includes('the') && !t.includes('model') && !t.includes('with'), 'drops filler');
+    });
+    test('tasteProfile counts categories and keywords', () => {
+        const p = C.tasteProfile([arts[1]]);
+        equal(p.size, 1);
+        equal(p.categories.RAG, 1);
+        assert(p.keywords.vector >= 1, 'keyword recorded');
+    });
+    test('personalScore is higher for the category the reader prefers', () => {
+        const prof = C.tasteProfile([arts[1], arts[1]]);
+        const now = Date.parse('2026-01-05T00:00:00Z');
+        assert(C.personalScore(arts[1], prof, now) > C.personalScore(arts[2], prof, now), 'RAG item beats infrastructure');
+    });
+    test('rankForYou returns newest first when there is no history', () => {
+        const ranked = C.rankForYou(arts, []);
+        equal(ranked.map(a => a.id), ['1', '2', '3']);
+    });
+    test('rankForYou lifts matching stories and attaches _signal', () => {
+        const ranked = C.rankForYou(arts, [arts[1]]);
+        equal(ranked[0].id, '2');
+        assert(typeof ranked[0]._signal === 'number' && ranked[0]._signal > 0, 'signal attached');
+    });
+    test('rankForYou does not mutate the input list', () => {
+        const copy = arts.slice();
+        C.rankForYou(arts, [arts[1]]);
+        equal(arts.map(a => a.id), copy.map(a => a.id));
+    });
+});
+
+describe('clusterStories', () => {
+    const arts = [
+        { id: 'a', title: 'Bayesian optimisation for hyperparameters', summary: 'we study bayesian optimisation', category: 'Research', publishedAt: '2026-01-05T00:00:00Z' },
+        { id: 'b', title: 'A frequentist look at Bayesian optimisation', summary: 'bayesian optimisation convergence', category: 'Research', publishedAt: '2026-01-04T00:00:00Z' },
+        { id: 'c', title: 'Vector database latency', summary: 'serving vector search', category: 'RAG', publishedAt: '2026-01-03T00:00:00Z' }
+    ];
+    test('groups similar stories and skips singletons', () => {
+        const cl = C.clusterStories(arts, { threshold: 0.1 });
+        assert(cl.length >= 1, 'a cluster exists');
+        assert(cl[0].articles.length >= 2, 'cluster has members');
+    });
+    test('never returns clusters below minSize', () => {
+        const cl = C.clusterStories(arts, { minSize: 2 });
+        for (const c of cl) assert(c.articles.length >= 2, 'min size');
+    });
+    test('handles empty and garbage input', () => {
+        equal(C.clusterStories([]).length, 0);
+        equal(C.clusterStories(null).length, 0);
+    });
+    test('requires a shared title word (no summary-only pairings)', () => {
+        const two = [
+            { id: 'x', title: 'Learning with Erasures', summary: 'sample complexity of statistical lower bound algorithm dimension' },
+            { id: 'y', title: 'Settling the query complexity', summary: 'sample complexity of statistical lower bound algorithm dimension' }
+        ];
+        equal(C.clusterStories(two, { threshold: 0.05 }).length, 0);
+    });
+    test('biggest thread first, ties alphabetical and stable across calls', () => {
+        const cl = C.clusterStories(arts, { threshold: 0.1 });
+        const again = C.clusterStories(arts, { threshold: 0.1 });
+        equal(cl.map(c => c.label), again.map(c => c.label));
+    });
+    test('jaccard is symmetric and bounded', () => {
+        equal(C.jaccard(['a', 'b'], ['b', 'a']), C.jaccard(['b', 'a'], ['a', 'b']));
+        equal(C.jaccard([], ['a']), 0);
+        equal(C.jaccard(['a'], ['a']), 1);
+    });
+});
+
+describe('readingStats', () => {
+    const arts = [
+        { id: '1', title: 'One', summary: 'word '.repeat(200), category: 'RAG', publishedAt: '2026-01-05T00:00:00Z' },
+        { id: '2', title: 'Two', summary: 'word '.repeat(400), category: 'RAG', publishedAt: '2026-01-04T00:00:00Z' },
+        { id: '3', title: 'Three', summary: 'word '.repeat(200), category: 'Research', publishedAt: '2026-01-03T00:00:00Z' }
+    ];
+    const byId = Object.fromEntries(arts.map(a => [a.id, a]));
+    const now = Date.parse('2026-01-05T12:00:00Z');
+    test('empty history → zeroed shape', () => {
+        const st = C.readingStats({}, byId, now);
+        equal(st.read, 0);
+        equal(st.streak, 0);
+        equal(st.last7.length, 7);
+    });
+    test('counts reads, minutes and top category', () => {
+        const st = C.readingStats({ '1': '2026-01-05T10:00:00Z', '2': '2026-01-04T10:00:00Z', '3': '2026-01-03T10:00:00Z' }, byId, now);
+        equal(st.read, 3);
+        assert(st.minutes >= 3, `minutes=${st.minutes}`);
+        equal(st.topCategory, 'RAG');
+    });
+    test('computes a consecutive-day streak', () => {
+        const st = C.readingStats({ '1': '2026-01-05T10:00:00Z', '2': '2026-01-04T10:00:00Z', '3': '2026-01-03T10:00:00Z' }, byId, now);
+        equal(st.streak, 3);
+    });
+    test('ignores entries for unknown article ids', () => {
+        const st = C.readingStats({ ghost: '2026-01-05T10:00:00Z' }, byId, now);
+        equal(st.read, 1);
+        equal(st.minutes, 0);
+    });
+    test('last7 returns seven labelled days', () => {
+        const st = C.readingStats({}, byId, now);
+        equal(st.last7.length, 7);
+        assert(st.last7.every(d => /^[A-Z][a-z]{2}$/.test(d.label)), 'weekday labels');
+    });
+});
+
 await run();

@@ -34,7 +34,11 @@ const state = {
     dateFilter: '',
     loadError: null,
     lastViewedArticle: null,
-    personaRelaxed: false
+    personaRelaxed: false,
+    sort: ['relevance', 'newest', 'foryou'].includes(safeGet('sort')) ? safeGet('sort') : 'newest',
+    keyword: '',
+    clusters: safeGet('clusters') !== 'false',
+    cluster: null
 };
 
 /* ---------- Small helpers ---------- */
@@ -193,6 +197,7 @@ function navigateTo(view, push = true, articleId = null) {
     }
     state.view = view;
     state.currentArticleId = articleId;
+    if (view !== 'today' && view !== 'weekly') state.cluster = null;
 
     if (push && view !== 'article') {
         if ($('#searchInput')) $('#searchInput').value = '';
@@ -473,6 +478,52 @@ function isFresh(iso, now = Date.now()) {
     return Number.isFinite(ts) && now - ts >= 0 && now - ts <= 24 * 3600 * 1000;
 }
 
+/* ---------- Reading history (local only) ---------- */
+
+const READ_KEY = 'readHistory';
+const READ_CAP = 300;
+
+function loadReadHistory() {
+    try {
+        const raw = JSON.parse(safeGet(READ_KEY, '{}'));
+        return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch { return {}; }
+}
+
+function saveReadHistory(hist) {
+    try {
+        const keys = Object.keys(hist);
+        if (keys.length > READ_CAP) {
+            keys.sort((a, b) => Date.parse(hist[a]) - Date.parse(hist[b]));
+            for (const k of keys.slice(0, keys.length - READ_CAP)) delete hist[k];
+        }
+        safeSet(READ_KEY, JSON.stringify(hist));
+    } catch { /* storage unavailable — history is a nicety, never fatal */ }
+}
+
+/** Mark an article as read (called when the article view opens). */
+function markRead(id) {
+    if (!id) return;
+    const hist = state.readHistory || (state.readHistory = loadReadHistory());
+    hist[id] = new Date().toISOString();
+    saveReadHistory(hist);
+    // Remove the "new" dot without re-rendering the whole feed.
+    document.querySelectorAll(`.card[data-id="${cssEscape(id)}"]`).forEach(c => c.classList.add('is-read'));
+}
+
+function isRead(id) { return Boolean(state.readHistory && state.readHistory[id]); }
+
+/** Ids the reader engaged with, resolved to articles (newest engagement first). */
+function engagedArticles() {
+    const hist = state.readHistory || {};
+    const byId = new Map(state.articles.map(a => [a.id, a]));
+    for (const [id, a] of state.bookmarks) byId.set(id, a);
+    const ranked = Object.keys(hist).sort((a, b) => Date.parse(hist[b]) - Date.parse(hist[a]));
+    const saved = [...state.bookmarks.values()].map(a => a.id);
+    const ids = [...new Set([...saved, ...ranked])];
+    return ids.map(id => byId.get(id)).filter(Boolean);
+}
+
 function articleHref(id) {
     return buildPath(`/article?id=${encodeURIComponent(id)}`);
 }
@@ -505,7 +556,7 @@ function cardHTML(a) {
     const hasImage = !!safeUrl(a.image);
 
     return `
-  <article class="card${hasImage ? '' : ' card--noimg'}" data-id="${esc(a.id)}" style="--cat:${meta.color}">
+  <article class="card${hasImage ? '' : ' card--noimg'}${isRead(a.id) ? ' is-read' : ''}" data-id="${esc(a.id)}" style="--cat:${meta.color}">
     ${cardMedia(a)}
     <div class="card-content">
       <div class="card-eyebrow">
@@ -513,6 +564,7 @@ function cardHTML(a) {
           <span class="cat-dot" aria-hidden="true"></span>${esc(a.category || 'General AI')}
         </span>
         ${fresh ? '<span class="badge-new">New</span>' : ''}
+        ${a._signalLabel ? `<span class="signal-chip" title="Ranked from the stories you open and save">${esc(a._signalLabel)}</span>` : ''}
       </div>
       <h3 class="card-title">
         <a class="card-title-link" href="${esc(articleHref(a.id))}" data-action="open-article" data-id="${esc(a.id)}">${esc(a.title)}</a>
@@ -538,6 +590,11 @@ function openArticle(id) {
     if (!id) return;
     if (state.view !== 'article') {
         try { sessionStorage.setItem('previousView', state.view); } catch { }
+        // Remember the order the reader is browsing so prev/next can walk it.
+        try {
+            const q = state._currentList && state._currentList.length ? state._currentList : state.articles;
+            state._articleQueue = q;
+        } catch { state._articleQueue = state.articles; }
     }
     navigateTo('article', true, id);
 }
@@ -555,12 +612,20 @@ function applyFilters(list, opts = {}) {
     const q = ($('#searchInput')?.value || '').toLowerCase().trim();
     const cat = $('#categoryFilter')?.value || '';
     const dateF = $('#dateFilter')?.value || '';
+    const kw = String(state.keyword || '').toLowerCase().trim();
 
     let cutoff = 0;
     if (opts.cutoff !== undefined) cutoff = opts.cutoff;
     else if (state.view === 'today' || state.view === 'weekly') cutoff = Date.now() - Core.RETENTION_DAYS * Core.DAY;
 
     let source = Array.isArray(list) ? list : [];
+    if (state.cluster) {
+        const cl = Core.clusterStories(Array.isArray(list) ? list : [], { maxClusters: 6 }).find(c => c.label === state.cluster);
+        if (cl) {
+            const ids = new Set(cl.articles.map(a => a.id));
+            source = source.filter(a => ids.has(a.id));
+        }
+    }
     state.personaRelaxed = false;
     if (usePersona) {
         const res = Core.personaFilter(source, state.persona);
@@ -577,6 +642,8 @@ function applyFilters(list, opts = {}) {
 
         if (q && !searchBlob(a).includes(q)) return false;
 
+        if (kw && !searchBlob(a).includes(kw)) return false;
+
         return true;
     });
 }
@@ -586,6 +653,34 @@ function personaNoteHTML() {
     return `<p class="persona-note" role="status">
         No founder-specific stories have arrived yet — showing <strong>all</strong> stories until the founder feed catches up.
     </p>`;
+}
+
+/** Distinctive keywords for a story (used for the Related Tags cloud + keyword search). */
+function articleKeywords(article) {
+    const words = Core.signalTokens(article.title || '').filter(w => w.length > 3);
+    const seen = new Set();
+    const out = [];
+    const push = (w) => {
+        const k = String(w || '').toLowerCase();
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        out.push(k);
+    };
+    for (const w of words) push(w);
+    push(article.category);
+    push(article.source);
+    return out.slice(0, 6);
+}
+
+/**
+ * Prev/next story inside the list the reader came from (today / weekly order),
+ * so you can read straight through the feed without going back.
+ */
+function articleNavButtons(article) {
+    const list = (state._articleQueue && state._articleQueue.length ? state._articleQueue : state.articles) || [];
+    const idx = list.findIndex(a => a.id === article.id);
+    if (idx === -1) return {};
+    return { prev: list[idx - 1] || null, next: list[idx + 1] || null };
 }
 
 function renderArticle() {
@@ -657,6 +752,10 @@ function renderArticle() {
                 <span class="article-breadcrumb" style="--cat:${meta.color}">${esc(article.category)}</span>
             </div>
             <div class="top-bar-right">
+                ${(() => { const nav = articleNavButtons(article); return [
+                    nav.prev ? `<button type="button" class="article-nav-btn icon-only" data-action="open-article" data-id="${esc(nav.prev.id)}" aria-label="Previous story" title="Previous story ( [ )">‹</button>` : '',
+                    nav.next ? `<button type="button" class="article-nav-btn icon-only" data-action="open-article" data-id="${esc(nav.next.id)}" aria-label="Next story" title="Next story ( ] )">›</button>` : ''
+                ].join(''); })()}
                 <button type="button" class="article-nav-btn ${saved ? 'saved' : ''}" data-id="${esc(article.id)}" data-action="toggle-bookmark" aria-pressed="${saved}" id="topSaveBtn">
                     ${saved ? '★ Saved' : '☆ Save'}
                 </button>
@@ -683,7 +782,8 @@ function renderArticle() {
             <button type="button" class="action-btn ${saved ? 'active' : ''}" data-id="${esc(article.id)}" data-action="toggle-bookmark" data-action-kind="bookmark" aria-pressed="${saved}">
                 ${saved ? '★ Saved to Library' : '☆ Save to Library'}
             </button>
-            <button type="button" class="action-btn" data-action="ask-ai" data-id="${esc(article.id)}" style="display:flex; align-items:center; gap:6px;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Ask AI about this</button>
+            <button type="button" class="action-btn" data-action="ask-ai" data-id="${esc(article.id)}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Ask AI about this</button>
+            <button type="button" class="action-btn" data-action="copy-tldr" data-id="${esc(article.id)}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy TL;DR</button>
             ${url
                 ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="action-btn primary">Read Full Article ↗</a>`
                 : '<span class="action-btn" aria-disabled="true" style="opacity:.5; cursor:not-allowed;">No source link</span>'}
@@ -763,10 +863,7 @@ function renderArticle() {
                 <div class="sidebar-box">
                     <h3>Related Tags</h3>
                     <div class="sidebar-tags">
-                        <span>${esc(article.category)}</span>
-                        <span>${esc(article.source)}</span>
-                        <span>AI</span>
-                        <span>LLM</span>
+                        ${articleKeywords(article).map(k => `<button type="button" class="tag-chip" data-action="search-keyword" data-keyword="${esc(k)}">${esc(k)}</button>`).join('')}
                     </div>
                 </div>
             </div>
@@ -776,6 +873,8 @@ function renderArticle() {
     state.lastViewedArticle = article;
     document.title = (article.title || '').slice(0, 60) + ' | AI Engineer Pulse';
     viewEl.classList.remove('hidden');
+    markRead(article.id);
+    try { window.__updateReadingProgress?.(); } catch { }
 
     // Auto-save notes functionality
     const notesArea = $('#articleNotes');
@@ -794,11 +893,49 @@ function emptyStateHTML(inner) {
     return `<div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; color: var(--muted); width: 100%;">${inner}</div>`;
 }
 
+const SORT_LABELS = { newest: 'Newest first', relevance: 'Highest signal first', foryou: 'Ranked for you' };
+
+/** Sort (or personally rank) a story list without mutating the input. */
+function sortStories(list, mode) {
+    const arr = Array.isArray(list) ? list.slice() : [];
+    const byDate = (a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
+    if (mode === 'relevance') {
+        return arr.sort((a, b) => (Number(b.relevanceScore) || 0) - (Number(a.relevanceScore) || 0) || byDate(a, b));
+    }
+    if (mode === 'foryou') {
+        const engagement = engagedArticles();
+        const ranked = Core.rankForYou(arr, engagement);
+        if (!engagement.length) {
+            // Nothing to learn from yet: fall back to recency and explain why.
+            ranked.forEach(a => { a._signalLabel = ''; });
+            return ranked.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
+        }
+        const top = Math.max(1, ...ranked.map(a => Number(a._signal) || 0));
+        ranked.forEach((a, i) => {
+            const pct = Math.max(8, Math.round(((Number(a._signal) || 0) / top) * 100));
+            a._signalLabel = i === 0 ? 'Best match' : `Match ${pct}%`;
+        });
+        return ranked;
+    }
+    return arr.sort(byDate);
+}
+
+/** The sort toolbar + personalised intro only make sense on list views. */
+function updateFeedChrome(view) {
+    const toolbar = $('#feedToolbar');
+    const intro = $('#feedIntro');
+    const listView = ['today', 'weekly', 'research', 'tools', 'reading'].includes(view);
+    if (toolbar) toolbar.classList.toggle('hidden', !listView);
+    if (intro && !listView) intro.innerHTML = '';
+    if (toolbar && listView) renderFilterChips();
+}
+
 function renderFeed() {
     const feed = $('#newsFeed');
     const trends = $('#trendsChart');
     const articleView = $('#articleView');
     if (!feed) return;
+    updateFeedChrome(state.view);
 
     if (state.loadError && state.view !== 'article') {
         feed.classList.remove('hidden');
@@ -884,7 +1021,7 @@ function renderFeed() {
             const tools = list.filter(isToolStory);
             list = tools.length ? tools : list.filter(a => a.category === 'AI Frameworks');
         }
-        list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+        list = sortStories(list, state.sort);
     }
 
     if (list.length === 0) {
@@ -909,6 +1046,7 @@ function renderFeed() {
             feed.innerHTML = emptyStateHTML(`Nothing matched your filters.<br><br><button type="button" class="btn" data-action="reset-filters">Reset Filters</button>`);
         }
     } else {
+        state._currentList = list;
         let html = list.map(cardHTML).join('');
         if (state.view === 'reading') {
             html = (state.user
@@ -918,7 +1056,82 @@ function renderFeed() {
             html = personaNoteHTML() + html;
         }
         feed.innerHTML = html;
+        renderFeedIntro(list);
     }
+}
+
+/** Personalized header above the feed: "Your pulse" stats + story threads. */
+function renderFeedIntro(list) {
+    const host = document.getElementById('feedIntro');
+    if (!host) return;
+    const showIntro = state.view === 'today' || state.view === 'weekly';
+    if (!showIntro) { host.innerHTML = ''; return; }
+    const hint = (state.sort === 'foryou' && !engagedArticles().length)
+        ? `<p class="persona-note persona-note--quiet">“For you” learns from the stories you open and save. Read a couple and this list rearranges itself around your interests.</p>`
+        : '';
+    host.innerHTML = hint + pulseStatsHTML() + clustersHTML();
+}
+
+// Inline SVG flame — emoji glyphs render as tofu boxes on systems without a
+// colour-emoji font, an inline vector never does.
+const FLAME_ICON = '<svg class="pulse-flame" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.8c1.7 3.3 5.6 5 5.6 9.9a5.6 5.6 0 0 1-11.2 0c0-1.8.6-3.2 1.6-4.5.4 1.4 1.1 2.1 1.9 2.6-.4-3 .6-5.8 2.1-8z"/></svg>';
+function pulseStatsHTML() {
+    const hist = state.readHistory || (state.readHistory = loadReadHistory());
+    const byId = {};
+    for (const a of state.articles) byId[a.id] = a;
+    const stats = Core.readingStats(hist, byId);
+    if (!stats.read) {
+        return `<div class="pulse-card pulse-card--empty">
+            <div class="pulse-empty-row">
+                <p class="pulse-kicker">Your pulse</p>
+                <p class="pulse-empty">Open a story and your streak, minutes and top category build up here — stored only on this device.</p>
+            </div>
+        </div>`;
+    }
+    const max = Math.max(1, ...stats.last7.map(d => d.count));
+    const bars = stats.last7.map(d => `<div class="pulse-bar" title="${esc(d.day)}: ${d.count} read"><span style="height:${Math.max(6, Math.round((d.count / max) * 100))}%"></span></div>`).join('');
+    return `<div class="pulse-card">
+        <div class="pulse-head">
+            <p class="pulse-kicker">Your pulse</p>
+            <span class="pulse-streak">${stats.streak > 0 ? `${FLAME_ICON}<span>${stats.streak}-day streak</span>` : 'Start a streak'}</span>
+        </div>
+        <div class="pulse-numbers">
+            <div class="pulse-stat"><strong>${stats.read}</strong><span>stories read</span></div>
+            <div class="pulse-stat"><strong>${stats.minutes}</strong><span>min focused</span></div>
+            <div class="pulse-stat"><strong>${esc(stats.topCategory || '—')}</strong><span>top category</span></div>
+        </div>
+        <div class="pulse-foot">
+            <div class="pulse-bars" role="img" aria-label="Stories read per day over the last 7 days">${bars}</div>
+            <div class="pulse-days" aria-hidden="true">${stats.last7.map(d => `<span>${esc(d.label[0])}</span>`).join('')}</div>
+        </div>
+    </div>`;
+}
+
+function clustersHTML() {
+    const list = applyFilters(state.articles);
+    const clusters = Core.clusterStories(list, { maxClusters: 3 });
+    if (!clusters.length) return '';
+    if (!state.clusters) {
+        return `<div class="cluster-strip cluster-strip--hidden">
+            <div class="cluster-strip-head">
+                <span class="cluster-strip-label">Threads</span>
+            </div>
+            <div class="cluster-pills">
+                <button type="button" class="cluster-pill cluster-pill--ghost" data-action="toggle-clusters">Show ${clusters.length} thread${clusters.length === 1 ? '' : 's'}</button>
+            </div>
+        </div>`;
+    }
+    return `<div class="cluster-strip">
+        <div class="cluster-strip-head">
+            <span class="cluster-strip-label">Threads</span>
+            <button type="button" class="cluster-hide" data-action="toggle-clusters" aria-label="Hide threads" title="Hide threads">Hide</button>
+        </div>
+        <div class="cluster-pills">
+            ${clusters.map(c => `<button type="button" class="cluster-pill" data-action="cluster" data-cluster="${esc(c.label)}">
+                <span class="cluster-count">${c.articles.length}</span>${esc(c.label)}
+            </button>`).join('')}
+        </div>
+    </div>`;
 }
 
 function renderRadar(feed) {
@@ -1561,6 +1774,365 @@ function initRefresh() {
     if (btn) btn.addEventListener('click', window.doRefresh);
 }
 
+/* ---------- Command palette (Ctrl/⌘ K) ---------- */
+
+const VIEW_SHORTCUTS = [
+    { view: 'today', label: 'Today', hint: 'g t' },
+    { view: 'weekly', label: 'Weekly', hint: 'g w' },
+    { view: 'briefing', label: 'Briefing', hint: 'g b' },
+    { view: 'research', label: 'Research', hint: 'g r' },
+    { view: 'tools', label: 'Tools & Releases', hint: 'g o' },
+    { view: 'trends', label: 'Trends', hint: 'g n' },
+    { view: 'radar', label: 'Technology Radar', hint: 'g d' },
+    { view: 'github', label: 'GitHub Trending', hint: 'g h' },
+    { view: 'jobs', label: 'Job Radar', hint: 'g j' },
+    { view: 'reading', label: 'Reading List', hint: 'g l' }
+];
+
+const PALETTE_ACTIONS = [
+    { id: 'toggle-theme', label: 'Toggle light / dark theme', kind: 'action', icon: 'moon' },
+    { id: 'toggle-persona', label: 'Switch persona (Engineer ↔ Founder)', kind: 'action', icon: 'swap' },
+    { id: 'refresh', label: 'Refresh news data', kind: 'action', icon: 'refresh' },
+    { id: 'chat', label: 'Ask the AI assistant', kind: 'action', icon: 'chat' },
+    { id: 'help', label: 'Keyboard shortcuts', kind: 'action', icon: 'keyboard' }
+];
+
+function paletteIcon(kind) {
+    const icons = {
+        clock: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>',
+        spark: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+        user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>',
+        swap: '<polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>',
+        refresh: '<path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 1 0 2-5.3L2 12"></path>',
+        chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>',
+        keyboard: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>'
+    };
+    return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[kind] || icons.clock}</svg>`;
+}
+
+let paletteItems = [];
+let paletteIndex = 0;
+
+function buildPaletteItems(query) {
+    const q = String(query || '').trim();
+    const items = [];
+    const push = (it) => items.push(it);
+
+    for (const v of VIEW_SHORTCUTS) {
+        push({ kind: 'view', id: v.view, title: v.label, sub: 'Go to view', hint: v.hint, icon: paletteIcon('clock'), run: () => navigateTo(v.view) });
+    }
+    for (const a of PALETTE_ACTIONS) {
+        push({ kind: 'action', id: a.id, title: a.label, sub: 'Action', icon: paletteIcon(a.icon), run: () => runPaletteAction(a.id) });
+    }
+    if (!q) {
+        // Recent / top stories
+        const top = (state.articles || []).slice().sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)).slice(0, 5);
+        for (const a of top) push({ kind: 'article', id: a.id, title: a.title, sub: `${a.source} · ${a.category}`, icon: paletteIcon('clock'), run: () => openArticle(a.id) });
+        return items;
+    }
+    // Article search — fuzzy title match, then full-text, then category/tag matches.
+    const hay = (state.articles || []).map(a => ({ a, m: Core.fuzzyMatch(q, a.title) }));
+    const byFuzz = hay.filter(x => x.m).sort((x, y) => y.m.score - x.m.score).slice(0, 8);
+    const seenIds = new Set(byFuzz.map(x => x.a.id));
+    for (const { a } of byFuzz) push({ kind: 'article', id: a.id, title: a.title, sub: `${a.source} · ${a.category}`, icon: paletteIcon('clock'), run: () => openArticle(a.id) });
+    const ql = q.toLowerCase();
+    const catMatch = (state.articles || []).filter(a => !seenIds.has(a.id) && a.category && a.category.toLowerCase().includes(ql)).slice(0, 4);
+    for (const a of catMatch) { seenIds.add(a.id); push({ kind: 'article', id: a.id, title: a.title, sub: `${a.category} · ${a.source}`, icon: paletteIcon('clock'), run: () => openArticle(a.id) }); }
+    if (seenIds.size < 8) {
+        const full = Core.searchArticles(q, state.articles || []).slice(0, 8).filter(a => !seenIds.has(a.id));
+        for (const a of full) push({ kind: 'article', id: a.id, title: a.title, sub: `${a.source} · ${a.category}`, icon: paletteIcon('clock'), run: () => openArticle(a.id) });
+    }
+    // Keep palette focused: fuzzy-score commands.
+    if (!items.length) return items;
+    const cmds = items.filter(it => it.kind !== 'article');
+    return [...items.filter(it => it.kind === 'article').slice(0, 8), ...cmds].filter(it => {
+        if (q.length < 2) return true;
+        if (it.kind === 'article') return true;
+        return Core.fuzzyScore(q, it.title) > 0 || it.title.toLowerCase().includes(q.toLowerCase());
+    });
+}
+
+function renderPalette(query) {
+    const list = $('#paletteList');
+    if (!list) return;
+    paletteItems = buildPaletteItems(query);
+    paletteIndex = Math.max(0, Math.min(paletteIndex, paletteItems.length - 1));
+    if (!paletteItems.length) {
+        list.innerHTML = `<li class="palette-empty">No matches for “${esc(query)}”. Try a story title, a view name, or “dark”.</li>`;
+        return;
+    }
+    const groups = [
+        { label: 'Stories', items: paletteItems.filter(i => i.kind === 'article') },
+        { label: 'Go to', items: paletteItems.filter(i => i.kind === 'view') },
+        { label: 'Actions', items: paletteItems.filter(i => i.kind === 'action') }
+    ].filter(g => g.items.length);
+
+    let idx = 0;
+    list.innerHTML = groups.map(g => `
+        <li class="palette-group" role="presentation">${g.label}</li>
+        ${g.items.map(it => {
+            const i = idx++;
+            const active = i === paletteIndex;
+            return `<li class="palette-item${active ? ' active' : ''}" role="option" aria-selected="${active}" data-palette-index="${i}" id="palette-opt-${i}">
+                <span class="palette-item-icon">${it.icon}</span>
+                <span class="palette-item-text"><span class="palette-item-title">${esc(it.title)}</span><span class="palette-item-sub">${esc(it.sub || '')}</span></span>
+                ${it.hint ? `<kbd>${esc(it.hint)}</kbd>` : ''}
+            </li>`;
+        }).join('')}
+    `).join('');
+    const activeEl = list.querySelector('.palette-item.active');
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') activeEl.scrollIntoView({ block: 'nearest' });
+    const input = $('#paletteInput');
+    if (input && activeEl) input.setAttribute('aria-activedescendant', activeEl.id);
+}
+
+function openPalette() {
+    const el = $('#palette');
+    if (!el) return;
+    el.classList.remove('hidden');
+    const input = $('#paletteInput');
+    if (input) { input.value = ''; input.focus(); }
+    paletteIndex = 0;
+    renderPalette('');
+    document.body.classList.add('no-scroll');
+}
+
+function closePalette() {
+    const el = $('#palette');
+    if (!el) return;
+    el.classList.add('hidden');
+    document.body.classList.remove('no-scroll');
+}
+
+function runPaletteSelection(i) {
+    const it = paletteItems[i];
+    if (!it) return;
+    closePalette();
+    try { it.run(); } catch (e) { console.warn('palette action failed', e); }
+}
+
+function runPaletteAction(id) {
+    switch (id) {
+        case 'toggle-theme': { const b = $('#themeBtn'); if (b) b.click(); break; }
+        case 'toggle-persona': { const cur = state.persona; const p = cur === 'engineer' ? 'founder' : 'engineer'; setPersona(p); break; }
+        case 'refresh': window.doRefresh?.(); break;
+        case 'chat': window.toggleChatPanel?.(true); break;
+        case 'help': showShortcuts(); break;
+    }
+}
+
+function showShortcuts() {
+    const html = `
+        <ul class="shortcuts-list">
+            <li><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd><span>Command palette</span></li>
+            <li><kbd>/</kbd><span>Focus search</span></li>
+            <li><kbd>g</kbd> then <kbd>t</kbd><span>Today</span></li>
+            <li><kbd>g</kbd> then <kbd>w</kbd><span>Weekly</span></li>
+            <li><kbd>g</kbd> then <kbd>b</kbd><span>Briefing</span></li>
+            <li><kbd>g</kbd> then <kbd>r</kbd><span>Research</span></li>
+            <li><kbd>g</kbd> then <kbd>d</kbd><span>Technology Radar</span></li>
+            <li><kbd>t</kbd><span>Toggle light / dark theme</span></li>
+            <li><kbd>[</kbd> / <kbd>]</kbd><span>Previous / next story</span></li>
+            <li><kbd>s</kbd><span>Save the current story (article view)</span></li>
+            <li><kbd>?</kbd><span>This help</span></li>
+            <li><kbd>Esc</kbd><span>Close palette / dialog</span></li>
+        </ul>`;
+    if ($('#policyTitle')) $('#policyTitle').textContent = 'Keyboard shortcuts';
+    if ($('#policyContent')) $('#policyContent').innerHTML = html;
+    document.querySelector('#policyModal .modal-content')?.classList.add('modal-content--shortcuts');
+    $('#policyModal')?.classList.remove('hidden');
+}
+
+function initPalette() {
+    const el = $('#palette');
+    const input = $('#paletteInput');
+    if (!el || !input) return;
+
+    $('#openPaletteBtn')?.addEventListener('click', () => openPalette());
+
+    input.addEventListener('input', () => { paletteIndex = 0; renderPalette(input.value); });
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); paletteIndex = Math.min(paletteIndex + 1, paletteItems.length - 1); renderPalette(input.value); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); paletteIndex = Math.max(paletteIndex - 1, 0); renderPalette(input.value); }
+        else if (e.key === 'Enter') { e.preventDefault(); runPaletteSelection(paletteIndex); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+    });
+
+    el.addEventListener('click', (e) => {
+        if (e.target === el) { closePalette(); return; }
+        const item = e.target.closest('.palette-item');
+        if (item) runPaletteSelection(Number(item.dataset.paletteIndex));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const open = !el.classList.contains('hidden');
+        if (e.key === 'Escape' && open) { closePalette(); return; }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            open ? closePalette() : openPalette();
+            return;
+        }
+        if (e.key === '?' && !isTypingTarget(e.target) && !open) { e.preventDefault(); showShortcuts(); }
+    });
+}
+
+function isTypingTarget(target) {
+    const tag = target && target.tagName;
+    return Boolean(target && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable));
+}
+
+/* ---------- Persona setter (shared by button + palette) ---------- */
+function setPersona(p) {
+    if (p !== 'engineer' && p !== 'founder') return;
+    if (state.persona === p) return;
+    $$('.persona-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.persona === p);
+        b.setAttribute('aria-pressed', String(b.dataset.persona === p));
+    });
+    state.persona = p;
+    safeSet('persona', state.persona);
+    state.briefCategory = null;
+    updateHeader();
+    renderFeed();
+}
+
+/* ---------- Sort / feed mode ---------- */
+
+function setSort(mode) {
+    if (!['newest', 'relevance', 'foryou'].includes(mode)) return;
+    state.sort = mode;
+    safeSet('sort', mode);
+    $$('#sortToggle .seg-btn').forEach(b => {
+        const on = b.dataset.sort === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+    renderFeed();
+}
+
+function initSort() {
+    $$('#sortToggle .seg-btn').forEach(b => b.addEventListener('click', () => setSort(b.dataset.sort)));
+    const cur = state.sort;
+    $$('#sortToggle .seg-btn').forEach(b => {
+        const on = b.dataset.sort === cur;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+    // Active filter chips (keyword + category + date + persona fallback)
+    document.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        const kind = chip.dataset.chipKind;
+        if (kind === 'keyword') { state.keyword = ''; renderFeed(); }
+        else if (kind === 'category' && $('#categoryFilter')) { $('#categoryFilter').value = ''; renderFeed(); }
+        else if (kind === 'date' && $('#dateFilter')) { $('#dateFilter').value = ''; renderFeed(); }
+        else if (kind === 'cluster') { state.cluster = null; renderFeed(); }
+        else if (kind === 'keyword-suggestion') {
+            state.keyword = state.keyword === (chip.dataset.chipValue || '') ? '' : (chip.dataset.chipValue || '');
+            renderFeed();
+        }
+    });
+}
+
+function topKeywords(list, limit = 4) {
+    const counts = {};
+    for (const a of (list || [])) {
+        for (const w of Core.signalTokens(a.title || '')) {
+            if (w.length > 3) counts[w] = (counts[w] || 0) + 1;
+        }
+    }
+    return Object.entries(counts).filter(([, n]) => n >= 2).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, limit).map(([w]) => w);
+}
+
+function renderFilterChips() {
+    const el = document.getElementById('activeFilters');
+    if (!el) return;
+    const chips = [];
+    if (state.cluster) chips.push({ kind: 'cluster', label: `Thread: ${state.cluster}`, value: state.cluster });
+    if (state.keyword) chips.push({ kind: 'keyword', label: `Keyword: ${state.keyword}`, value: state.keyword });
+    const cat = $('#categoryFilter')?.value;
+    if (cat) chips.push({ kind: 'category', label: cat, value: cat });
+    const date = $('#dateFilter')?.value;
+    if (date) chips.push({ kind: 'date', label: `Date: ${date}`, value: date });
+    // Suggest the most repeated title words as one-tap keyword filters.
+    if (!state.keyword) {
+        for (const kw of topKeywords(state._currentList || state.articles)) {
+            chips.push({ kind: 'keyword-suggestion', label: kw, value: kw });
+        }
+    }
+    el.innerHTML = chips.map(c => `<button type="button" class="filter-chip${c.kind === 'keyword-suggestion' ? ' filter-chip--suggest' : ''}" data-chip-kind="${esc(c.kind)}" data-chip-value="${esc(c.value || '')}">${c.kind === 'keyword-suggestion' ? '#' : ''}${esc(c.label)}${c.kind === 'keyword-suggestion' ? '' : '<span aria-hidden="true">✕</span>'}</button>`).join('');
+}
+
+/* ---------- Reading progress bar + article key-hint ---------- */
+
+function initReadingProgress() {
+    const bar = document.createElement('div');
+    bar.id = 'readingProgress';
+    bar.className = 'reading-progress hidden';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        if (state.view !== 'article') { bar.classList.add('hidden'); return; }
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+        bar.classList.remove('hidden');
+        bar.style.transform = `scaleX(${pct})`;
+    };
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    window.__updateReadingProgress = update;
+}
+
+/* ---------- Global keyboard shortcuts (g-nav, t, ?) ---------- */
+
+function initShortcuts() {
+    let pendingG = false;
+    let gTimer = null;
+    const G_VIEWS = {
+        t: 'today', w: 'weekly', b: 'briefing', r: 'research', o: 'tools',
+        n: 'trends', d: 'radar', h: 'github', j: 'jobs', l: 'reading'
+    };
+    document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (isTypingTarget(e.target)) return;
+        const k = e.key.toLowerCase();
+
+        if (pendingG) {
+            pendingG = false;
+            clearTimeout(gTimer);
+            if (G_VIEWS[k]) { e.preventDefault(); navigateTo(G_VIEWS[k]); return; }
+        }
+        if (k === 'g') {
+            pendingG = true;
+            gTimer = setTimeout(() => { pendingG = false; }, 900);
+            return;
+        }
+        if (k === '/') { e.preventDefault(); $('#searchInput')?.focus(); return; }
+        if (k === 't') { e.preventDefault(); $('#themeBtn')?.click(); return; }
+        if (k === 's' && state.view === 'article' && state.currentArticleId) {
+            e.preventDefault();
+            window.toggleBookmark(state.currentArticleId, e);
+            return;
+        }
+        if (state.view === 'article' && (k === '[' || k === ']')) {
+            const art = state.articles.find(a => a.id === state.currentArticleId);
+            if (!art) return;
+            const nav = articleNavButtons(art);
+            const target = k === '[' ? nav.prev : nav.next;
+            if (target) { e.preventDefault(); openArticle(target.id); }
+        }
+    });
+}
+
 /* ---------- Chatbot (Local Data Search) ---------- */
 function initChat() {
     const panel = $('#chatPanel'), msgs = $('#chatMessages');
@@ -1723,6 +2295,57 @@ function searchLocalData(query) {
     return response;
 }
 
+/* ---------- Copy TL;DR ---------- */
+
+/** Build a crisp, shareable TL;DR for a story. */
+function buildTldr(article) {
+    if (!article) return '';
+    const ins = article.insights || {};
+    const points = Core.summaryPoints(
+        state.persona === 'engineer' ? ins.engineerSummary : ins.founderSummary,
+        ins.engineerSummary || article.summary || ''
+    ).filter(p => p && p !== Core.GENERIC_POINT);
+    const head = `**${article.title}**\n_${article.source || 'Unknown'} · ${article.category || 'General AI'} · ${fmtDate(article.publishedAt)}_`;
+    const bullets = points.map(p => `- ${p}`).join('\n');
+    return `${head}\n${bullets}\n${article.url || ''}`.trim();
+}
+
+async function copyTldr(article, btn) {
+    const text = buildTldr(article);
+    if (!text) { toast('Nothing to copy for this story.', 'error'); return; }
+    let ok = false;
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+        }
+    } catch { ok = false; }
+    if (!ok) {
+        // Fallback for browsers without the async clipboard API.
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:absolute;left:-9999px;top:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand('copy');
+            ta.remove();
+        } catch { ok = false; }
+    }
+    if (ok) {
+        toast('TL;DR copied to clipboard', 'success');
+        if (btn) {
+            const original = btn.innerHTML;
+            btn.classList.add('copied');
+            btn.innerHTML = `${btn.innerHTML.replace(/Copy TL;DR\s*$/, 'Copied ✓')}`;
+            setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 1600);
+        }
+    } else {
+        toast('Could not access the clipboard — copy manually.', 'error');
+    }
+}
+
 /* ---------- Policies ---------- */
 function initPolicies() {
     const policies = {
@@ -1751,6 +2374,7 @@ function initPolicies() {
     const showPolicy = (type) => {
         if ($('#policyTitle')) $('#policyTitle').textContent = type === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
         if ($('#policyContent')) $('#policyContent').innerHTML = policies[type];
+        document.querySelector('#policyModal .modal-content')?.classList.remove('modal-content--shortcuts');
         if ($('#policyModal')) $('#policyModal').classList.remove('hidden');
     };
 
@@ -1813,6 +2437,20 @@ function onDelegatedClick(e) {
             if (typeof window.askAboutArticle === 'function') window.askAboutArticle(article);
             break;
         }
+        case 'copy-tldr': {
+            e.preventDefault();
+            const article = state.articles.find(a => a.id === actionEl.dataset.id) || state.lastViewedArticle;
+            copyTldr(article, actionEl);
+            break;
+        }
+        case 'search-keyword': {
+            e.preventDefault();
+            const kw = actionEl.dataset.keyword || '';
+            state.keyword = state.keyword === kw ? '' : kw;
+            state.view = 'weekly';
+            navigateTo('weekly', false);
+            break;
+        }
         case 'refresh': {
             e.preventDefault();
             window.doRefresh();
@@ -1823,11 +2461,26 @@ function onDelegatedClick(e) {
             navigateTo(actionEl.dataset.view || 'today');
             break;
         }
+        case 'toggle-clusters': {
+            state.clusters = !state.clusters;
+            safeSet('clusters', String(state.clusters));
+            renderFeed();
+            break;
+        }
+        case 'cluster': {
+            e.preventDefault();
+            const label = actionEl.dataset.cluster || '';
+            state.cluster = state.cluster === label ? null : label;
+            renderFeed();
+            break;
+        }
         case 'reset-filters': {
             e.preventDefault();
             if ($('#searchInput')) $('#searchInput').value = '';
             if ($('#categoryFilter')) $('#categoryFilter').value = '';
             if ($('#dateFilter')) $('#dateFilter').value = '';
+            state.keyword = '';
+            state.cluster = null;
             $('#clearSearchBtn')?.classList.add('hidden');
             renderFeed();
             break;
@@ -1877,6 +2530,11 @@ async function boot() {
     }
 
     initDelegation();
+    initPalette();
+    initSort();
+    initShortcuts();
+    initReadingProgress();
+    state.readHistory = loadReadHistory();
     loadLocalBookmarks();
     await loadNews();
 
@@ -1948,7 +2606,7 @@ async function boot() {
     await initAuth();
 
     // Expose a tiny handle for debugging / automated QA.
-    window.pulse = { state, navigateTo, renderFeed, applyFilters, loadNews, searchLocalData, BASE_PATH };
+    window.pulse = { state, navigateTo, renderFeed, applyFilters, loadNews, searchLocalData, BASE_PATH, openPalette, closePalette, setSort, setPersona, sortStories };
 }
 
 if (document.readyState === 'loading') {

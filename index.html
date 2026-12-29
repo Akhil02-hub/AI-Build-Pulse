@@ -287,6 +287,7 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                     <input id="searchInput" placeholder="Search stories..." aria-label="Search stories">
+                    <button type="button" id="openPaletteBtn" class="palette-hint" aria-label="Open command palette (Ctrl or Cmd + K)" title="Search & jump — Ctrl/⌘ K"><kbd>⌘</kbd><kbd>K</kbd></button>
                     <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search"><svg
                             width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -301,6 +302,19 @@
                     <option value="">All categories</option>
                 </select>
             </div>
+
+            <!-- Feed toolbar: sort + active filters -->
+            <div class="feed-toolbar" id="feedToolbar">
+                <div class="seg-control" id="sortToggle" role="group" aria-label="Sort stories">
+                    <button type="button" class="seg-btn active" data-sort="newest" aria-pressed="true">Newest</button>
+                    <button type="button" class="seg-btn" data-sort="relevance" aria-pressed="false">Top signal</button>
+                    <button type="button" class="seg-btn" data-sort="foryou" aria-pressed="false">For you</button>
+                </div>
+                <div class="active-filters" id="activeFilters"></div>
+            </div>
+
+            <!-- Personalized intro: your pulse + story threads -->
+            <div id="feedIntro" class="feed-intro"></div>
 
             <!-- News Feed -->
             <div id="newsFeed" class="news-grid"></div>
@@ -431,6 +445,23 @@
         </form>
     </div>
 
+
+    <!-- Command palette (Ctrl/⌘ K) -->
+    <div id="palette" class="palette hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="palette-box">
+            <div class="palette-search">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="paletteInput" type="text" placeholder="Search stories or jump to a view…" autocomplete="off" spellcheck="false" aria-label="Command palette search" aria-controls="paletteList">
+                <kbd class="kbd-esc">esc</kbd>
+            </div>
+            <ul id="paletteList" class="palette-list" role="listbox" aria-label="Results"></ul>
+            <div class="palette-foot">
+                <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+                <span><kbd>↵</kbd> open</span>
+                <span><kbd>esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
 
     <!-- Auth Modal -->
     <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
