@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T10:14:43.370+05:30",
+  "generatedAt": "2026-12-29T11:46:35.808+05:30",
   "retentionDays": 7,
-  "totalStories": 82,
-  "newToday": 30,
+  "totalStories": 77,
+  "newToday": 0,
   "articles": [
     {
       "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
@@ -1513,35 +1513,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "publishedAt": "2026-12-21T06:00:00.000Z",
-      "source": "OpenAI News",
-      "category": "LLM Engineering",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a446ffdd3202a",
-      "relevanceScore": 11,
-      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-22T05:51:21.950Z",
-      "insights": {
-        "whatHappened": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-        "engineerSummary": [
-          "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ],
-        "founderSummary": [
-          "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Incremental Observation Opportunity Generation for Rolling Satellite Scheduling of Moving Vessels",
       "summary": "arXiv:2612.39826v1 Announce Type: new \nAbstract: Rolling-horizon satellite scheduling for moving vessels requires observation opportunities to be updated as automatic identification system (AIS) reports and imaging requests change. This letter develops dependency-aware incremental maintenance (DAIM) for geometric visibility windows and request-constrained execution envelopes. Pair-specific dependency signatures identify visibility states requiring recomputation, while compatible pairs reuse cached evaluations at shared absolute timestamps. Under consistent deterministic prediction, propagation, sampling, and refinement, DAIM produces the same opportunities as full recomputation within the discrete geometric model. Experiments using AIS-based orbital replay show that the batch observation-opportunity generator (DAIM-G) reduces runtime by 86.03\\%--97.78\\% relative to two adapted interpolation methods. With matched preprocessing, the complete DAIM pipeline reduces update runtime by 4.07\\% while maintaining identical candidate opportunities.",
       "url": "https://arxiv.org/abs/2612.39826",
@@ -1670,7 +1641,21 @@
       "id": "a6d48ba90aadd",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Our algorithm uses $O_q(1/\\gamma^2)$ erased labeled samples and the same number of clean unlabeled samples. Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms? The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost.",
+        "engineerSummary": [
+          "Our algorithm uses $O_q(1/\\gamma^2)$ erased labeled samples and the same number of clean unlabeled samples.",
+          "Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms?",
+          "The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost."
+        ],
+        "founderSummary": [
+          "Our algorithm uses $O_q(1/\\gamma^2)$ erased labeled samples and the same number of clean unlabeled samples.",
+          "Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms?",
+          "The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
@@ -1685,7 +1670,21 @@
       "id": "a4dd56e9fbcb4",
       "relevanceScore": 10,
       "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately. These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn. ~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device.",
+        "engineerSummary": [
+          "Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately.",
+          "These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn. ~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS).",
+          "Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device."
+        ],
+        "founderSummary": [
+          "Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately.",
+          "These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn. ~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS).",
+          "Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Retain-Forget Limits and Tradeoffs in Machine Unlearning with Partial Information",
@@ -1700,7 +1699,21 @@
       "id": "ac4b14e093640",
       "relevanceScore": 10,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": ", the limited knowledge of the retained dataset available to the unlearning algorithm through the algorithm input, such as the original model, forgetting data, local Hessian of the training loss, and subset of retained data, but not the full retained data. We formalize the resulting ambiguity through the set of feasible datasets consistent with the same partial information, and define retain-set excess risk and forget-set unlearning risk, which measure the gap between an unlearned model and the retraining oracle on the retained and forgetting data respectively. For least-squares regression, we decompose both risks into algorithm-dependent fitting terms and algorithm-independent ambiguity floors. We then construct a two-layer ReLU example, showing that both ambiguity floors scale as $\\Omega(k)$, where $k$ is the forget-set size, even when the algorithm utilizes the original model, the forget set, and local Hessian.",
+        "engineerSummary": [
+          ", the limited knowledge of the retained dataset available to the unlearning algorithm through the algorithm input, such as the original model, forgetting data, local Hessian of the training loss, and subset of retained data, but not the full retained data.",
+          "We formalize the resulting ambiguity through the set of feasible datasets consistent with the same partial information, and define retain-set excess risk and forget-set unlearning risk, which measure the gap between an unlearned model and the retraining oracle on the retained and forgetting data respectively.",
+          "For least-squares regression, we decompose both risks into algorithm-dependent fitting terms and algorithm-independent ambiguity floors. We then construct a two-layer ReLU example, showing that both ambiguity floors scale as $\\Omega(k)$, where $k$ is the forget-set size, even when the algorithm utilizes the original model, the forget set, and local Hessian."
+        ],
+        "founderSummary": [
+          ", the limited knowledge of the retained dataset available to the unlearning algorithm through the algorithm input, such as the original model, forgetting data, local Hessian of the training loss, and subset of retained data, but not the full retained data.",
+          "We formalize the resulting ambiguity through the set of feasible datasets consistent with the same partial information, and define retain-set excess risk and forget-set unlearning risk, which measure the gap between an unlearned model and the retraining oracle on the retained and forgetting data respectively.",
+          "For least-squares regression, we decompose both risks into algorithm-dependent fitting terms and algorithm-independent ambiguity floors. We then construct a two-layer ReLU example, showing that both ambiguity floors scale as $\\Omega(k)$, where $k$ is the forget-set size, even when the algorithm utilizes the original model, the forget set, and local Hessian."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "From Open-World Ontologies to Runtime Assurance Contracts: An Event-Sourced Knowledge Graph Architecture",
@@ -1715,7 +1728,21 @@
       "id": "ac51165a274f4",
       "relevanceScore": 10,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Six non-compensatory gates evaluate requests over {PASS, VIOLATION, UNDETERMINED}, blocking silent pass-through and expiring approvals across bounded topological DesignChange cascades. Across 20 probes on an IFC4 facility (Site Alpha), executed baselines authorize 10/14 unsafe or incomplete cases under OWL OWA, 12/14 under weighted scoring, 14/14 under structural SHACL shapes alone, and 6/14 under unversioned binary SHACL with 15 SPARQL rules; RAC authorizes none, matches 19/20 target verdicts (ETC_REPLAY = 1. 37956v1 Announce Type: new \nAbstract: Moving from file exchange at BIM Stage 2 to Digital Twin Construction at ISO 19650 Stage 3 requires machine-interpretable schemas and enforceable decision rules. Modular construction ontologies rarely reach live site control due to four mismatches: monolithic ifcOWL reasoning latency; OWL's Open-World Assumption (OWA), which treats missing BIM properties and uninspected hidden works as non-violations; in-place updates that erase 4D history and push payment trust toward blockchains; and missing version-bound revocation after engineering design changes.",
+        "engineerSummary": [
+          "Six non-compensatory gates evaluate requests over {PASS, VIOLATION, UNDETERMINED}, blocking silent pass-through and expiring approvals across bounded topological DesignChange cascades.",
+          "Across 20 probes on an IFC4 facility (Site Alpha), executed baselines authorize 10/14 unsafe or incomplete cases under OWL OWA, 12/14 under weighted scoring, 14/14 under structural SHACL shapes alone, and 6/14 under unversioned binary SHACL with 15 SPARQL rules; RAC authorizes none, matches 19/20 target verdicts (ETC_REPLAY = 1.",
+          "37956v1 Announce Type: new Abstract: Moving from file exchange at BIM Stage 2 to Digital Twin Construction at ISO 19650 Stage 3 requires machine-interpretable schemas and enforceable decision rules. Modular construction ontologies rarely reach live site control due to four mismatches: monolithic ifcOWL reasoning latency; OWL's Open-World Assumption (OWA), which treats missing BIM properties and uninspected hidden works as non-violations; in-place updates that erase 4D history and push payment trust toward blockchains; and missing version-bound revocation after engineering design changes."
+        ],
+        "founderSummary": [
+          "Six non-compensatory gates evaluate requests over {PASS, VIOLATION, UNDETERMINED}, blocking silent pass-through and expiring approvals across bounded topological DesignChange cascades.",
+          "Across 20 probes on an IFC4 facility (Site Alpha), executed baselines authorize 10/14 unsafe or incomplete cases under OWL OWA, 12/14 under weighted scoring, 14/14 under structural SHACL shapes alone, and 6/14 under unversioned binary SHACL with 15 SPARQL rules; RAC authorizes none, matches 19/20 target verdicts (ETC_REPLAY = 1.",
+          "37956v1 Announce Type: new Abstract: Moving from file exchange at BIM Stage 2 to Digital Twin Construction at ISO 19650 Stage 3 requires machine-interpretable schemas and enforceable decision rules. Modular construction ontologies rarely reach live site control due to four mismatches: monolithic ifcOWL reasoning latency; OWL's Open-World Assumption (OWA), which treats missing BIM properties and uninspected hidden works as non-violations; in-place updates that erase 4D history and push payment trust toward blockchains; and missing version-bound revocation after engineering design changes."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations",
@@ -1730,7 +1757,21 @@
       "id": "ad6abb072df26",
       "relevanceScore": 10,
       "whyItMatters": "Relevant to retrieval-augmented generation accuracy and latency.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "We evaluate our approach on Graph Neural Networks and show that our approach outperforms state-of-the-art methods that combine relational knowledge with DNN embeddings when we introduce covariate shifts in the embeddings. Further, we demonstrate the utility of our approach in inferring latent student knowledge in a cognitive model called Deep Knowledge Tracing. 37893v1 Announce Type: new \nAbstract: We utilize Hybrid Markov Logic Networks (HMLNs) to combine embeddings learned from a Deep Neural Network (DNN) with symbolic relational knowledge. Further, we perform inference in our model that is robust to covariate shifts that may occur in the DNN embeddings by reparameterizing the HMLN.",
+        "engineerSummary": [
+          "We evaluate our approach on Graph Neural Networks and show that our approach outperforms state-of-the-art methods that combine relational knowledge with DNN embeddings when we introduce covariate shifts in the embeddings.",
+          "Further, we demonstrate the utility of our approach in inferring latent student knowledge in a cognitive model called Deep Knowledge Tracing.",
+          "37893v1 Announce Type: new Abstract: We utilize Hybrid Markov Logic Networks (HMLNs) to combine embeddings learned from a Deep Neural Network (DNN) with symbolic relational knowledge. Further, we perform inference in our model that is robust to covariate shifts that may occur in the DNN embeddings by reparameterizing the HMLN."
+        ],
+        "founderSummary": [
+          "We evaluate our approach on Graph Neural Networks and show that our approach outperforms state-of-the-art methods that combine relational knowledge with DNN embeddings when we introduce covariate shifts in the embeddings.",
+          "Further, we demonstrate the utility of our approach in inferring latent student knowledge in a cognitive model called Deep Knowledge Tracing.",
+          "37893v1 Announce Type: new Abstract: We utilize Hybrid Markov Logic Networks (HMLNs) to combine embeddings learned from a Deep Neural Network (DNN) with symbolic relational knowledge. Further, we perform inference in our model that is robust to covariate shifts that may occur in the DNN embeddings by reparameterizing the HMLN."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning",
@@ -1745,7 +1786,21 @@
       "id": "a2368e8039c19",
       "relevanceScore": 10,
       "whyItMatters": "Relevant to deployment, monitoring, and evaluation workflows.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later. The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset. Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. 37991v1 Announce Type: new \nAbstract: Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged.",
+        "engineerSummary": [
+          "The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later.",
+          "The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset.",
+          "Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. 37991v1 Announce Type: new Abstract: Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged."
+        ],
+        "founderSummary": [
+          "The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later.",
+          "The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset.",
+          "Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. 37991v1 Announce Type: new Abstract: Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "MESCO: Learning to Solve Large-Scale TSP with Self-Supervision via MCTS Ensembles",
@@ -1806,63 +1861,6 @@
       "insightsAttempted": true
     },
     {
-      "title": "How AI is changing AI research - Anthropic",
-      "summary": "How AI is changing AI research  Anthropic",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9zZ2NoMEF3bzF6cDlfZFFZaF9fMUlnSExMMDJYSTUtMGllRnp2dm5LeW9tZk5oVUVTSHlzRFhYNTRObHpZY2oxLTlYYlNIVDR1YmFnb1l0MjZiaHI3YkNyMnFBYk1JLVFWQ3c?oc=5",
-      "publishedAt": "2026-12-22T00:03:23.000Z",
-      "source": "Anthropic Official",
-      "category": "Research",
-      "trusted": false,
-      "audience": "ai_engineer",
-      "id": "aca572ecc8c50",
-      "relevanceScore": 9,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-22T05:51:21.950Z",
-      "insights": {
-        "whatHappened": "How AI is changing AI research  Anthropic",
-        "engineerSummary": [
-          "How AI is changing AI research  Anthropic",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ],
-        "founderSummary": [
-          "How AI is changing AI research  Anthropic",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "summary": "",
-      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "publishedAt": "2026-12-21T17:08:49.000Z",
-      "source": "Hugging Face",
-      "category": "AI Agents",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a52890464b930",
-      "relevanceScore": 9,
-      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-22T05:51:21.950Z",
-      "insights": {
-        "whatHappened": "No details available.",
-        "engineerSummary": [
-          "No details available.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ],
-        "founderSummary": [
-          "No details available.",
-          "No additional sourced detail is available.",
-          "No additional sourced detail is available."
-        ]
-      },
-      "insightsAttempted": true
-    },
-    {
       "title": "Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation",
       "summary": "arXiv:2612.39875v1 Announce Type: new \nAbstract: The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation. For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number of Fourier modes and the square of the channel width. We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT. We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block. For one-step prediction on a 3D NIMROD simulation, averaged over several random seeds and train/test splits, STFNO-TT is the most accurate model: its test error is 35% lower than that of the best uncompressed STFNO with 41x fewer parameters. STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed.",
       "url": "https://arxiv.org/abs/2612.39875",
@@ -1875,7 +1873,21 @@
       "id": "a103a5c2ae6f3",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT. We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block. STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed. 39875v1 Announce Type: new \nAbstract: The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation.",
+        "engineerSummary": [
+          "We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT.",
+          "We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block.",
+          "STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed. 39875v1 Announce Type: new Abstract: The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation."
+        ],
+        "founderSummary": [
+          "We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT.",
+          "We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block.",
+          "STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed. 39875v1 Announce Type: new Abstract: The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Scaling Laws of Machine Learning Conference Peer Review",
@@ -1890,7 +1902,21 @@
       "id": "a27cebed19ae0",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions. Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award? Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1.",
+        "engineerSummary": [
+          "The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions.",
+          "Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award?",
+          "Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1."
+        ],
+        "founderSummary": [
+          "The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions.",
+          "Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award?",
+          "Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Learning Instance-Specific Neural Decision Trees with Hypernetworks",
@@ -1905,7 +1931,21 @@
       "id": "a3ae13371e8b6",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks. By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree. Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding.",
+        "engineerSummary": [
+          "Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks.",
+          "By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree.",
+          "Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding."
+        ],
+        "founderSummary": [
+          "Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks.",
+          "By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree.",
+          "Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Non-Conservative Sinkhorn: Optimal Transport with Dissipation",
@@ -1920,7 +1960,21 @@
       "id": "a0135d3d78eee",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-26T04:56:22.000Z"
+      "addedAt": "2026-12-26T04:56:22.000Z",
+      "insights": {
+        "whatHappened": "We develop NC-Sinkhorn, the first scalable Sinkhorn-type solver for discrete non-conservative OT (NC-OT), where an edge-dependent preservation map $m_{ij} \\le 1$ encodes edge-dependent mass loss while hard marginal constraints are maintained. 40052v1 Announce Type: new \nAbstract: Optimal transport (OT) assumes mass is conserved, yet in many settings, including portfolio rebalancing with transaction costs, Mixture-of-Experts routing, and logistics with spoilage, mass dissipates in transit. We demonstrate two applications: portfolio rebalancing with transaction costs and taxes, where the separable bid-ask structure yields real-time solves for large portfolios; and Mixture-of-Experts routing, where the converged NC-OT transport plan is exactly quality-weighted balanced, without auxiliary losses or token dropping, while matching or exceeding standard baselines. arXiv:2612.",
+        "engineerSummary": [
+          "We develop NC-Sinkhorn, the first scalable Sinkhorn-type solver for discrete non-conservative OT (NC-OT), where an edge-dependent preservation map $m_{ij} \\le 1$ encodes edge-dependent mass loss while hard marginal constraints are maintained.",
+          "40052v1 Announce Type: new",
+          "Abstract: Optimal transport (OT) assumes mass is conserved, yet in many settings, including portfolio rebalancing with transaction costs, Mixture-of-Experts routing, and logistics with spoilage, mass dissipates in transit. We demonstrate two applications: portfolio rebalancing with transaction costs and taxes, where the separable bid-ask structure yields real-time solves for large portfolios; and Mixture-of-Experts routing, where the converged NC-OT transport plan is exactly quality-weighted balanced, without auxiliary losses or token dropping, while matching or exceeding standard baselines. arXiv:2612."
+        ],
+        "founderSummary": [
+          "We develop NC-Sinkhorn, the first scalable Sinkhorn-type solver for discrete non-conservative OT (NC-OT), where an edge-dependent preservation map $m_{ij} \\le 1$ encodes edge-dependent mass loss while hard marginal constraints are maintained.",
+          "40052v1 Announce Type: new",
+          "Abstract: Optimal transport (OT) assumes mass is conserved, yet in many settings, including portfolio rebalancing with transaction costs, Mixture-of-Experts routing, and logistics with spoilage, mass dissipates in transit. We demonstrate two applications: portfolio rebalancing with transaction costs and taxes, where the separable bid-ask structure yields real-time solves for large portfolios; and Mixture-of-Experts routing, where the converged NC-OT transport plan is exactly quality-weighted balanced, without auxiliary losses or token dropping, while matching or exceeding standard baselines. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "MathStack-DE: A Natural-Language and Symbolic Mathematics Corpus with Executable Grading",
@@ -1935,7 +1989,21 @@
       "id": "abe885a6a90b7",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Computer-aided assessment encodes more: randomized parameters give one question many versions, typed answer fields restrict what can be submitted, and question-specific rules, not a single key, decide equivalence, partial credit, and feedback. 37875v1 Announce Type: new \nAbstract: Most mathematical-reasoning benchmarks pair a static question with one reference answer. 9% structurally encode logic beyond one all-or-nothing algebraic-equivalence test per answer field, and 152 explicitly encode partial-credit scores. Across four instances of 60 randomized questions, five model profiles attain STACK full-credit rates of 77.",
+        "engineerSummary": [
+          "Computer-aided assessment encodes more: randomized parameters give one question many versions, typed answer fields restrict what can be submitted, and question-specific rules, not a single key, decide equivalence, partial credit, and feedback.",
+          "37875v1 Announce Type: new",
+          "Abstract: Most mathematical-reasoning benchmarks pair a static question with one reference answer. 9% structurally encode logic beyond one all-or-nothing algebraic-equivalence test per answer field, and 152 explicitly encode partial-credit scores. Across four instances of 60 randomized questions, five model profiles attain STACK full-credit rates of 77."
+        ],
+        "founderSummary": [
+          "Computer-aided assessment encodes more: randomized parameters give one question many versions, typed answer fields restrict what can be submitted, and question-specific rules, not a single key, decide equivalence, partial credit, and feedback.",
+          "37875v1 Announce Type: new",
+          "Abstract: Most mathematical-reasoning benchmarks pair a static question with one reference answer. 9% structurally encode logic beyond one all-or-nothing algebraic-equivalence test per answer field, and 152 explicitly encode partial-credit scores. Across four instances of 60 randomized questions, five model profiles attain STACK full-credit rates of 77."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits",
@@ -1950,7 +2018,21 @@
       "id": "a89fb759cc344",
       "relevanceScore": 8,
       "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "37982v1 Announce Type: new \nAbstract: Existing context compaction methods for agents remove or reorganize interaction histories to reduce computational cost while preserving task success as far as possible. However, these methods are primarily evaluated by context length and task success rates, without explicitly describing information retention, removal, and merging. Varying the stopping point lets us compare cost and task success across memory-retention ratios. This limits our ability to explain compaction outcomes and control information selection.",
+        "engineerSummary": [
+          "37982v1 Announce Type: new",
+          "Abstract: Existing context compaction methods for agents remove or reorganize interaction histories to reduce computational cost while preserving task success as far as possible.",
+          "However, these methods are primarily evaluated by context length and task success rates, without explicitly describing information retention, removal, and merging. Varying the stopping point lets us compare cost and task success across memory-retention ratios. This limits our ability to explain compaction outcomes and control information selection."
+        ],
+        "founderSummary": [
+          "37982v1 Announce Type: new",
+          "Abstract: Existing context compaction methods for agents remove or reorganize interaction histories to reduce computational cost while preserving task success as far as possible.",
+          "However, these methods are primarily evaluated by context length and task success rates, without explicitly describing information retention, removal, and merging. Varying the stopping point lets us compare cost and task success across memory-retention ratios. This limits our ability to explain compaction outcomes and control information selection."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Tensor Geometry of Shared Representations: Information, Realizability, and Learning",
@@ -1965,7 +2047,21 @@
       "id": "a5c4a2a9bd387",
       "relevanceScore": 8,
       "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Either task alone needs one factor per row and one per column. Together they must agree on how to arrange the cells, but each fits its own coefficients. Finally, for systems of linear equations, we give sharp bounds on how far the joint error can vary when smaller experiments agree and how much a decision based on those experiments can cost. We measure this cost by comparing the best joint prediction with what each task can achieve on its own.",
+        "engineerSummary": [
+          "Either task alone needs one factor per row and one per column.",
+          "Together they must agree on how to arrange the cells, but each fits its own coefficients.",
+          "Finally, for systems of linear equations, we give sharp bounds on how far the joint error can vary when smaller experiments agree and how much a decision based on those experiments can cost. We measure this cost by comparing the best joint prediction with what each task can achieve on its own."
+        ],
+        "founderSummary": [
+          "Either task alone needs one factor per row and one per column.",
+          "Together they must agree on how to arrange the cells, but each fits its own coefficients.",
+          "Finally, for systems of linear equations, we give sharp bounds on how far the joint error can vary when smaller experiments agree and how much a decision based on those experiments can cost. We measure this cost by comparing the best joint prediction with what each task can achieve on its own."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis",
@@ -1980,7 +2076,21 @@
       "id": "a505fb0ae488f",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-25T04:58:00.004Z"
+      "addedAt": "2026-12-25T04:58:00.004Z",
+      "insights": {
+        "whatHappened": "Evaluated on nuclear materials specific benchmarks spanning near-, moderate, and far-OOD shifts, ViM outperforms the prior k-NN density estimation approach across all dataset groups. These results show that pairing class-boundary awareness with subspace-based feature analysis yields more reliable OOD detection, a key step toward trustworthy machine learning in nuclear forensics. On the hardest near-OOD shifts, AveViM raises AUROC to 95. 38049v1 Announce Type: new \nAbstract: Deep learning classifiers can identify the processing history of uranium ore concentrates from scanning electron microscopy (SEM) images with high accuracy, but in nuclear forensics a confident prediction is only useful if the model can recognize when a sample falls outside its experience, and morphological shifts typical of nuclear materials make this detection especially difficult.",
+        "engineerSummary": [
+          "Evaluated on nuclear materials specific benchmarks spanning near-, moderate, and far-OOD shifts, ViM outperforms the prior k-NN density estimation approach across all dataset groups.",
+          "These results show that pairing class-boundary awareness with subspace-based feature analysis yields more reliable OOD detection, a key step toward trustworthy machine learning in nuclear forensics.",
+          "On the hardest near-OOD shifts, AveViM raises AUROC to 95. 38049v1 Announce Type: new Abstract: Deep learning classifiers can identify the processing history of uranium ore concentrates from scanning electron microscopy (SEM) images with high accuracy, but in nuclear forensics a confident prediction is only useful if the model can recognize when a sample falls outside its experience, and morphological shifts typical of nuclear materials make this detection especially difficult."
+        ],
+        "founderSummary": [
+          "Evaluated on nuclear materials specific benchmarks spanning near-, moderate, and far-OOD shifts, ViM outperforms the prior k-NN density estimation approach across all dataset groups.",
+          "These results show that pairing class-boundary awareness with subspace-based feature analysis yields more reliable OOD detection, a key step toward trustworthy machine learning in nuclear forensics.",
+          "On the hardest near-OOD shifts, AveViM raises AUROC to 95. 38049v1 Announce Type: new Abstract: Deep learning classifiers can identify the processing history of uranium ore concentrates from scanning electron microscopy (SEM) images with high accuracy, but in nuclear forensics a confident prediction is only useful if the model can recognize when a sample falls outside its experience, and morphological shifts typical of nuclear materials make this detection especially difficult."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Optimal Consistency-Robustness Tradeoffs for the Learning-Augmented $k$-Server Problem",
@@ -1995,7 +2105,21 @@
       "id": "a8f3a4804a434",
       "relevanceScore": 8,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-23T05:07:18.935Z"
+      "addedAt": "2026-12-23T05:07:18.935Z",
+      "insights": {
+        "whatHappened": "We prove that the optimal worst-case competitive ratio under exact consistency is $2k-1$, even for randomized algorithms. Both algorithms achieve these robustness bounds while keeping the expected cost at most $(1+\\epsilon)\\mathrm{OPT}+C\\eta_{\\mathrm{pre}}$ for every $\\epsilon\\ge 0$, with an absolute constant $C$. For every $k\\ge 2$ and $\\epsilon>0$, allowing a factor of $1+\\epsilon$ on perfect predictions reduces the optimal worst-case ratio by $\\Theta(k\\min\\{1,k\\epsilon\\})$ for deterministic algorithms and $\\Theta(k\\min\\{1,\\sqrt{k\\epsilon}\\})$ for randomized algorithms. Under exact consistency, linear dependence on the prefix excess $\\eta_{\\mathrm{pre}}$ is necessary even for a single incorrect prediction.",
+        "engineerSummary": [
+          "We prove that the optimal worst-case competitive ratio under exact consistency is $2k-1$, even for randomized algorithms.",
+          "Both algorithms achieve these robustness bounds while keeping the expected cost at most $(1+\\epsilon)\\mathrm{OPT}+C\\eta_{\\mathrm{pre}}$ for every $\\epsilon\\ge 0$, with an absolute constant $C$.",
+          "For every $k\\ge 2$ and $\\epsilon>0$, allowing a factor of $1+\\epsilon$ on perfect predictions reduces the optimal worst-case ratio by $\\Theta(k\\min\\{1,k\\epsilon\\})$ for deterministic algorithms and $\\Theta(k\\min\\{1,\\sqrt{k\\epsilon}\\})$ for randomized algorithms. Under exact consistency, linear dependence on the prefix excess $\\eta_{\\mathrm{pre}}$ is necessary even for a single incorrect prediction."
+        ],
+        "founderSummary": [
+          "We prove that the optimal worst-case competitive ratio under exact consistency is $2k-1$, even for randomized algorithms.",
+          "Both algorithms achieve these robustness bounds while keeping the expected cost at most $(1+\\epsilon)\\mathrm{OPT}+C\\eta_{\\mathrm{pre}}$ for every $\\epsilon\\ge 0$, with an absolute constant $C$.",
+          "For every $k\\ge 2$ and $\\epsilon>0$, allowing a factor of $1+\\epsilon$ on perfect predictions reduces the optimal worst-case ratio by $\\Theta(k\\min\\{1,k\\epsilon\\})$ for deterministic algorithms and $\\Theta(k\\min\\{1,\\sqrt{k\\epsilon}\\})$ for randomized algorithms. Under exact consistency, linear dependence on the prefix excess $\\eta_{\\mathrm{pre}}$ is necessary even for a single incorrect prediction."
+        ]
+      },
+      "insightsAttempted": true
     },
     {
       "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
@@ -2056,84 +2180,54 @@
       "relevanceScore": 6,
       "whyItMatters": "New research that may shape upcoming engineering practices.",
       "addedAt": "2026-12-23T05:07:18.935Z"
-    },
-    {
-      "title": "Introducing OpenAI Voyager",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "url": "https://openai.com/index/voyager",
-      "publishedAt": "2026-12-21T14:00:00.000Z",
-      "source": "OpenAI News",
-      "category": "Research",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a9935b53850ac",
-      "relevanceScore": 6,
-      "whyItMatters": "New research that may shape upcoming engineering practices.",
-      "addedAt": "2026-12-22T05:51:21.950Z"
-    },
-    {
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "summary": "",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "publishedAt": "2026-12-21T18:12:39.000Z",
-      "source": "Hugging Face",
-      "category": "AI Frameworks",
-      "trusted": true,
-      "image": null,
-      "audience": "ai_engineer",
-      "id": "a67626c11204e",
-      "relevanceScore": 4,
-      "whyItMatters": "Affects tooling choices and developer productivity.",
-      "addedAt": "2026-12-22T05:51:21.950Z"
     }
   ],
   "githubTrending": [
     {
       "name": "Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "stars": 188747,
-      "forks": 45748,
+      "stars": 188806,
+      "forks": 45749,
       "language": "Python",
       "url": "https://github.com/Significant-Gravitas/AutoGPT"
     },
     {
       "name": "f/prompts.chat",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
-      "stars": 181623,
-      "forks": 22958,
+      "stars": 181747,
+      "forks": 22972,
       "language": "MDX",
       "url": "https://github.com/f/prompts.chat"
     },
     {
       "name": "thedotmack/claude-mem",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-      "stars": 124254,
-      "forks": 10991,
+      "stars": 124468,
+      "forks": 11035,
       "language": "TypeScript",
       "url": "https://github.com/thedotmack/claude-mem"
     },
     {
       "name": "rasbt/LLMs-from-scratch",
       "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-      "stars": 110560,
-      "forks": 17104,
+      "stars": 110693,
+      "forks": 17130,
       "language": "Jupyter Notebook",
       "url": "https://github.com/rasbt/LLMs-from-scratch"
     },
     {
       "name": "hacksider/Deep-Live-Cam",
       "description": "real time face swap and one-click video deepfake with only a single image",
-      "stars": 102488,
-      "forks": 14890,
+      "stars": 103035,
+      "forks": 14942,
       "language": "Python",
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     {
       "name": "OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
-      "stars": 96449,
-      "forks": 12990,
+      "stars": 96630,
+      "forks": 13028,
       "language": "TypeScript",
       "url": "https://github.com/OpenHands/OpenHands"
     }
