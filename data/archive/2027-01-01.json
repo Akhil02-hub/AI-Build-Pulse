@@ -1,0 +1,1190 @@
+{
+  "generatedAt": "2027-01-01T11:16:12.490+05:30",
+  "retentionDays": 7,
+  "totalStories": 45,
+  "newToday": 30,
+  "articles": [
+    {
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+      "summary": "arXiv:2612.45484v1 Announce Type: new \nAbstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent systems. Listing all sub-agents in the native function-calling interface or prompts fails at scale due to limited context length, attention degradation, and prohibitive latency and cost. Several work investigated finetuning retrieval models with a large collection of curated tool-use datasets or enriching embedded texts with agent pre-execution traces. However, these solutions are not deployment friendly in practical applications. The current work employs a three-staged, training-free approach that combines semantic search, cross-encoder reranker and LLM selection, all using the off-the-shelf models. The approach is validated on an internal, real-world enterprise routing dataset (1.2K+ sub-agents) curated from the production traffic at AWS Support. The results demonstrate that the three-stage approach strike balance between routing performance, latency and cost despite its simplicity, elevating the routing performance of the smaller Haiku 4.5 model to Opus 4.8 level with only 10% of the Opus model cost. On a public benchmark (9.7K+ sub-agents), our training-free approach reaches performance comparable to the fine-tuned model. We share learning from the production deployment, along with several ablation study and investigation on the effective capacity that LLM can route over, providing insights and practical guidance for practitioners building agent routing for multi-agent systems at scale.",
+      "url": "https://arxiv.org/abs/2612.45484",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac7e56687eb43",
+      "relevanceScore": 48,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "7K+ sub-agents), our training-free approach reaches performance comparable to the fine-tuned model. 2K+ sub-agents) curated from the production traffic at AWS Support. 45484v1 Announce Type: new \nAbstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent systems. The results demonstrate that the three-stage approach strike balance between routing performance, latency and cost despite its simplicity, elevating the routing performance of the smaller Haiku 4.",
+        "engineerSummary": [
+          "7K+ sub-agents), our training-free approach reaches performance comparable to the fine-tuned model.",
+          "2K+ sub-agents) curated from the production traffic at AWS Support.",
+          "45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent systems. The results demonstrate that the three-stage approach strike balance between routing performance, latency and cost despite its simplicity, elevating the routing performance of the smaller Haiku 4."
+        ],
+        "founderSummary": [
+          "7K+ sub-agents), our training-free approach reaches performance comparable to the fine-tuned model.",
+          "2K+ sub-agents) curated from the production traffic at AWS Support.",
+          "45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent systems. The results demonstrate that the three-stage approach strike balance between routing performance, latency and cost despite its simplicity, elevating the routing performance of the smaller Haiku 4."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "summary": "arXiv:2612.49216v1 Announce Type: new \nAbstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.5x compared with query-isolated loading. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference.",
+      "url": "https://arxiv.org/abs/2612.49216",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a485af53fde99",
+      "relevanceScore": 30,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference.",
+        "engineerSummary": [
+          "5% while maintaining response fidelity relative to full-head inference.",
+          "At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.",
+          "However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference."
+        ],
+        "founderSummary": [
+          "5% while maintaining response fidelity relative to full-head inference.",
+          "At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.",
+          "However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Aevum: Accurate and Scalable Verification of LLM Inference via Deterministic Replay",
+      "summary": "arXiv:2612.45611v1 Announce Type: new \nAbstract: Cloud platforms have become the primary infrastructure for deploying and serving large language models. However, service providers may deviate from client-specified settings during inference while still generating seemingly correct results. Although proof-based and recomputation-based verification approaches exist, prohibitive proof-generation costs and substantial replay overhead make broad verification coverage expensive. This lack of efficient, scalable verification limits clients' ability to audit whether inference was executed as agreed. We present Aevum, a framework for accurate and scalable verification of LLM inference integrity through deterministic replay. Aevum reduces recomputation costs by replacing token-by-token model re-execution with a single prefill pass and selectively replaying computation regions from their required boundary states. Its shared runtime coordinates verification policies with complementary resource demands to improve throughput, while reducing provider overhead through shared evidence collection and asynchronous state transfer that preserve static CUDA Graph execution. We evaluate Aevum's detection coverage, online serving overhead, and trusted-server scalability. Results show that Aevum outperforms existing verification methods, and its full verification can achieve about $10\\times$ speed-up regarding verification throughput against existing recomputation-based verification.",
+      "url": "https://arxiv.org/abs/2612.45611",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Inference",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5fdb2fbae156",
+      "relevanceScore": 30,
+      "whyItMatters": "Affects serving cost, throughput, and latency.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Results show that Aevum outperforms existing verification methods, and its full verification can achieve about $10\\times$ speed-up regarding verification throughput against existing recomputation-based verification. Although proof-based and recomputation-based verification approaches exist, prohibitive proof-generation costs and substantial replay overhead make broad verification coverage expensive. We present Aevum, a framework for accurate and scalable verification of LLM inference integrity through deterministic replay. Its shared runtime coordinates verification policies with complementary resource demands to improve throughput, while reducing provider overhead through shared evidence collection and asynchronous state transfer that preserve static CUDA Graph execution.",
+        "engineerSummary": [
+          "Results show that Aevum outperforms existing verification methods, and its full verification can achieve about $10\\times$ speed-up regarding verification throughput against existing recomputation-based verification.",
+          "Although proof-based and recomputation-based verification approaches exist, prohibitive proof-generation costs and substantial replay overhead make broad verification coverage expensive.",
+          "We present Aevum, a framework for accurate and scalable verification of LLM inference integrity through deterministic replay. Its shared runtime coordinates verification policies with complementary resource demands to improve throughput, while reducing provider overhead through shared evidence collection and asynchronous state transfer that preserve static CUDA Graph execution."
+        ],
+        "founderSummary": [
+          "Results show that Aevum outperforms existing verification methods, and its full verification can achieve about $10\\times$ speed-up regarding verification throughput against existing recomputation-based verification.",
+          "Although proof-based and recomputation-based verification approaches exist, prohibitive proof-generation costs and substantial replay overhead make broad verification coverage expensive.",
+          "We present Aevum, a framework for accurate and scalable verification of LLM inference integrity through deterministic replay. Its shared runtime coordinates verification policies with complementary resource demands to improve throughput, while reducing provider overhead through shared evidence collection and asynchronous state transfer that preserve static CUDA Graph execution."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation",
+      "summary": "arXiv:2612.45556v1 Announce Type: new \nAbstract: This paper presents ORPilot 0.2, which extends ORPilot (an open-source agentic AI system for operations research modeling) with executable solution validation and retrieval augmented generation (RAG) for intermediate representation (IR) components, in order to improve the modeling reliability of ORPilot. The solution validation component involves an LLM agent that writes a Python program for validation purpose after a successful solve. The Python program recomputes the objective and constraint values purely based on the problem specification to check whether the obtained objective value and constraints hold true. The obtained optimal solution will be rejected if any discrepancies are found, and the feedback is fed into the code generation agent of ORPilot to regenerate the modeling code for correction. The RAG for IR component retrieves pre-written IR generation examples to guide the IR generation agent for writing more accurate IRs. It ranks reference problems using a reciprocal rank fusion score combining key-word matches, embedding similarity, and shared modeling patterns. The top three problem examples and their IRs are added to the prompt fed into the IR generation agent to improve IR generation accuracy. The effectiveness of the solution validation and RAG for IR components were tested on three benchmarks - IndustryOR, NL4OPT and NLP4LP. The experimental results have shown that the solution validation and RAG for IR components improved the solution accuracy and IR generation accuracy in sacrifice of increased runtime and token cost.",
+      "url": "https://arxiv.org/abs/2612.45556",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a758fc200a8e0",
+      "relevanceScore": 29,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "The solution validation component involves an LLM agent that writes a Python program for validation purpose after a successful solve. The top three problem examples and their IRs are added to the prompt fed into the IR generation agent to improve IR generation accuracy. The RAG for IR component retrieves pre-written IR generation examples to guide the IR generation agent for writing more accurate IRs. 2, which extends ORPilot (an open-source agentic AI system for operations research modeling) with executable solution validation and retrieval augmented generation (RAG) for intermediate representation (IR) components, in order to improve the modeling reliability of ORPilot.",
+        "engineerSummary": [
+          "The solution validation component involves an LLM agent that writes a Python program for validation purpose after a successful solve.",
+          "The top three problem examples and their IRs are added to the prompt fed into the IR generation agent to improve IR generation accuracy.",
+          "The RAG for IR component retrieves pre-written IR generation examples to guide the IR generation agent for writing more accurate IRs. 2, which extends ORPilot (an open-source agentic AI system for operations research modeling) with executable solution validation and retrieval augmented generation (RAG) for intermediate representation (IR) components, in order to improve the modeling reliability of ORPilot."
+        ],
+        "founderSummary": [
+          "The solution validation component involves an LLM agent that writes a Python program for validation purpose after a successful solve.",
+          "The top three problem examples and their IRs are added to the prompt fed into the IR generation agent to improve IR generation accuracy.",
+          "The RAG for IR component retrieves pre-written IR generation examples to guide the IR generation agent for writing more accurate IRs. 2, which extends ORPilot (an open-source agentic AI system for operations research modeling) with executable solution validation and retrieval augmented generation (RAG) for intermediate representation (IR) components, in order to improve the modeling reliability of ORPilot."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources",
+      "summary": "arXiv:2612.45601v1 Announce Type: new \nAbstract: Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging. Mixture-of-Experts (MoE) execution strategies distribute computation and memory differently across GPUs and CPUs, enabling flexible resource allocation and GPU sharing while expanding the deployment design space. Cetus characterizes execution strategies across ten MoE models and one dense model. Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. Across 580 deployment scenarios, Cetus compares conventional placement approaches and LLM-based agents under five levels of system knowledge, ranging from hardware and model specifications to comprehensive empirical measurements. GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios. With hardware and model specifications alone, agents identify deployments within 5\\% of the reference power optimum in 50--63\\% of the 494 power-minimizing scenarios, compared with 39\\% for both the best heuristic and exact search under estimated costs. Selectively profiling four configurations increases the near-optimal rate to 70\\% at a median cost of 1.7 GPU-hours, matching or exceeding the performance of all agents without candidate-specific measurements.",
+      "url": "https://arxiv.org/abs/2612.45601",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Inference",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aee194be26e9f",
+      "relevanceScore": 29,
+      "whyItMatters": "Affects serving cost, throughput, and latency.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios. Cetus characterizes execution strategies across ten MoE models and one dense model. Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. 45601v1 Announce Type: new \nAbstract: Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging.",
+        "engineerSummary": [
+          "GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios.",
+          "Cetus characterizes execution strategies across ten MoE models and one dense model.",
+          "Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. 45601v1 Announce Type: new Abstract: Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging."
+        ],
+        "founderSummary": [
+          "GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios.",
+          "Cetus characterizes execution strategies across ten MoE models and one dense model.",
+          "Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. 45601v1 Announce Type: new Abstract: Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
+      "summary": "arXiv:2612.45723v1 Announce Type: new \nAbstract: Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. This collaboration allows attacks to reach agents with broader permissions through messages or shared state, and individually permitted actions to combine into harm. Existing evaluations leave gaps in connecting attack propagation to verified consequences. Single-agent benchmarks assess attacks on individual agents; attribution from multi-agent traces does not itself establish service effects, and traditional cyber ranges primarily evaluate infrastructure security. Scaling evaluation also creates a tension between efficient environment reuse and containment of residual state. We present MASRange, a live cyber range that recreates declared agent dependencies in fresh trial environments, links interactions through call trees, and verifies outcomes against security properties using service records. We evaluate four attacks across GPT-4.1 and Gemini 3.1 Pro. In memory poisoning, clerk agents that never saw the original email scheduled payments to an account not on file in 23 of 24 memory-poisoning trials, revealing downstream actions absent from the target agent's breach rate. Trace-based scoring and service verdicts disagreed in 1 of 148 trials, exposing a leak the service rule missed after a relaying agent truncated the tracked identifier. These findings show why MAS evaluation must follow effects across agents and validate the rules used to recognize harm.",
+      "url": "https://arxiv.org/abs/2612.45723",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a56caedd6c120",
+      "relevanceScore": 29,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Single-agent benchmarks assess attacks on individual agents; attribution from multi-agent traces does not itself establish service effects, and traditional cyber ranges primarily evaluate infrastructure security. 45723v1 Announce Type: new \nAbstract: Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. We evaluate four attacks across GPT-4. These findings show why MAS evaluation must follow effects across agents and validate the rules used to recognize harm.",
+        "engineerSummary": [
+          "Single-agent benchmarks assess attacks on individual agents; attribution from multi-agent traces does not itself establish service effects, and traditional cyber ranges primarily evaluate infrastructure security.",
+          "45723v1 Announce Type: new",
+          "Abstract: Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. We evaluate four attacks across GPT-4. These findings show why MAS evaluation must follow effects across agents and validate the rules used to recognize harm."
+        ],
+        "founderSummary": [
+          "Single-agent benchmarks assess attacks on individual agents; attribution from multi-agent traces does not itself establish service effects, and traditional cyber ranges primarily evaluate infrastructure security.",
+          "45723v1 Announce Type: new",
+          "Abstract: Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. We evaluate four attacks across GPT-4. These findings show why MAS evaluation must follow effects across agents and validate the rules used to recognize harm."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+      "summary": "arXiv:2612.49335v1 Announce Type: new \nAbstract: Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. It also passed a student that solved only 21% of three request types it never saw in training, so gates for specialized agents must be stratified by request type.",
+      "url": "https://arxiv.org/abs/2612.49335",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Inference",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a6570ac13f8cb",
+      "relevanceScore": 28,
+      "whyItMatters": "Affects serving cost, throughput, and latency.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. arXiv:2612. 10x. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit.",
+        "engineerSummary": [
+          "The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. arXiv:2612.",
+          "10x.",
+          "We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit."
+        ],
+        "founderSummary": [
+          "The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. arXiv:2612.",
+          "10x.",
+          "We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
+      "summary": "arXiv:2612.45560v1 Announce Type: new \nAbstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct estimate depends on identifying assumptions that the data may not support. Existing causal agents focus on individual stages, and they largely leave the decision of whether to estimate to the user. In this work, we introduce CAUSA, a multi-agent system that turns a natural-language question into a credibility-scored causal report and refuses to estimate when the data cannot support identification. CAUSA uses a credibility gate that aggregates continuous assumption diagnostics with a weakest-link safeguard, while deterministic code, rather than the LLM, makes every statistical decision and an independent reviewer checks the analysis. By conducting evaluations on 628 labeled datasets, we show that the gate decides correctly 94.3% of the time with a 1.0% false-proceed rate, and that the router and the gate each address a distinct failure mode (overall accuracy 52.5% to 90.5%). Compared with oci-agent, CAUSA covers more designs and makes more accurate proceed/refuse decisions (97.2% vs. 76.6%) at comparable estimation error, and it recovers all nine canonical published estimates within their confidence intervals. Hyperparameter perturbations change at most 6% of decisions, and decisions are identical across three LLM backbones.",
+      "url": "https://arxiv.org/abs/2612.45560",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a464fbcdf69cd",
+      "relevanceScore": 28,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Compared with oci-agent, CAUSA covers more designs and makes more accurate proceed/refuse decisions (97. In this work, we introduce CAUSA, a multi-agent system that turns a natural-language question into a credibility-scored causal report and refuses to estimate when the data cannot support identification. 45560v1 Announce Type: new \nAbstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct estimate depends on identifying assumptions that the data may not support. CAUSA uses a credibility gate that aggregates continuous assumption diagnostics with a weakest-link safeguard, while deterministic code, rather than the LLM, makes every statistical decision and an independent reviewer checks the analysis.",
+        "engineerSummary": [
+          "Compared with oci-agent, CAUSA covers more designs and makes more accurate proceed/refuse decisions (97.",
+          "In this work, we introduce CAUSA, a multi-agent system that turns a natural-language question into a credibility-scored causal report and refuses to estimate when the data cannot support identification.",
+          "45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct estimate depends on identifying assumptions that the data may not support. CAUSA uses a credibility gate that aggregates continuous assumption diagnostics with a weakest-link safeguard, while deterministic code, rather than the LLM, makes every statistical decision and an independent reviewer checks the analysis."
+        ],
+        "founderSummary": [
+          "Compared with oci-agent, CAUSA covers more designs and makes more accurate proceed/refuse decisions (97.",
+          "In this work, we introduce CAUSA, a multi-agent system that turns a natural-language question into a credibility-scored causal report and refuses to estimate when the data cannot support identification.",
+          "45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct estimate depends on identifying assumptions that the data may not support. CAUSA uses a credibility gate that aggregates continuous assumption diagnostics with a weakest-link safeguard, while deterministic code, rather than the LLM, makes every statistical decision and an independent reviewer checks the analysis."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs",
+      "summary": "arXiv:2612.49306v1 Announce Type: new \nAbstract: Institutional documents present data in tables, charts, maps, and dashboards. In the absence of a suitable metadata schema for these data artifacts, systematic metadata extraction faces a bootstrapping problem: the descriptive fields must first be established by discovering and reconciling concepts across heterogeneous artifacts without a predefined structure to guide the process. We present an artifact-driven, human-in-the-loop methodology that develops an operational schema through explicit, evidence-preserving semantic transformations connected by intermediate knowledge artifacts. Within this workflow, multimodal large language models (LLMs) support artifact interpretation, semantic synthesis, comparison, and standards research, while human experts retain responsibility for conceptual boundaries, operational design, validation, and final refinement decisions. As a case study, we applied the methodology to 210 data snapshots---individual data artifacts extracted from document pages---and evaluated the initial schema on a separate held-out collection. The validation results provided evidence that the initial field inventory was adequate for the tested collections and intended use. We then used relevant standards to refine the schema's terminology and representation, producing the final 37-field Data Snapshot Metadata Schema. The source code is available at https://github.com/worldbank/ai4data/tree/main/experimental/schema-development.",
+      "url": "https://arxiv.org/abs/2612.49306",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aa08aeae5eb2a",
+      "relevanceScore": 26,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "com/worldbank/ai4data/tree/main/experimental/schema-development. We then used relevant standards to refine the schema's terminology and representation, producing the final 37-field Data Snapshot Metadata Schema. We present an artifact-driven, human-in-the-loop methodology that develops an operational schema through explicit, evidence-preserving semantic transformations connected by intermediate knowledge artifacts. As a case study, we applied the methodology to 210 data snapshots---individual data artifacts extracted from document pages---and evaluated the initial schema on a separate held-out collection.",
+        "engineerSummary": [
+          "com/worldbank/ai4data/tree/main/experimental/schema-development.",
+          "We then used relevant standards to refine the schema's terminology and representation, producing the final 37-field Data Snapshot Metadata Schema.",
+          "We present an artifact-driven, human-in-the-loop methodology that develops an operational schema through explicit, evidence-preserving semantic transformations connected by intermediate knowledge artifacts. As a case study, we applied the methodology to 210 data snapshots---individual data artifacts extracted from document pages---and evaluated the initial schema on a separate held-out collection."
+        ],
+        "founderSummary": [
+          "com/worldbank/ai4data/tree/main/experimental/schema-development.",
+          "We then used relevant standards to refine the schema's terminology and representation, producing the final 37-field Data Snapshot Metadata Schema.",
+          "We present an artifact-driven, human-in-the-loop methodology that develops an operational schema through explicit, evidence-preserving semantic transformations connected by intermediate knowledge artifacts. As a case study, we applied the methodology to 210 data snapshots---individual data artifacts extracted from document pages---and evaluated the initial schema on a separate held-out collection."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+      "summary": "arXiv:2612.45506v1 Announce Type: new \nAbstract: Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether these judges can distinguish successful outcomes from compliance with standard operating procedures (SOPs). One judge serves many agents across business domains, so the SOP is the only business knowledge it has. A run therefore counts as a success only if it followed the SOP. Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. In order to close this gap, in this paper we make three contributions. First, we introduce a family of SOP-grounded judges that combine the full SOP with light guidance, a domain-independent seven-rule rubric, and worked examples. Second, we build human-annotated labels for every test run of four public benchmarks, and show that the benchmark label disagrees with them on 23% of our sampled runs. Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels. Third, we map which judge design works for which kind of SOP. For policy SOPs, the SOP with light guidance is enough (90% on $\\tau^2$-bench), and a generic rubric adds little. For decision-procedure SOPs, neither the SOP alone (71%) nor a rubric (68%) suffices. The judge needs worked examples (84%), and when the same examples carry checked instead of benchmark labels, accuracy rises from 87% to 89%. Planted defects confirm that the rubric makes judges stricter. Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+      "url": "https://arxiv.org/abs/2612.45506",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a7b9d2c5127e3",
+      "relevanceScore": 26,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels. Disagreements with benchmark labels should be reviewed, not counted as judge errors. Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. Third, we map which judge design works for which kind of SOP.",
+        "engineerSummary": [
+          "Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels.",
+          "Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+          "Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. Third, we map which judge design works for which kind of SOP."
+        ],
+        "founderSummary": [
+          "Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels.",
+          "Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+          "Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. Third, we map which judge design works for which kind of SOP."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Every App Is a Gym? Reward Design for Real-World LLM Applications",
+      "summary": "arXiv:2612.49334v1 Announce Type: new \nAbstract: Reinforcement learning (RL) teaches a model a job only as well as its reward describes that job. We argue that deployed LLM applications are a natural starting point for building such rewards, and study the idea on one task: filling a construction equipment schedule, here for valves. For each equipment type and size, an agent must find the approved manufacturers in a specification, cite the pages that name them, and flag departures from the contractor's standard. We turn the application into a sandboxed practice environment, generate projects whose answers are written first, and build a reward with partial credit, an exact-match term, a citation rule and hard constraints, audited against scripted shortcuts. About an hour of LoRA training takes Inkling-2-Mini from 70.0% to 96.5% exact-cell accuracy on held-out generated projects, against 92.1% for Claude Sonnet 5.5, at about 1/18 of its inference cost. On 20 cells from four public manuals, the trained model reaches 79.4%, against 35.0% for the untrained model and 33.8% for Claude Sonnet 5.5. Without training, the same grader also improves the harness: its citation rule, applied as a filter, lifts Sonnet to 72.5% on real manuals and 96.1% on generated projects, and the untrained model to 78.8%, 0.6 points below the trained model (post hoc; 95% CI [-7.5, 8.6]), so the real-manual gain from training was mainly citation compliance. A filter recovers only cells whose content is already right: on generated projects, training keeps a 20.9-point lead over the filtered untrained model. A good grader is thus the objective for the whole system: the harness from day one, the weights where training matches the work. We outline how platforms could build, audit and improve such rewards. Training is per tenant: no customer's data trains a model that serves another customer. The real test is small; larger tests and ablations will follow.",
+      "url": "https://arxiv.org/abs/2612.49334",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4fc316efd805",
+      "relevanceScore": 25,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "9-point lead over the filtered untrained model. On 20 cells from four public manuals, the trained model reaches 79. 6]), so the real-manual gain from training was mainly citation compliance. 1% on generated projects, and the untrained model to 78.",
+        "engineerSummary": [
+          "9-point lead over the filtered untrained model.",
+          "On 20 cells from four public manuals, the trained model reaches 79.",
+          "6]), so the real-manual gain from training was mainly citation compliance. 1% on generated projects, and the untrained model to 78."
+        ],
+        "founderSummary": [
+          "9-point lead over the filtered untrained model.",
+          "On 20 cells from four public manuals, the trained model reaches 79.",
+          "6]), so the real-manual gain from training was mainly citation compliance. 1% on generated projects, and the untrained model to 78."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data",
+      "summary": "arXiv:2612.45692v1 Announce Type: new \nAbstract: Tool-using language agents can automate business processes without hard-coding a separate control flow for every user request, but they must still satisfy standing requirements over the data they modify. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly. This can cause guardrails to permit unsafe calls or unnecessarily block safe ones. To alleviate this problem, we introduce RelShield, a novel shielding framework that synthesizes restrictions directly from a first-order safety requirement over the underlying relational application state, together with tool specifications, legal initial states, and uncontrollable environment actions. From these inputs, we provide the safety-game fixed point characterization of the maximally permissive shield, i.e., the largest set of grounded calls that can remain available at each state while guaranteeing that every execution preserves the requirement. We first prove that shield synthesis is undecidable in this relational setting, and then give a general sound symbolic synthesis procedure. For a class of instances whose reachable safe states have bounded size, we prove synthesis becomes decidable and give a sound and complete synthesis method. We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks. Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97.6% of instances. For 40.0% of solved instances, RelShield proves that no additional shield restrictions are needed, certifying that the environment itself enforces compliance. Finally, we compare against an LLM baseline and find that its synthesized shields fail to match those produced by RelShield on more than a quarter of instances.",
+      "url": "https://arxiv.org/abs/2612.45692",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "acdecf537ab9a",
+      "relevanceScore": 25,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "6% of instances. We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks. Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly.",
+        "engineerSummary": [
+          "6% of instances.",
+          "We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks.",
+          "Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly."
+        ],
+        "founderSummary": [
+          "6% of instances.",
+          "We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks.",
+          "Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Qualified to audit: A multi-aspect human--agent framework for trustworthy artificial intelligence in engineering systems",
+      "summary": "arXiv:2612.49412v1 Announce Type: new \nAbstract: Artificial intelligence (AI) plans maintenance and inspects infrastructure, yet engineering organizations cannot reliably audit AI systems after every change. Agents built on large language models (LLMs) could close this gap, but convincing findings are easily accepted, and missed faults stay invisible. We propose qualification-based AI auditing: as in non-destructive testing, an auditor earns authority by finding hidden faults. The framework assesses six aspects of trust (data, model, explanation, operation, oversight, and agent conduct) with explicit engineering knowledge, and no aspect can compensate for another. It separates four roles: a program measures, an agent searches, a second agent objects, and an engineer decides. Detection probabilities with lower confidence limits determine where agents may conclude alone and what risk remains after a report without findings. In a controlled experiment with simulated endorsement, four LLMs audited 32 constructed cases from a milling line and a power grid with 72 hidden faults, and two others played engineers. With knowledge covering 54 of these faults, the framework significantly raised the share that simulated engineers accepted as real from 68% for an agent alone to 87%, with hardly any wrong findings. The second agent's net effect on wrong findings remained unproven. Over both systems, the two stronger agents qualified as a pair for every group of faults. However, even they overlooked half of the missing safety confirmations when no rule covered them, so an engineer always reviews these confirmations. Qualification determines what agents may do alone, while a human engineer retains the operating decision.",
+      "url": "https://arxiv.org/abs/2612.49412",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aa2edbf0bc966",
+      "relevanceScore": 23,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "The second agent's net effect on wrong findings remained unproven. Qualification determines what agents may do alone, while a human engineer retains the operating decision. Detection probabilities with lower confidence limits determine where agents may conclude alone and what risk remains after a report without findings. It separates four roles: a program measures, an agent searches, a second agent objects, and an engineer decides.",
+        "engineerSummary": [
+          "The second agent's net effect on wrong findings remained unproven.",
+          "Qualification determines what agents may do alone, while a human engineer retains the operating decision.",
+          "Detection probabilities with lower confidence limits determine where agents may conclude alone and what risk remains after a report without findings. It separates four roles: a program measures, an agent searches, a second agent objects, and an engineer decides."
+        ],
+        "founderSummary": [
+          "The second agent's net effect on wrong findings remained unproven.",
+          "Qualification determines what agents may do alone, while a human engineer retains the operating decision.",
+          "Detection probabilities with lower confidence limits determine where agents may conclude alone and what risk remains after a report without findings. It separates four roles: a program measures, an agent searches, a second agent objects, and an engineer decides."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "SAGEflex: A Platform for Scalable Agent-based Grid-Edge Flexibility",
+      "summary": "arXiv:2612.49421v1 Announce Type: new \nAbstract: To accommodate growing variable renewable generation and electrical demand without time-consuming and capital-intense network reinforcement, it is important to coordinate the millions of flexible grid-edge devices being added to power grids. This must be done under high uncertainty and nonlinear, nonconvex alternating current (AC) power flow constraints. Multi-agent learning allows scalable online execution, but offline training and development require repeated simulation, and existing learning platforms do not support grid-edge coordination at the million device scale. We present SAGEflex, an accelerator-agnostic platform built on open-source JAX with four key features. 1) Its extendable structure spans sites, distribution and transmission networks. 2) Jointly compiling simulation and learning increases GPU throughput by up to 14.2x. With 3,000 agents, SAGEflex achieves 626.3-818.9x the throughput of EPyMARL with 100 persistent CPU workers. 3) On one workstation GPU, sparse AC power flow is 116x faster than Numba-accelerated pandapower on a 70,000-bus transmission network and 142x faster than OpenDSS on an 853,503-node distribution network. At batch size 100, geometric mean speedups over NVIDIA cuDSS are 1.55x and 1.26x for transmission and distribution, respectively. 4) Sparse implicit differentiation of AC power flow, which supports more efficient learning while adding only 15.6% and 48.9% to the respective forward solve times on the two largest networks. Using four GH200 GPUs, SAGEflex trained 1,020,000 agents without parameter sharing for 614,400 environment steps in 1.82 hours on a 1,024,206-node network (comparable in scale to the UK electricity grid down to the lowest secondary substation level).",
+      "url": "https://arxiv.org/abs/2612.49421",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "AI Agents",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "adcb68cecef22",
+      "relevanceScore": 23,
+      "whyItMatters": "Impacts agent orchestration, tool use, and reliability.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "With 3,000 agents, SAGEflex achieves 626. 3) On one workstation GPU, sparse AC power flow is 116x faster than Numba-accelerated pandapower on a 70,000-bus transmission network and 142x faster than OpenDSS on an 853,503-node distribution network. 26x for transmission and distribution, respectively. 1) Its extendable structure spans sites, distribution and transmission networks.",
+        "engineerSummary": [
+          "With 3,000 agents, SAGEflex achieves 626.",
+          "3) On one workstation GPU, sparse AC power flow is 116x faster than Numba-accelerated pandapower on a 70,000-bus transmission network and 142x faster than OpenDSS on an 853,503-node distribution network.",
+          "26x for transmission and distribution, respectively. 1) Its extendable structure spans sites, distribution and transmission networks."
+        ],
+        "founderSummary": [
+          "With 3,000 agents, SAGEflex achieves 626.",
+          "3) On one workstation GPU, sparse AC power flow is 116x faster than Numba-accelerated pandapower on a 70,000-bus transmission network and 142x faster than OpenDSS on an 853,503-node distribution network.",
+          "26x for transmission and distribution, respectively. 1) Its extendable structure spans sites, distribution and transmission networks."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+      "summary": "arXiv:2612.49295v1 Announce Type: new \nAbstract: Recurrent electrical waveforms in fungal mycelia can resemble control signals or recording artifacts. We used this ambiguity to test how language model agents gather evidence before reaching a conclusion. We identified 69 source patterns across four recordings and compared each pattern with the other three recordings, yielding 207 cases. For each case, agents could request the results of six precomputed tests. We evaluated ten open-weight language models under two protocols (4,140 runs). The Ordinary protocol allowed agents to select tests and decide when to stop. The Scientific protocol also required explicit hypotheses, predictions, and updates. We measured both agreement with a predefined evidence rubric and whether the evidence acquired by the agent uniquely determined the reference level. Under the Scientific protocol, agreement rose by 14.0 percentage points for Qwen3.5-9B and 16.9 points for Qwen3.5-27B. Both models stopped prematurely less often and acquired sufficient evidence more often. For Qwen3.5-2B, observed agreement rose by 6.8 points (95% bootstrap interval, -1.0 to +14.5), while evidence sufficiency fell by 29.5 points. Some models also failed more often to return a valid decision. These differences show why agreement, evidence sufficiency, and execution reliability should be evaluated separately. The rubric measures support for a claim within the benchmark and does not establish the biological origin of a waveform.",
+      "url": "https://arxiv.org/abs/2612.49295",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a2ae24ef105e2",
+      "relevanceScore": 22,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "Both models stopped prematurely less often and acquired sufficient evidence more often. 5 points. 9 points for Qwen3. Under the Scientific protocol, agreement rose by 14.",
+        "engineerSummary": [
+          "Both models stopped prematurely less often and acquired sufficient evidence more often.",
+          "5 points.",
+          "9 points for Qwen3. Under the Scientific protocol, agreement rose by 14."
+        ],
+        "founderSummary": [
+          "Both models stopped prematurely less often and acquired sufficient evidence more often.",
+          "5 points.",
+          "9 points for Qwen3. Under the Scientific protocol, agreement rose by 14."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "summary": "arXiv:2612.45789v1 Announce Type: new \nAbstract: Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state that may be stale, either alone misleads. Paired hidden worlds score each decision of a receiver agent on wrong commits (safety) and completion (utility). Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions. Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar. A worst-case search over 128 handoff designs on four open-weight models then found a design that leaves the note untouched: label the fresh lookup as the controller's later read and add one sentence saying it is more recent. It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design.",
+      "url": "https://arxiv.org/abs/2612.45789",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "abe1dadad5fd6",
+      "relevanceScore": 22,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions. Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar. It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design.",
+        "engineerSummary": [
+          "Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions.",
+          "Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar.",
+          "It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design."
+        ],
+        "founderSummary": [
+          "Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions.",
+          "Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar.",
+          "It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+      "summary": "arXiv:2612.49404v1 Announce Type: new \nAbstract: Existing browser-use benchmarks largely assume a classical, static web architecture. In contrast, today's web relies heavily on dynamic, stateful, and temporal behaviors driven by asynchronous requests, persistent server communications, and real-time user interactions. Consequently, current agents struggle to handle the non-deterministic, partially observable nature of modern web applications. This exposes fundamental flaws not just in the models themselves, but in current agent architectures and prompting strategies. To address these deficiencies, we introduce FullStackArena, a novel browser-use benchmark that challenges web agents with complex, full-stack environments. FullStackArena encompasses six diverse, fully operational websites spanning online bidding, stock trading, ride-hailing, maps, social media, and video. While emulating the dynamic impact of time-sensitive events, the benchmark remains entirely self-hosted, deterministic, and reproducible. Across all 781 tasks, the four baseline models pass only 16-18% of attempts on average across our evaluation settings.",
+      "url": "https://arxiv.org/abs/2612.49404",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a7de25cbf94bf",
+      "relevanceScore": 21,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "49404v1 Announce Type: new \nAbstract: Existing browser-use benchmarks largely assume a classical, static web architecture. Consequently, current agents struggle to handle the non-deterministic, partially observable nature of modern web applications. To address these deficiencies, we introduce FullStackArena, a novel browser-use benchmark that challenges web agents with complex, full-stack environments. arXiv:2612.",
+        "engineerSummary": [
+          "49404v1 Announce Type: new",
+          "Abstract: Existing browser-use benchmarks largely assume a classical, static web architecture.",
+          "Consequently, current agents struggle to handle the non-deterministic, partially observable nature of modern web applications. To address these deficiencies, we introduce FullStackArena, a novel browser-use benchmark that challenges web agents with complex, full-stack environments. arXiv:2612."
+        ],
+        "founderSummary": [
+          "49404v1 Announce Type: new",
+          "Abstract: Existing browser-use benchmarks largely assume a classical, static web architecture.",
+          "Consequently, current agents struggle to handle the non-deterministic, partially observable nature of modern web applications. To address these deficiencies, we introduce FullStackArena, a novel browser-use benchmark that challenges web agents with complex, full-stack environments. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Scaling Predictive Coding to Large Language Models",
+      "summary": "arXiv:2612.49276v1 Announce Type: new \nAbstract: Predictive coding (PC) is a brain-inspired learning algorithm that approximates gradients by letting the activities of a neural network settle to a minimum of an energy, using only local computations. In deep models, however, this relaxation does not converge in practical time, making predictive coding-based transformers limited to two-layer toy models. We address this by noting that (i) the prediction error of every layer can be weighted by any positive factor without changing the update at convergence, allowing us to set these factors from how much the network amplifies the signal up to each layer, computed with local information; and (ii) heavy-ball momentum allows settling to converge with a number of steps that grows at most linearly with depth, making convergence feasible. However, in single precision, the small changes reaching early layers are still lost to rounding. To this end, we show that (iii) storing the response of each layer to the nudge separately from its activity avoids this, either by solving the linearized problem directly (TanPC) or online, without a frozen copy of the forward pass ($\\Delta$PC). Both allow the use of PC to pretrain a Qwen3-0.6B language model on 1B tokens to the perplexity of backpropagation, and to train a vision transformer on ImageNet to the same accuracy: by far the largest transformer models trained with PC to date. We also study the performance under hardware non-idealities, and show that this settling also tolerates asynchronous updates, device mismatch, saturation and 3-bit weights.",
+      "url": "https://arxiv.org/abs/2612.49276",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5dc3662ea5f7",
+      "relevanceScore": 21,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "In deep models, however, this relaxation does not converge in practical time, making predictive coding-based transformers limited to two-layer toy models. arXiv:2612. We also study the performance under hardware non-idealities, and show that this settling also tolerates asynchronous updates, device mismatch, saturation and 3-bit weights. We address this by noting that (i) the prediction error of every layer can be weighted by any positive factor without changing the update at convergence, allowing us to set these factors from how much the network amplifies the signal up to each layer, computed with local information; and (ii) heavy-ball momentum allows settling to converge with a number of steps that grows at most linearly with depth, making convergence feasible.",
+        "engineerSummary": [
+          "In deep models, however, this relaxation does not converge in practical time, making predictive coding-based transformers limited to two-layer toy models. arXiv:2612.",
+          "We also study the performance under hardware non-idealities, and show that this settling also tolerates asynchronous updates, device mismatch, saturation and 3-bit weights.",
+          "We address this by noting that (i) the prediction error of every layer can be weighted by any positive factor without changing the update at convergence, allowing us to set these factors from how much the network amplifies the signal up to each layer, computed with local information; and (ii) heavy-ball momentum allows settling to converge with a number of steps that grows at most linearly with depth, making convergence feasible."
+        ],
+        "founderSummary": [
+          "In deep models, however, this relaxation does not converge in practical time, making predictive coding-based transformers limited to two-layer toy models. arXiv:2612.",
+          "We also study the performance under hardware non-idealities, and show that this settling also tolerates asynchronous updates, device mismatch, saturation and 3-bit weights.",
+          "We address this by noting that (i) the prediction error of every layer can be weighted by any positive factor without changing the update at convergence, allowing us to set these factors from how much the network amplifies the signal up to each layer, computed with local information; and (ii) heavy-ball momentum allows settling to converge with a number of steps that grows at most linearly with depth, making convergence feasible."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Discovering Covert Group-Conditional Behavior in LLMs",
+      "summary": "arXiv:2612.49353v1 Announce Type: new \nAbstract: Mass manipulation can be instrumental in achieving ambitious goals, such as gaining power. A misaligned or misused AI may attempt to manipulate a population by covertly treating certain user groups differently. In this work, we present a pipeline to discover covert group-conditional behavior introduced by fine-tuning or prompting. Our pipeline uses helper LLMs to compare the group-conditional behavioral distributions of a target LLM. Our helper LLMs propose candidate user groups that may be affected, generate synthetic probing prompts, formulate hypotheses about behavioral differences, and score responses of the target LLM. We then identify the most differentiating behaviors and the most differently treated user groups. We evaluate our pipeline on currently published model organisms of hidden behavior, including AuditBench. Our pipeline detects the hidden group-conditional behavior and identifies the affected user group in 17 of 28 audits (AUC 0.72-0.77) but it also yields too many false positives for fully automated detection. Our work shows how helper LLMs can be used to automate the discovery of hidden behavior that targets specific user groups.",
+      "url": "https://arxiv.org/abs/2612.49353",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a1b151a1f460f",
+      "relevanceScore": 19,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "Our pipeline uses helper LLMs to compare the group-conditional behavioral distributions of a target LLM. Our pipeline detects the hidden group-conditional behavior and identifies the affected user group in 17 of 28 audits (AUC 0. Our work shows how helper LLMs can be used to automate the discovery of hidden behavior that targets specific user groups. We evaluate our pipeline on currently published model organisms of hidden behavior, including AuditBench.",
+        "engineerSummary": [
+          "Our pipeline uses helper LLMs to compare the group-conditional behavioral distributions of a target LLM.",
+          "Our pipeline detects the hidden group-conditional behavior and identifies the affected user group in 17 of 28 audits (AUC 0.",
+          "Our work shows how helper LLMs can be used to automate the discovery of hidden behavior that targets specific user groups. We evaluate our pipeline on currently published model organisms of hidden behavior, including AuditBench."
+        ],
+        "founderSummary": [
+          "Our pipeline uses helper LLMs to compare the group-conditional behavioral distributions of a target LLM.",
+          "Our pipeline detects the hidden group-conditional behavior and identifies the affected user group in 17 of 28 audits (AUC 0.",
+          "Our work shows how helper LLMs can be used to automate the discovery of hidden behavior that targets specific user groups. We evaluate our pipeline on currently published model organisms of hidden behavior, including AuditBench."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Does a Benchmark Auditor Beat Flagging Everything? Pricing Defects in Evaluation Environments by Expected Loss",
+      "summary": "arXiv:2612.49351v1 Announce Type: new \nAbstract: Benchmark auditors are usually judged by what they find. We judge one by whether running it beats a policy that ignores its input, and report its evidence at four levels of independence. Assay is a battery of eleven probe families over 16 defect classes that executes an environment and prices missed defects and false alarms on one expected-loss scale. On a development corpus of 33 environments with 54 planted defects it lowers expected loss from 474.0 for flagging everything to 57.0 (saving 417.0), but 25 of those environments are ours, and on the 8 third-party ones the saving is 76.0 (95% CI -4 to 121). In a registered held-out pilot on 87 inspect_evals tasks the battery made no finding and caught none of 40 labelled defects. A narrower rebuild check outside the battery, registered the same way on 234 tasks, caught 29 labelled tasks with 2 false alarms but did not beat flagging every task (saving 59.0, CI -66 to 167). Against 62 $\\tau^2$-bench defects an independent team fixed, recall is 0.339 (p=0.486 against random flagging at the same rate). Restating these results post hoc, we note that a binary auditor beats both constant policies only when the cost of a miss, counted in false alarms, lies between its false-to-true finding ratio and its true-negative-to-miss ratio, a band that is empty unless its diagnostic odds ratio exceeds one. On $\\tau^2$-bench that band is 1.57-1.68. Code and every registration are public.",
+      "url": "https://arxiv.org/abs/2612.49351",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3fbc07bc4488",
+      "relevanceScore": 18,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "Restating these results post hoc, we note that a binary auditor beats both constant policies only when the cost of a miss, counted in false alarms, lies between its false-to-true finding ratio and its true-negative-to-miss ratio, a band that is empty unless its diagnostic odds ratio exceeds one. 0 (saving 417. A narrower rebuild check outside the battery, registered the same way on 234 tasks, caught 29 labelled tasks with 2 false alarms but did not beat flagging every task (saving 59. 486 against random flagging at the same rate).",
+        "engineerSummary": [
+          "Restating these results post hoc, we note that a binary auditor beats both constant policies only when the cost of a miss, counted in false alarms, lies between its false-to-true finding ratio and its true-negative-to-miss ratio, a band that is empty unless its diagnostic odds ratio exceeds one.",
+          "0 (saving 417.",
+          "A narrower rebuild check outside the battery, registered the same way on 234 tasks, caught 29 labelled tasks with 2 false alarms but did not beat flagging every task (saving 59. 486 against random flagging at the same rate)."
+        ],
+        "founderSummary": [
+          "Restating these results post hoc, we note that a binary auditor beats both constant policies only when the cost of a miss, counted in false alarms, lies between its false-to-true finding ratio and its true-negative-to-miss ratio, a band that is empty unless its diagnostic odds ratio exceeds one.",
+          "0 (saving 417.",
+          "A narrower rebuild check outside the battery, registered the same way on 234 tasks, caught 29 labelled tasks with 2 false alarms but did not beat flagging every task (saving 59. 486 against random flagging at the same rate)."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "summary": "arXiv:2612.49247v1 Announce Type: new \nAbstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art. 17), keep people in control of the agents (AI Act Art. 14), and report incidents on fixed clocks. This paper evaluates every core feature of ZizkaDB, an agent-native compliance database, against those obligations, with eleven experiments on the released software. Of 17 classes of change by a database writer, the server's own check caught 7, the offline verifier 9, and the offline verifier given an export the auditor kept 15; we state the two attacks no check can catch and why. An erasure removed a person from rows, indexes, vectors, caches, logs and later exports, while their bytes stayed in the database files until VACUUM FULL, in the write-ahead log and in earlier backups; we quantify each. Causal chains and past states were rebuilt exactly in all sampled cases. A suspended agent started no further action in 50 trials and stopped within 5 ms at the median; access ended within 8 ms of an identity provider's deprovisioning call. One agent's record of ten million events was verified offline in 189 s with 58 MB of memory. The experiments found five defects, all fixed before publication, including an incident clock that was late for DORA final reports in 8.2% of cases and a verifier that could not see an event hidden as erased. Arize Phoenix and Langfuse, two widely used observability platforms, reported neither edited nor deleted traces and offer no way to check their records independently. All scripts and raw results are published.",
+      "url": "https://arxiv.org/abs/2612.49247",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aba0a228608fd",
+      "relevanceScore": 17,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "17), keep people in control of the agents (AI Act Art. Causal chains and past states were rebuilt exactly in all sampled cases. 49247v1 Announce Type: new \nAbstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art.",
+        "engineerSummary": [
+          "17), keep people in control of the agents (AI Act Art.",
+          "Causal chains and past states were rebuilt exactly in all sampled cases.",
+          "49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art."
+        ],
+        "founderSummary": [
+          "17), keep people in control of the agents (AI Act Art.",
+          "Causal chains and past states were rebuilt exactly in all sampled cases.",
+          "49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "On the reliability of introspective self-reports in language models",
+      "summary": "arXiv:2612.49305v1 Announce Type: new \nAbstract: Language models can report on their internal states, but it is unclear whether these reports reflect internal representations, or expectations communicated via the prompt. This study evaluates the validity of these reports by comparing contrastive activation addition with norm-matched orthogonal sham interventions, and by independently manipulating textual expectations. The experiments are 4,232 evaluation trials and 24 replay trials, in six factorial blocks and a longer comparison of three model checkpoints over 50 additional topics. For the original Qwen engagement experiment, the expectation cue resulted in a probability contrast of 0.620 in the absence of an activation intervention, compared to a neutral target-minus-sham contrast of 0.0067 (95% confidence interval, -0.00002 to 0.0126). For the 50 additional topics, Qwen 0.5B produced steering and ordinal expectation contrasts of 0.0028 and 0.0137 respectively. This latter contrast was boosted to 0.173 by replacing the ordinal cue with a direct statement of expectation, without changing the tasks or reporting questions. The differences of the quantised Qwen 3B checkpoint in steering and expectation were -0.0087 and 0.0992, respectively. Only 2 of the 6 factorial blocks fulfilled both the calibration and response format criteria. Further lexical-transfer and first-order behavioural experiments provided limited evidence of intervention sensitivity but did not establish a reliable introspective reporting mechanism. Our results demonstrate the importance of prompt design, intervention tuning, and response assessment when interpreting language model self-reports as evidence for introspection.",
+      "url": "https://arxiv.org/abs/2612.49305",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "aab514f957645",
+      "relevanceScore": 17,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "0137 respectively. 0992, respectively. Our results demonstrate the importance of prompt design, intervention tuning, and response assessment when interpreting language model self-reports as evidence for introspection. 5B produced steering and ordinal expectation contrasts of 0.",
+        "engineerSummary": [
+          "0137 respectively.",
+          "0992, respectively.",
+          "Our results demonstrate the importance of prompt design, intervention tuning, and response assessment when interpreting language model self-reports as evidence for introspection. 5B produced steering and ordinal expectation contrasts of 0."
+        ],
+        "founderSummary": [
+          "0137 respectively.",
+          "0992, respectively.",
+          "Our results demonstrate the importance of prompt design, intervention tuning, and response assessment when interpreting language model self-reports as evidence for introspection. 5B produced steering and ordinal expectation contrasts of 0."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction",
+      "summary": "arXiv:2612.49363v1 Announce Type: new \nAbstract: Scholarly research and professional practice often describe related phenomena using different vocabularies, limiting knowledge transfer between the two communities. We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation. Expert assessment of the evaluated ontology hierarchy yields 94.7% correctness. Ontology-guided filtering improves triple precision by 4.0-6.8 percentage points across three baselines, while AlignKG achieves 63.7% precision, outperforming the strongest ontology-filtered baseline by 3.9 percentage points. In bidirectional cross-source correspondence recovery, DistMult achieves Hits@10 of 57.2% and 48.9% for practice-to-theory and theory-to-practice retrieval, respectively, on the validation split. Expert assessment of scholarly and practitioner triples reveals discrepancies between automated and human judgments, highlighting the importance of domain-specific validation. These findings demonstrate the value of shared semantic constraints for knowledge integration while highlighting the need for independent validation of newly inferred cross-source relations.",
+      "url": "https://arxiv.org/abs/2612.49363",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac4dd9981815b",
+      "relevanceScore": 17,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation. Ontology-guided filtering improves triple precision by 4. We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Expert assessment of the evaluated ontology hierarchy yields 94.",
+        "engineerSummary": [
+          "Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation.",
+          "Ontology-guided filtering improves triple precision by 4.",
+          "We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Expert assessment of the evaluated ontology hierarchy yields 94."
+        ],
+        "founderSummary": [
+          "Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation.",
+          "Ontology-guided filtering improves triple precision by 4.",
+          "We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Expert assessment of the evaluated ontology hierarchy yields 94."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "summary": "arXiv:2612.49257v1 Announce Type: new \nAbstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied it? We formalize prior exposure as membership of an address in a context and separate it from exact recall of the associated value. We derive a storage comparison for idealized addresses and a break-even condition for retrieval under false denials. In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed. With attention restricted in Qwen3.5-0.8B-Base, probe $\\mathrm{AUROC}$ fell from $0.944$ at $500$ filler tokens to $0.802$ at $2{,}000$. In Mamba-370M, it reached $0.956$ at $8{,}000$ tokens, where the true answer's likelihood alone scored $0.952$. These results support a behavioral distinction between exposure and exact recall. They leave open whether a probe can recognize the association independently of residual information about its value.",
+      "url": "https://arxiv.org/abs/2612.49257",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "LLM Engineering",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ab65ad9d3af34",
+      "relevanceScore": 15,
+      "whyItMatters": "Directly affects how LLM-powered products are built and shipped.",
+      "addedAt": "2027-01-01T05:46:12.490Z",
+      "insights": {
+        "whatHappened": "In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed. These results support a behavioral distinction between exposure and exact recall. 8B-Base, probe $\\mathrm{AUROC}$ fell from $0. arXiv:2612.",
+        "engineerSummary": [
+          "In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed.",
+          "These results support a behavioral distinction between exposure and exact recall.",
+          "8B-Base, probe $\\mathrm{AUROC}$ fell from $0. arXiv:2612."
+        ],
+        "founderSummary": [
+          "In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed.",
+          "These results support a behavioral distinction between exposure and exact recall.",
+          "8B-Base, probe $\\mathrm{AUROC}$ fell from $0. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models",
+      "summary": "arXiv:2612.49175v1 Announce Type: new \nAbstract: Reward-based fine-tuning is central to aligning flow models and few-step models, improving their performance on downstream tasks. Practical use requires support for rollouts with classifier-free guidance (CFG), off-policy rollouts, and few-step models. CFG substantially improves sample quality, off-policy training allows multiple updates on the same samples, and few-step models enable real-time generation. However, these settings complicate fine-tuning because rollouts are generated by a guided velocity, an earlier policy, or a few large jumps, not by the velocity of the current model. Updates relative to this velocity can add a reward-independent force and destabilize training. Inspired by Score Centering, we formalize two key properties, namely offset invariance and pointwise reward ascent. The former requires the expected update at each intermediate state to vanish when the rewards used for it are equal. The latter requires the update to move each sample in a direction that increases its own reward. We develop two methods, FlowSFC and FlowSEC, that satisfy both properties. They improve the sampling policy by centering each direction before weighting it by the reward. For FlowSFC, we introduce Sampler marginal vector Field Centering (SFC), which centers the flow-matching target at the marginal vector field of the rollout procedure (the sampler), estimated by an auxiliary model. For FlowSEC, we introduce Sampler Endpoint Centering (SEC), which uses each rollout's endpoint and reward as the center for neighboring rollouts. Without an auxiliary model, FlowSEC satisfies offset invariance by construction and pointwise reward ascent to first order. We show that these approaches also encompass several recent methods. Experiments on SD3.5-M and Wan2.1-T2V-1.3B show that both methods train stably with CFG and off-policy rollouts. FlowSEC also achieves strong performance on few-step models.",
+      "url": "https://arxiv.org/abs/2612.49175",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a93c4b43c6111",
+      "relevanceScore": 15,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Revisiting Universal Online Convex Optimization",
+      "summary": "arXiv:2612.49342v1 Announce Type: new \nAbstract: Universal online convex optimization aims to attain the optimal regret bounds for multiple types of convex functions simultaneously without knowing the function type. In the literature, nearly all universal algorithms follow a two-layer online ensemble framework, which maintains $O(\\log T)$ experts to handle uncertainty about the functions and employs a meta-algorithm to aggregate their decisions. However, it remains unclear whether maintaining multiple experts in such a framework is an unavoidable cost of achieving universality. In this paper, we develop a universal algorithm that uses a single base learner to attain the optimal regret bounds of $O(\\sqrt{T})$, $O(d\\log T)$, and $O(\\log T)$ for general convex, exp-concave, and strongly convex functions, respectively. Our key idea is to introduce a lifted domain that enables joint optimization of the decision and the learning rate. Within this domain, we combine two second-order regularizers through their parallel sum to simultaneously adapt to exp-concavity and strong convexity. The resulting algorithm attains the optimal regret bounds for both function types, but incurs a suboptimal $O(\\sqrt{T\\log T})$ regret for general convex functions. To improve this bound, we incorporate a Euclidean regularizer and optimize its relative weight jointly with the lifted decision, attaining $O(\\sqrt T)$ regret for general convex functions while retaining both logarithmic bounds. Finally, we extend the improved algorithm to a parameter-free version that retains these guarantees without prior knowledge of the horizon, curvature parameters, domain diameter, or gradient bound.",
+      "url": "https://arxiv.org/abs/2612.49342",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac73bac666b45",
+      "relevanceScore": 15,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision",
+      "summary": "arXiv:2612.49322v1 Announce Type: new \nAbstract: Large language models (LLMs) are increasingly used as judges, but relying on a strong model for every judgment is computationally expensive. Selective review reduces this cost by escalating only some judgments from an inexpensive initial model. A central challenge is to identify which judgments will benefit from review, as an uncertain judgment may remain incorrect while an initially correct judgment may be overturned. We propose MONITOR, a lightweight metareasoning framework that allocates review according to its expected improvement in correctness. Trained on paired initial and reviewed outcomes, MONITOR predicts expected gains in correctness, accounting for both error correction and harmful revision. It scores judgments before invoking the reviewer and selects those with the highest predicted gains within a fixed review budget. Comprehensive experiments spanning LLM judgment and text classification demonstrate higher accuracy than routing and cascade baselines at matched review budgets. Across multiple benchmarks, MONITOR matches or exceeds full-review accuracy with substantially fewer strong-model calls.",
+      "url": "https://arxiv.org/abs/2612.49322",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a5ac2153f0f0b",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models",
+      "summary": "arXiv:2612.49359v1 Announce Type: new \nAbstract: When reinforcement learning (RL) raises a language model's math accuracy, has the model learned to solve new problems, or does it only solve familiar ones more often? The answer decides what RL can be trusted to add. We separate the two by sampling up to 64 answers per problem. Reliability is the accuracy of a single answer; coverage is the chance that at least one answer is correct. We compare supervised fine-tuning (SFT), three RL algorithms, and SFT followed by RL on two small Qwen base models, always testing with the same plain prompt. This matters because the chat prompt used in training lowers the Qwen2.5-Math-1.5B base model from 61.5% to 34.8% on MATH-500 and makes RL gains look 25-28 points large. Under the plain prompt, RL on this model raises reliability by 0.7-3.1 points, while coverage stays within 0.6 points of the base model's 93.2%. The gains concentrate on problems that the base model already solves some of the time. SFT depends on its training solutions. Long worked solutions from NuminaMath raise coverage by 2.4 points on MATH-500 and 4.8 points on OlympiadBench, whereas short solutions from MATH cut reliability by 14.9 points without a detected coverage gain. The pattern is not universal: on Qwen3-1.7B-Base, GRPO raises coverage by 2.2 points in two separate runs. Changing only the random seeds or the GPU type moves accuracy by 1-2 points, about as much as changing the RL algorithm. We recommend reporting coverage, a shared test prompt, and repeated runs next to single-answer accuracy.",
+      "url": "https://arxiv.org/abs/2612.49359",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a011ae3cae223",
+      "relevanceScore": 14,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift",
+      "summary": "arXiv:2612.49380v1 Announce Type: new \nAbstract: Semantic caches verify borderline hits with a small cross-encoder and a calibrated threshold. We stress-test this on three benchmark streams and a real support stream. (1) On 306 LLM-generated minimal pairs, an off-the-shelf verifier accepts 84.0% under forced verification, and in-domain fine-tuning does not help. False accepts alone mislead: a word-level diff of the cached query cuts them to 12.4% mostly by rejecting correct rewordings. On correct edits as small as the adversarial ones, the diff hurts in all eight comparisons, and only an NLI-pretrained cross-encoder with targeted data clearly beats similarity (AUC 0.82-0.86 vs 0.68), still accepting 41-51% of adversarial pairs at 10% false rejects. (2) Margin-based deferral to an LLM judge and a per-request conformal gate do not beat a cost-tuned threshold with periodic recalibration. (3) The discarded retrieval similarity helps only a weak verifier. In a two-candidate cascade the second candidate's correct rate climbs from 0% to 83% as the cache fills, defeating fit-then-freeze calibration. With full feedback an online threshold holds a per-request target (4.8-6.4% at 5%) without a prospective guarantee; neither it nor a frozen threshold nears target for error among accepted hits.",
+      "url": "https://arxiv.org/abs/2612.49380",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "ac663a9ae75a9",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "An AI-Augmented Holistic Approach to Building Maintenance",
+      "summary": "arXiv:2612.45553v1 Announce Type: new \nAbstract: In commercial buildings, the preventive maintenance plan is the artefact that turns knowledge of the technical asset base into scheduled interventions. Its quality depends on links that are rarely checked together: equipment, requirements, maintenance routines, assignments, occurrences and calendar. This paper formalises a maintenance-plan restructuring method developed and applied by the author across a portfolio of multi-technical commercial sites, with the assistance of large language models (LLMs). It does not claim a discovery; it provides a reproducible description of the method, states its assumptions and evaluates its verifiable components. We propose (i) a relational, temporal and traceable data model of the asset base; (ii) a definition of coverage based on required operations rather than on the number of assigned routines; (iii) a workload model distinguishing fixed and per-unit times; (iv) a mixed-integer linear programming (MILP) formulation of the calendar anchoring of plans, together with necessary feasibility conditions; (v) an explicit division of tasks between LLM assistance and deterministic computation. On an anonymised real schedule spanning 53 weeks, a simulated rebalancing of the anchors reduces the number of weeks outside the [25; 45] h management band from 24 to 1 at constant annual workload (about 1,800 h); the remaining week corresponds to an imposed load, consistent with a lower bound established in the paper. On 20 synthetic instances, the MILP solution reduces the weekly peak by 3.8 h on average compared with a greedy heuristic (paired Wilcoxon test, p < 1e-5). The specific contribution of LLMs is not measured here; we propose a protocol to evaluate it.",
+      "url": "https://arxiv.org/abs/2612.45553",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a6d5cb8311816",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Its quality depends on links that are rarely checked together: equipment, requirements, maintenance routines, assignments, occurrences and calendar. arXiv:2612. 45553v1 Announce Type: new \nAbstract: In commercial buildings, the preventive maintenance plan is the artefact that turns knowledge of the technical asset base into scheduled interventions. This paper formalises a maintenance-plan restructuring method developed and applied by the author across a portfolio of multi-technical commercial sites, with the assistance of large language models (LLMs).",
+        "engineerSummary": [
+          "Its quality depends on links that are rarely checked together: equipment, requirements, maintenance routines, assignments, occurrences and calendar. arXiv:2612.",
+          "45553v1 Announce Type: new",
+          "Abstract: In commercial buildings, the preventive maintenance plan is the artefact that turns knowledge of the technical asset base into scheduled interventions. This paper formalises a maintenance-plan restructuring method developed and applied by the author across a portfolio of multi-technical commercial sites, with the assistance of large language models (LLMs)."
+        ],
+        "founderSummary": [
+          "Its quality depends on links that are rarely checked together: equipment, requirements, maintenance routines, assignments, occurrences and calendar. arXiv:2612.",
+          "45553v1 Announce Type: new",
+          "Abstract: In commercial buildings, the preventive maintenance plan is the artefact that turns knowledge of the technical asset base into scheduled interventions. This paper formalises a maintenance-plan restructuring method developed and applied by the author across a portfolio of multi-technical commercial sites, with the assistance of large language models (LLMs)."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Neo-Vitalist Intuitions About AI Consciousness",
+      "summary": "arXiv:2612.45740v1 Announce Type: new \nAbstract: Some authors argue that current AI is not conscious, or may never be, because consciousness requires biological substrates. But showing that the brain's substrate matters does not by itself challenge computational functionalism. Nor does identifying common misconceptions about computation, or limitations in mainstream consciousness research, give us positive reasons to accept biological naturalism. We need an account of why and how the proposed biological properties matter specifically to subjective experience. Unless there are good reasons to rule out that these same considerations would also apply to cognition in general, one wonders why language models and robots already function relatively well despite the absence of biological substrates. Stronger versions of biological naturalism resemble historical vitalist inferences that exceeded what the experiments established. I end by considering a possible future AI whose reports of experience arise from reliable self-monitoring and competent use of the relevant concepts, rather than imitation or sycophancy. This would not prove that the AI is or will be conscious. But if no relevant testable difference remains between humans and AI in such future scenarios, insisting that only humans are conscious may no longer reflect a meaningful scientific statement, but rather, merely the expression of a personal worldview.",
+      "url": "https://arxiv.org/abs/2612.45740",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a354db27cd787",
+      "relevanceScore": 14,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "Nor does identifying common misconceptions about computation, or limitations in mainstream consciousness research, give us positive reasons to accept biological naturalism. Stronger versions of biological naturalism resemble historical vitalist inferences that exceeded what the experiments established. 45740v1 Announce Type: new \nAbstract: Some authors argue that current AI is not conscious, or may never be, because consciousness requires biological substrates. arXiv:2612.",
+        "engineerSummary": [
+          "Nor does identifying common misconceptions about computation, or limitations in mainstream consciousness research, give us positive reasons to accept biological naturalism.",
+          "Stronger versions of biological naturalism resemble historical vitalist inferences that exceeded what the experiments established.",
+          "45740v1 Announce Type: new Abstract: Some authors argue that current AI is not conscious, or may never be, because consciousness requires biological substrates. arXiv:2612."
+        ],
+        "founderSummary": [
+          "Nor does identifying common misconceptions about computation, or limitations in mainstream consciousness research, give us positive reasons to accept biological naturalism.",
+          "Stronger versions of biological naturalism resemble historical vitalist inferences that exceeded what the experiments established.",
+          "45740v1 Announce Type: new Abstract: Some authors argue that current AI is not conscious, or may never be, because consciousness requires biological substrates. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Reliability-Aware Neuro-Fuzzy Learning for Multimodal Physiological Signals Under Sensor Failure",
+      "summary": "arXiv:2612.49263v1 Announce Type: new \nAbstract: How often can fuzzy machine learning change an affect prediction when wearable sensors fail? We analyzed 1,060 windows from 15 WESAD participants using electrocardiography, electrodermal activity, respiration and electromyography. A conditional gate combined two representations of these four signals. One branch encoded 20 physiological descriptors as 100 adaptive Gaussian memberships. The other learned 64 convolutional features from wavelet scalograms. We trained it on participant-level out-of-fold predictions using 105 inner training sets and evaluated intact, missing-sensor and noisy recordings. A margin bound identified 8,019 of 9,540 window-condition cases (84.06%) in which no permissible gate setting could change the equal-fusion decision. The fitted gate changed 210 decisions, correcting 97 errors and introducing 81. Mean participant macro-F1 was 0.63319 versus 0.63241 for equal fusion (difference 0.00078, paired 95% bootstrap interval [-0.00401, 0.00570], two-sided p = 0.765). A separate binary ECG-EDA adaptation attained 55.32% balanced accuracy in 47 paired participants from QoL_Stress. The results identify two limits on reliability weighting. Most decisions were insensitive to the permissible weights, and among the remaining cases the learned rule did not consistently favor the more accurate representation.",
+      "url": "https://arxiv.org/abs/2612.49263",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a9e1382f32944",
+      "relevanceScore": 13,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "GNNs: Interpolation at depth",
+      "summary": "arXiv:2612.49365v1 Announce Type: new \nAbstract: A surprising discovery of deep learning is that models can generalize better when they are overparameterized beyond the interpolation threshold, where they perfectly fit their training data. Deep graph neural networks (GNNs), by contrast, often fail to interpolate, making it difficult to study this regime through depth. This failure is commonly attributed to oversmoothing or vanishing gradients, but their respective roles remain unclear. We use \\emph{interpolation} as a measure of trainability and systematically evaluate batch normalization and common oversmoothing mitigation strategies across three GNN architectures, seven datasets, and depths of up to 64 layers. We find that deep GNNs interpolate most consistently when batch normalization is combined with an identity path (residual or mirrored skips), whereas strategies that alter propagation or the graph do not enable interpolation at depth. Oversmoothing at initialization as measured by rank collapse is common for deep GNNs, but is usually undone early in training when gradients do not vanish. Once a configuration interpolates, additional depth generally does not improve test accuracy for the considered datasets. These results support viewing the difficulty of training deep GNNs as an optimization problem rather than as an unavoidable consequence of oversmoothing.",
+      "url": "https://arxiv.org/abs/2612.49365",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a08155ee4710f",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Weisfeiler-Leman for embedded graphs: Topological message passing on surfaces",
+      "summary": "arXiv:2612.49433v1 Announce Type: new \nAbstract: We study message passing algorithms for graphs embedded on surfaces. While existing topological deep learning methods view graphs as topological spaces, we make use of the topology of their embeddings. In applications such as drug design, our topological encoding captures crucial stereochemical information beyond connectivity without requiring the full 3D geometry. We incorporate the embedding into message passing using the cyclic order of neighbors at each node, devising three Weisfeiler-Leman (WL) algorithms. We analyze their expressivity and establish a full hierarchy among them. Within this hierarchy, we prove identification of embedded trees and of all embedded graphs, with optimal WL-dimension bounds. We evaluate graph neural networks based on our algorithms on topological property prediction tasks and chirality-sensitive molecular tasks. Our models outperform or approach the best existing models at a fraction of their training time.",
+      "url": "https://arxiv.org/abs/2612.49433",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a686da32db13f",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks",
+      "summary": "arXiv:2612.45710v1 Announce Type: new \nAbstract: The rapid advancement of artificial intelligence (AI) has improved productivity, scientific discovery, and economic opportunities. However, increasing demands for financial, human, computational, and environmental resources, alongside employment displacement, inequality, and intellectual dependency, raise a fundamental question: does AI genuinely serve human development? This study investigates AI benefits and burdens through a structured evidence synthesis of 237 records, including 207 quantitative observations. We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy. AIHB employs uncertainty-aware, noncompensatory decision criteria to prevent performance gains from overshadowing unacceptable costs or deterioration of human capabilities. We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations. The synthesized evidence reveals productivity gains alongside growing resource demands, employment uncertainty, societal disparities, and potential reductions in independent learning. Simulation results show that 84.5 percent of quality-favorable comparisons fail to establish complete numerical AIHB acceptability. Under simulated dependency scenarios, conventional AI assistance improves immediate task quality by approximately 11 points while reducing independent knowledge retention by approximately 12 points, whereas guarded collaboration maintains positive retention effects. These findings highlight the limitations of performance-centric evaluation and position AIHB as a foundation for assessing sustainable, equitable, and human-centered AI advancement.",
+      "url": "https://arxiv.org/abs/2612.45710",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a94e4bc70cf37",
+      "relevanceScore": 12,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy. We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations. AIHB employs uncertainty-aware, noncompensatory decision criteria to prevent performance gains from overshadowing unacceptable costs or deterioration of human capabilities. However, increasing demands for financial, human, computational, and environmental resources, alongside employment displacement, inequality, and intellectual dependency, raise a fundamental question: does AI genuinely serve human development?",
+        "engineerSummary": [
+          "We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy.",
+          "We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations.",
+          "AIHB employs uncertainty-aware, noncompensatory decision criteria to prevent performance gains from overshadowing unacceptable costs or deterioration of human capabilities. However, increasing demands for financial, human, computational, and environmental resources, alongside employment displacement, inequality, and intellectual dependency, raise a fundamental question: does AI genuinely serve human development?"
+        ],
+        "founderSummary": [
+          "We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy.",
+          "We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations.",
+          "AIHB employs uncertainty-aware, noncompensatory decision criteria to prevent performance gains from overshadowing unacceptable costs or deterioration of human capabilities. However, increasing demands for financial, human, computational, and environmental resources, alongside employment displacement, inequality, and intellectual dependency, raise a fundamental question: does AI genuinely serve human development?"
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control",
+      "summary": "arXiv:2612.49391v1 Announce Type: new \nAbstract: Research has shown that diffusion models make strong behavior-cloning policies because they keep the variety of human behavior. We re-implement their method in a new domain, human mouse movement, using the SapiMouse dataset and closed-loop point-and-click play. Our reproduction confirms their finding: a 20-step diffusion policy reaches 98.7 percent of targets with a human-like speed profile, while a mean squared error (MSE) policy produces movements that are too straight and too short, which a learned detector identifies almost perfectly. The diffusion cursor does jitter, though it reverses direction about five times more often than people. We test three remedies: a clean-action-clipped sampler that removes a degenerate first reverse step, action chunking (predict 8 moves, execute 4), and a parameter that controls the noise re-injected at each reverse step. Lowering the noise removes the jitter but makes movements too straight and too slow, and a learned human-vs-AI detector spots them more easily, a concrete case of Goodhart's law. Chunking lowers detectability on average at every noise level, and in every seed at low noise. Our final method, selected on validation users, combines the clipped sampler with chunking at the paper's noise level. On held-out test users, it lowers the detector area under the curve (AUC) from 0.905 to 0.889 (five seeds, lower in every seed), straightens paths, and needs four times fewer network calls per frame. All methods remain detectable (AUC of at least 0.88), which leaves clear room for future work",
+      "url": "https://arxiv.org/abs/2612.49391",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a642dcca8fe4e",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+      "summary": "arXiv:2612.49238v1 Announce Type: new \nAbstract: Can compact latent prediction, learned motor reflexes and episodic planning be decoupled without sacrificing zero-shot transfer? We study this question with OS-JEPA, a modular agent trained in MiniGrid exclusively in empty rooms, with no demonstrations, no hand-coded navigation rules and no test-time weight updates, and find that its reference controller never needs the predictor at control time. A reward-free world model pairs a patch encoder with a gated local predictor (60,680 weights on RGB images). A simplified anticipatory classifier system (ACS2-ego) learns 27 to 35 readable egocentric rules by trial and error in a small empty room, then freezes them. An episodic graph assigns adjacent subgoals to these frozen reflexes and triggers a generic interaction primitive without object labels. On five fresh seeds, evaluated with success criteria fixed in advance, the agent solves 100% of test episodes on all eight non-FourRooms tasks and reaches 64.0% (symbolic) and 66.8% (RGB) on FourRooms, whereas a PPO baseline and a frozen LeJEPA (SIGReg) + PPO baseline trained on the same empty room remain at 0.0% on all DoorKey and Unlock tasks. The only active neural module is the 7,760-weight RGB encoder. Ablations show that a one-step predictor prior degrades control, whereas a softly localised egocentric state removes classifier fragility. Accurate latent prediction and effective control are therefore distinct properties: on safe worlds without costly contact, frozen reflexes and episodic memory suffice, and prediction should matter in risky worlds or imagined rollouts. Full-grid observations, grid-specific engineering and non-matched baseline budgets define the scope of these results.",
+      "url": "https://arxiv.org/abs/2612.49238",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a0a9741f3921d",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+      "summary": "arXiv:2612.49254v1 Announce Type: new \nAbstract: Non-Technical Losses (NTLs), such as electricity theft or metering irregularities, remain a persistent challenge for power distribution systems, leading to substantial financial losses and operational inefficiencies. In this study, we extend previous work on NTL detection by incorporating explainable machine learning (ML) techniques and evaluating emerging model architectures. Using a real-world dataset from the Hellenic Electricity Distribution Network Operator (HEDNO), we perform an in-depth analysis of consumption data collected from traditional meters. Beyond conventional models, we evaluate the potential of modern transformer-based architectures in capturing complex sequential trends in consumption. A key novelty of this work lies in its focus on explainability: we integrate Shapley values and Permutation Importance to interpret model predictions, offering actionable insights to utility providers and domain experts. Our experimental results demonstrate that ensemble models, particularly CatBoost, achieve strong performance in detecting NTLs, with confirmed NTL cases accounting for over 60% of the highest-risk customers when the number of customers inspected equals 10% of the number of confirmed NTL cases. Furthermore, we show that comparable predictive performance can be maintained using a reduced set of carefully selected features, enhancing both efficiency and explainability.",
+      "url": "https://arxiv.org/abs/2612.49254",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a3394ba30b15b",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Spatial-as-Refinement: Gated Graph Operators over Strong Temporal Predictors for Scalable Spatio-Temporal Forecasting",
+      "summary": "arXiv:2612.49340v1 Announce Type: new \nAbstract: Graph-based spatio-temporal forecasters route information through a learned adjacency at every encoder layer, with graph operators as the substrate and temporal operators interleaved at every depth. We argue this convention is structurally fragile when the learned adjacency is noisy, as it often is on fragmented sensor networks. Under a perturbed-adjacency model, we show that substrate placement yields a noise bound that compounds multiplicatively through the operator norms of all other layers, so the optimizer cannot silence one bad layer without discarding the signal it carries. We propose GraFT, built on a structural reordering we call spatial-as-refinement: a per-sensor temporal predictor first produces a complete forecast, and a small stack of $\\alpha$-gated graph blocks refines it through residual updates $y \\leftarrow y + \\alpha \\cdot \\mathrm{LN}(G(y))$, each gate initialized to zero. Under the same model, this reordering replaces the multiplicative bound with one that is exactly zero when gates are closed and confines noise to a channel each layer's gate controls independently. The same operator is therefore a liability or an asset depending only on where it sits, and the optimizer decides how much to use it from data alone. Experiments on controlled synthetic and real-world data confirm the theory's three predictions (substrate models diverge under adjacency noise, refinement-structured models degrade gracefully, and the mean gate closes under fragmentation) and let us verify the multiplicative-versus-gated mechanism directly. Across fourteen real-world benchmarks spanning traffic, energy, meteorology, and mobility, a single GraFT instantiation establishes new state-of-the-art performance, attaining the best average rank against strong published baselines, and the learned gates reveal where the graph actually helps.",
+      "url": "https://arxiv.org/abs/2612.49340",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a1f61eb84290e",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Generalized Edit Flows Beyond Single-Token Edits",
+      "summary": "arXiv:2612.49356v1 Announce Type: new \nAbstract: Masked diffusion and Edit Flows operate on token sequences with single-token edits. Yet many natural units of generation, from matched parentheses to the children of a tree node, span multiple tokens. Splitting these units into separate edits complicates constraint preservation and discards their dependencies under independent parallel sampling. We introduce Generalized Edit Flows, a framework for discrete generative flows over arbitrary objects and operations. We derive closed-form conditional transition rates from shortest-path distances in the operation graph and establish exact conditional sampling at arbitrary step sizes whenever an alignment exists. Our framework recovers masked diffusion and Edit Flows as special cases. By operating directly on structured objects without serialization, edits can preserve structural constraints throughout generation. A single edit can also write multiple dependent tokens jointly, and we show that grouping decisions into a single edit reduces the minimum KL divergence to a factorized distribution over edits by exactly their total correlation. On MNIST quadtrees with four network calls, editing individual quadrants directly on the tree improves validity from 0.06% to 32.1%, and jointly expanding all four quadrants further raises it to 65.9%. On QM9 with eight network calls, adding matched parentheses, ring closures and molecular fragments to Edit Flows improves SMILES validity from 57.9% to 78.5% under the same backbone and training budget.",
+      "url": "https://arxiv.org/abs/2612.49356",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a4868fbf4b657",
+      "relevanceScore": 10,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network",
+      "summary": "arXiv:2612.45468v1 Announce Type: new \nAbstract: Elicitation procedures in multi-criteria decision aid infer the parameters of a method from the answers of a decision maker to a few questions. The method is usually fixed before the elicitation starts, and the answers serve only to set its parameters. We propose to infer the method together with its parameters. A prior-data fitted network is a neural network trained once on simulated decision makers. It receives the answered questions and returns, in a single evaluation, a posterior probability for each of six methods and a distribution over the parameters of each of them. The simulated decision makers answer with noise, and may be indifferent or unable to compare. The next question can be chosen as the most informative about the method or about its parameters. With chosen questions, the most probable method is the true one for 56% of simulated decision makers after 10 answers and for 80% after 25. These shares are those of the posterior computed by sequential Monte Carlo, which suggests that they are limited by the information in the answers and not by the network. The set of the most probable methods that gathers 80% of the probability holds 2.8 methods after 10 answers and 1.7 after 25, and contains the true method for about nine decision makers in ten. The ranking of the elicited model agrees with that of the decision maker almost as well as when the true method is given, and better than when one method is assumed for all decision makers.",
+      "url": "https://arxiv.org/abs/2612.45468",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a0706c566f5cb",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "7 after 25, and contains the true method for about nine decision makers in ten. With chosen questions, the most probable method is the true one for 56% of simulated decision makers after 10 answers and for 80% after 25. We propose to infer the method together with its parameters. A prior-data fitted network is a neural network trained once on simulated decision makers.",
+        "engineerSummary": [
+          "7 after 25, and contains the true method for about nine decision makers in ten.",
+          "With chosen questions, the most probable method is the true one for 56% of simulated decision makers after 10 answers and for 80% after 25.",
+          "We propose to infer the method together with its parameters. A prior-data fitted network is a neural network trained once on simulated decision makers."
+        ],
+        "founderSummary": [
+          "7 after 25, and contains the true method for about nine decision makers in ten.",
+          "With chosen questions, the most probable method is the true one for 56% of simulated decision makers after 10 answers and for 80% after 25.",
+          "We propose to infer the method together with its parameters. A prior-data fitted network is a neural network trained once on simulated decision makers."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design",
+      "summary": "arXiv:2612.45519v1 Announce Type: new \nAbstract: Pocket-conditioned diffusion models such as DiffSBDD generate atomic coordinates and atom types before covalent bonds are assigned. We introduce ScattSBDD, which uses geometric scattering to supervise ligand geometry during denoising. The scattering loss compares the spatial organisation of atomic features in predicted and native ligands across four wavelet scales without introducing trainable parameters. We prove that this loss can distinguish configurations with identical coordinate and pairwise-distance reconstruction errors. For each model, we selected the checkpoint with the lowest diffusion validation loss from a single training run. The selected checkpoints differed in the number of optimiser updates. Each model generated 100 ligands per pocket for 530 matched pockets from the PDBbind v2020 refined set. Before relaxation, the mean Wasserstein-1 distance between generated and native bond-length distributions decreased from 0.155742 angstroms with DiffSBDD to 0.081435 angstroms with ScattSBDD, a reduction of 47.71% (95% paired bootstrap confidence interval 47.02-48.40%). The corresponding reduction for bond angles was 15.30% (95% confidence interval 14.55-16.05%). RDKit validity increased from 88.07% to 90.34%. In a separate exploratory SELFIES study, adding scattering similarity to synthetic accessibility (SA) scoring increased the proportion of candidates meeting both similarity and SA thresholds from 15.19% to 25.31% for four lower-SA references (16 matched reference-seed pairs). This proportion remained near zero for three higher-SA references. On PDBbind, the ScattSBDD checkpoint improved bond-length agreement in all 530 pockets. The reduction in mean distance remained at least 45.16% after excluding any 100 pockets.",
+      "url": "https://arxiv.org/abs/2612.45519",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a85dcb6c51803",
+      "relevanceScore": 10,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "RDKit validity increased from 88. Each model generated 100 ligands per pocket for 530 matched pockets from the PDBbind v2020 refined set. On PDBbind, the ScattSBDD checkpoint improved bond-length agreement in all 530 pockets. Before relaxation, the mean Wasserstein-1 distance between generated and native bond-length distributions decreased from 0.",
+        "engineerSummary": [
+          "RDKit validity increased from 88.",
+          "Each model generated 100 ligands per pocket for 530 matched pockets from the PDBbind v2020 refined set.",
+          "On PDBbind, the ScattSBDD checkpoint improved bond-length agreement in all 530 pockets. Before relaxation, the mean Wasserstein-1 distance between generated and native bond-length distributions decreased from 0."
+        ],
+        "founderSummary": [
+          "RDKit validity increased from 88.",
+          "Each model generated 100 ligands per pocket for 530 matched pockets from the PDBbind v2020 refined set.",
+          "On PDBbind, the ScattSBDD checkpoint improved bond-length agreement in all 530 pockets. Before relaxation, the mean Wasserstein-1 distance between generated and native bond-length distributions decreased from 0."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "The Value of Adaptive Follow-Up in Learning from Selectively Verified Labels",
+      "summary": "arXiv:2612.45685v1 Announce Type: new \nAbstract: A random screening rule decides whether a training label is verified. Once verification closes, further rule evaluations can only explain why an item was selected. How much can such evaluations improve learning? We give matching minimax bounds for agnostic classification and prevalence estimation. Each positive triggers at least a fraction $a$ of a finite bank of rules. A fraction $b$ of the bank consists of publicly identified rules that always trigger. With $r(1-b)$ extra calls per item, sequential inspection gives an effective sample size of order $na$. Committing to all inspections after seeing the entire initial screen gives order $n\\min\\{a,b+ra^2\\}$. These rates hold under a hard budget, allow arbitrary pooling and bias, and persist when only verified positives are disclosed and available for follow-up. At most $2+\\lceil\\log_2(1/a)\\rceil$ rounds suffice for the sequential learning rate. A separate comparison with inverse weighting at the true inclusion probabilities gives a sharp adaptive variance factor and a different role for public rules. The lower bounds use populations whose ordinary verified labels have identical initial laws, then bound the information recovered from every jointly chosen list of inspections.",
+      "url": "https://arxiv.org/abs/2612.45685",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Model Training",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a49d53f2f4211",
+      "relevanceScore": 10,
+      "whyItMatters": "Influences training cost, quality, and adaptation strategy.",
+      "addedAt": "2026-12-31T05:24:54.685Z",
+      "insights": {
+        "whatHappened": "How much can such evaluations improve learning? Once verification closes, further rule evaluations can only explain why an item was selected. The lower bounds use populations whose ordinary verified labels have identical initial laws, then bound the information recovered from every jointly chosen list of inspections. arXiv:2612.",
+        "engineerSummary": [
+          "How much can such evaluations improve learning?",
+          "Once verification closes, further rule evaluations can only explain why an item was selected.",
+          "The lower bounds use populations whose ordinary verified labels have identical initial laws, then bound the information recovered from every jointly chosen list of inspections. arXiv:2612."
+        ],
+        "founderSummary": [
+          "How much can such evaluations improve learning?",
+          "Once verification closes, further rule evaluations can only explain why an item was selected.",
+          "The lower bounds use populations whose ordinary verified labels have identical initial laws, then bound the information recovered from every jointly chosen list of inspections. arXiv:2612."
+        ]
+      },
+      "insightsAttempted": true
+    },
+    {
+      "title": "Rigorous Knowledge and Efficient Queries for Trustworthy AI, Proceedings of the 5th Workshop on Logic and Practice of Programming (LPOP)",
+      "summary": "arXiv:2612.49312v1 Announce Type: new \nAbstract: This proceedings contains abstracts and position papers for the work presented at the fifth Logic and Practice of Programming (LPOP) Workshop. The workshop was held in Lisbon, Portugal, on July 25, 2026, in conjunction with the Federated Logic Conference (FLOC). The focus of this workshop is Rigorous Knowledge and Efficient Queries for Trustworthy AI, with invited talks by Carla Gomes, Fritz Henglein, Anil Nerode, and Moshe Vardi.",
+      "url": "https://arxiv.org/abs/2612.49312",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv AI",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a88c61c1528db",
+      "relevanceScore": 8,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    },
+    {
+      "title": "The Value of Feedback in Measuring Model Regressions",
+      "summary": "arXiv:2612.49212v1 Announce Type: new \nAbstract: A model can improve overall while becoming less reliable on some questions. We ask how many calls suffice to estimate the average drop in success probability, counting gains as zero. Let $\\rho$ bound the frequency of an old success paired with a new failure on a bank of $N$ questions. For rare flips and error proportional to $\\rho$ but below $\\rho/2$, one round of feedback attains the minimax order $1/\\rho$ of calls. Planning all calls in advance costs an extra factor of order $1+\\log\\min\\{N,1/\\rho\\}$, even given exact aggregate frequencies of paired outcomes. At higher precision, preplanned cost can keep growing with bank size after sequential cost stabilizes. In simulations with newly collected choice probabilities, our two-batch estimator reduces mean RMSE by 17.2% over balanced sampling. Early stopping does better in two free-response studies but can miss nearly all the loss when flips are rare.",
+      "url": "https://arxiv.org/abs/2612.49212",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "source": "arXiv ML",
+      "category": "Research",
+      "trusted": true,
+      "image": null,
+      "audience": "ai_engineer",
+      "id": "a9f2003f9bfdd",
+      "relevanceScore": 6,
+      "whyItMatters": "New research that may shape upcoming engineering practices.",
+      "addedAt": "2027-01-01T05:46:12.490Z"
+    }
+  ],
+  "githubTrending": [
+    {
+      "name": "Significant-Gravitas/AutoGPT",
+      "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "stars": 188858,
+      "forks": 45740,
+      "language": "Python",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT"
+    },
+    {
+      "name": "f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "stars": 181902,
+      "forks": 22982,
+      "language": "MDX",
+      "url": "https://github.com/f/prompts.chat"
+    },
+    {
+      "name": "thedotmack/claude-mem",
+      "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+      "stars": 124808,
+      "forks": 11086,
+      "language": "TypeScript",
+      "url": "https://github.com/thedotmack/claude-mem"
+    },
+    {
+      "name": "rasbt/LLMs-from-scratch",
+      "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
+      "stars": 110862,
+      "forks": 17157,
+      "language": "Jupyter Notebook",
+      "url": "https://github.com/rasbt/LLMs-from-scratch"
+    },
+    {
+      "name": "hacksider/Deep-Live-Cam",
+      "description": "real time face swap and one-click video deepfake with only a single image",
+      "stars": 103679,
+      "forks": 14999,
+      "language": "Python",
+      "url": "https://github.com/hacksider/Deep-Live-Cam"
+    },
+    {
+      "name": "OpenHands/OpenHands",
+      "description": "🙌 OpenHands: AI-Driven Development",
+      "stars": 96805,
+      "forks": 13060,
+      "language": "TypeScript",
+      "url": "https://github.com/OpenHands/OpenHands"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Sr. Principal Engineer, Frontier Agentic AI (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602"
+    },
+    {
+      "title": "Product Manager - AI Inference & Model Serving",
+      "company": "Mirantis",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563"
+    },
+    {
+      "title": "Product Manager, AI Inference Infrastructure",
+      "company": "Mirantis",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562"
+    },
+    {
+      "title": "Senior Director of Engineering, Security Solutions (AI-First)",
+      "company": "PDI Technologies",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541"
+    },
+    {
+      "title": "Professional Services Technical Operations Engineer- Agentic AI (Remote)",
+      "company": "CrowdStrike",
+      "location": "US Only",
+      "salary": "Competitive",
+      "url": "https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534"
+    }
+  ]
+}
